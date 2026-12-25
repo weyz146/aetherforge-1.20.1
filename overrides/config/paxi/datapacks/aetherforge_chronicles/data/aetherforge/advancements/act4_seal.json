@@ -1,0 +1,29 @@
+{
+  "parent": "aetherforge:act3_seal",
+  "display": {
+    "icon": {
+      "item": "kubejs:seal_rift"
+    },
+    "title": {
+      "text": "Акт IV: Матрица Разлома"
+    },
+    "description": {
+      "text": "Соберите Четвёртую Печать из Антиматерии, Ядра Предвестника и Фрагмента Пустоты."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_seal_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["kubejs:seal_rift"]
+          }
+        ]
+      }
+    }
+  }
+}

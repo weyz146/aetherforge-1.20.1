@@ -1,0 +1,77 @@
+{
+    "dependencies":  [
+                         "act2_thermal_machines",
+                         "act2_hephaestus",
+                         "act2_ignis_boss"
+                     ],
+    "tasks":  {
+                  "seal":  {
+                               "type":  "heracles:item",
+                               "item":  "kubejs:seal_solar",
+                               "amount":  1,
+                               "collection":  "AUTOMATIC"
+                           }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  10
+                           },
+                    "enderium":  {
+                                     "type":  "heracles:item",
+                                     "item":  {
+                                                  "id":  "thermal:enderium_ingot",
+                                                  "count":  2
+                                              }
+                                 },
+                    "certus":  {
+                                   "type":  "heracles:item",
+                                   "item":  {
+                                                "id":  "ae2:certus_quartz_crystal",
+                                                "count":  16
+                                            }
+                               }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Финал Акта II — открывает Mekanism и AE2!"
+                                 },
+                    "description":  [
+                                        "# Вторая Печать Эфирокузни",
+                                        "Сплавьте **Люмиум**, **Сигналум**, **Точный механизм**, **Террасталь**, **Деорум**, **Солнечную Эссенцию** и **Уголь Игниса** вокруг Печати I (Печать I не тратится!).",
+                                        "\u003chr/\u003e",
+                                        "**Что открывает:**",
+                                        "- **Стальной корпус Mekanism** (тяжёлая промышленность, 3x–4x руды, джетпаки!)",
+                                        "- **ME-контроллер Applied Energistics 2** (единый цифровой склад и автокрафт!)",
+                                        "- Переход в **«Акт III: Глубины и Машины»**!"
+                                    ],
+                    "groups":  {
+                                   "Акт II: Бронза, Мана и Небеса":  {
+                                                                         "position":  [
+                                                                                          296,
+                                                                                          24
+                                                                                      ]
+                                                                     }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:seal_solar",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "ПЕЧАТЬ II: Солнечное Ядро"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,28 @@
+// Aetherforge: Rift Legacy - Balanced structure spacing across 15+ adventure & dungeon mods
+{
+  // Slightly sparser than vanilla so YUNG's, Dungeons Arise, Explorify,
+  // Towns & Towers, Iron's Spells towers, and Cataclysm arenas never overlap.
+  "spreadFactor": 1.35,
+
+  // Unique salt per structure set prevents overlap between different mods.
+  "idBasedSalt": true,
+
+  "customSpreadFactors": [
+    {
+      "structure": "minecraft:mansion",
+      "factor": 1.8
+    },
+    {
+      "structure": "dungeons_arise:heavenly_conqueror",
+      "factor": 2.3
+    },
+    {
+      "structure": "dungeons_arise:heavenly_challenger",
+      "factor": 2.3
+    },
+    {
+      "structure": "dungeons_arise:shiraz_palace",
+      "factor": 2.0
+    }
+  ]
+}

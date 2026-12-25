@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "act1_water_wheel"
+                     ],
+    "tasks":  {
+                  "term":  {
+                               "type":  "heracles:item",
+                               "item":  "toms_storage:ts.crafting_terminal",
+                               "amount":  1,
+                               "collection":  "AUTOMATIC"
+                           },
+                  "conn":  {
+                               "type":  "heracles:item",
+                               "item":  "toms_storage:ts.inventory_connector",
+                               "amount":  1,
+                               "collection":  "AUTOMATIC"
+                           }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  3
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Tom\u0027s Simple Storage"
+                                 },
+                    "description":  [
+                                        "Пока до цифровой сети *AE2* (Акт III) ещё далеко, свяжите все ваши сундуки и бочки *Sophisticated Storage* в единый **Терминал крафта Tom\u0027s Storage** — искать ресурсы станет в 10 раз проще!"
+                                    ],
+                    "groups":  {
+                                   "Акт I: Осколки Старого Мира":  {
+                                                                       "position":  [
+                                                                                        136,
+                                                                                        -132
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "toms_storage:ts.crafting_terminal",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Умный склад базы"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

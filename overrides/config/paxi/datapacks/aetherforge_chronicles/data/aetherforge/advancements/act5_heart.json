@@ -1,0 +1,29 @@
+{
+  "parent": "aetherforge:act4_seal",
+  "display": {
+    "icon": {
+      "item": "kubejs:aetherforge_heart"
+    },
+    "title": {
+      "text": "Акт V: Сердце Эфирокузни"
+    },
+    "description": {
+      "text": "Завершите кампанию, возродив Сердце Эфирокузни и запечатав Великий Разлом!"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["kubejs:aetherforge_heart"]
+          }
+        ]
+      }
+    }
+  }
+}

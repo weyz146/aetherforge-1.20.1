@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+
+                     ],
+    "tasks":  {
+                  "el":  {
+                             "type":  "heracles:item",
+                             "item":  "botania:elementium_ingot",
+                             "amount":  4,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "p":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:alfheim_portal",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Элементий и эльфийская магия"
+                                 },
+                    "description":  [
+                                        "Откройте **Портал в Альфхейм** (схема в Лексиконе) и бросьте туда Лексикон — откроются эльфийские знания! За манасталь эльфы вернут **Элементий**."
+                                    ],
+                    "groups":  {
+                                   "Гримуар Архимага":  {
+                                                            "position":  [
+                                                                             144,
+                                                                             24
+                                                                         ]
+                                                        }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "botania:alfheim_portal",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Botania: Врата Альфхейма"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "act4_start"
+                     ],
+    "tasks":  {
+                  "tbl":  {
+                              "type":  "heracles:item",
+                              "item":  "apotheosis:reforging_table",
+                              "amount":  1,
+                              "collection":  "AUTOMATIC"
+                          }
+              },
+    "rewards":  {
+                    "dust":  {
+                                 "type":  "heracles:item",
+                                 "item":  {
+                                              "id":  "apotheosis:gem_dust",
+                                              "count":  8
+                                          }
+                             },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Перековка брони и самоцветы"
+                                 },
+                    "description":  [
+                                        "Используйте **Стол перековки (Reforging Table)** и **Стол огранки самоцветов**, чтобы довести оружие, посохи и броню команды до легендарного и мифического качества перед штурмом Предвестника!"
+                                    ],
+                    "groups":  {
+                                   "Акт IV: Эхо Катастрофы":  {
+                                                                  "position":  [
+                                                                                   72,
+                                                                                   0
+                                                                               ]
+                                                              }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "apotheosis:reforging_table",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Мифическая ковка Apotheosis"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

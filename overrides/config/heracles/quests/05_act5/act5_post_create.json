@@ -1,0 +1,55 @@
+{
+    "dependencies":  [
+                         "act5_heart"
+                     ],
+    "tasks":  {
+                  "motor":  {
+                                "type":  "heracles:item",
+                                "item":  "create:creative_motor",
+                                "amount":  1,
+                                "collection":  "AUTOMATIC"
+                            }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  15
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Бесконечная кинетика Create"
+                                 },
+                    "description":  [
+                                        "Соберите **Творческий двигатель Create** с помощью *Сердца Эфирокузни* — бесконечная энергия вращения на любую скорость для ваших самых грандиозных фабрик!"
+                                    ],
+                    "groups":  {
+                                   "Акт V: Эфирокузня":  {
+                                                             "position":  [
+                                                                              172,
+                                                                              -60
+                                                                          ]
+                                                         }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "create:creative_motor",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Постгейм: Творческий двигатель"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

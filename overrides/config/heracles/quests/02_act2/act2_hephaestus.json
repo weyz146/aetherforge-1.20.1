@@ -1,0 +1,68 @@
+{
+    "dependencies":  [
+                         "act2_terrasteel"
+                     ],
+    "tasks":  {
+                  "deorum":  {
+                                 "type":  "heracles:item",
+                                 "item":  "forbidden_arcanus:deorum_ingot",
+                                 "amount":  4,
+                                 "collection":  "AUTOMATIC"
+                             },
+                  "dust":  {
+                               "type":  "heracles:item",
+                               "item":  "forbidden_arcanus:mundabitur_dust",
+                               "amount":  1,
+                               "collection":  "AUTOMATIC"
+                           }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           },
+                    "bottle":  {
+                                   "type":  "heracles:item",
+                                   "item":  {
+                                                "id":  "forbidden_arcanus:aureal_bottle",
+                                                "count":  2
+                                            }
+                               }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Forbidden \u0026 Arcanus"
+                                 },
+                    "description":  [
+                                        "Соберите **Слитки Деорума (Deorum)** и постройте легендарную **Кузницу Гефеста** (проверяйте схему в JEI/книге) — древний мультиблочный алтарь для ковки вечных реликвий и улучшения снаряжения!"
+                                    ],
+                    "groups":  {
+                                   "Акт II: Бронза, Мана и Небеса":  {
+                                                                         "position":  [
+                                                                                          216,
+                                                                                          24
+                                                                                      ]
+                                                                     }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "forbidden_arcanus:hephaestus_forge",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Кузница Гефеста"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

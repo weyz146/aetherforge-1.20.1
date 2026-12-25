@@ -1,0 +1,29 @@
+{
+  "parent": "aetherforge:act2_seal",
+  "display": {
+    "icon": {
+      "item": "kubejs:seal_abyssal"
+    },
+    "title": {
+      "text": "Акт III: Протокол Предвестника"
+    },
+    "description": {
+      "text": "Соберите Третью Печать с помощью Mekanism, AE2, Стража Гайи и Глубинного Катализатора."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_seal_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["kubejs:seal_abyssal"]
+          }
+        ]
+      }
+    }
+  }
+}

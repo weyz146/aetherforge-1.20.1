@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "magic_botania_alfheim"
+                     ],
+    "tasks":  {
+                  "gt":  {
+                             "type":  "heracles:item",
+                             "item":  "apotheosis:gem_cutting_table",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "dust":  {
+                                 "type":  "heracles:item",
+                                 "item":  {
+                                              "id":  "apotheosis:gem_dust",
+                                              "count":  8
+                                          }
+                             },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Сокеты в броне и оружии"
+                                 },
+                    "description":  [
+                                        "Объединяйте найденные самоцветы на **Столе огранки** до безупречных и вставляйте в сокеты снаряжения в кузнечном столе ради критов, вампиризма и силы магии!"
+                                    ],
+                    "groups":  {
+                                   "Гримуар Архимага":  {
+                                                            "position":  [
+                                                                             216,
+                                                                             52
+                                                                         ]
+                                                        }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "apotheosis:gem_cutting_table",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Огранка самоцветов Apotheosis"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

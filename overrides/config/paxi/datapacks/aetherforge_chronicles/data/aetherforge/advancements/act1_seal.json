@@ -1,0 +1,29 @@
+{
+  "parent": "aetherforge:root",
+  "display": {
+    "icon": {
+      "item": "kubejs:seal_resonance"
+    },
+    "title": {
+      "text": "Акт I: Резонатор Маны"
+    },
+    "description": {
+      "text": "Соберите Первую Печать Эфирокузни, объединив Create, магию и Сумеречное Эхо."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_seal_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["kubejs:seal_resonance"]
+          }
+        ]
+      }
+    }
+  }
+}

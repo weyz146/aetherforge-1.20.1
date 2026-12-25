@@ -1,0 +1,63 @@
+{
+    "dependencies":  [
+                         "intro_welcome"
+                     ],
+    "tasks":  {
+                  "torch":  {
+                                "type":  "heracles:item",
+                                "item":  "torchmaster:megatorch",
+                                "amount":  1,
+                                "collection":  "AUTOMATIC"
+                            }
+              },
+    "rewards":  {
+                    "torches":  {
+                                    "type":  "heracles:item",
+                                    "item":  {
+                                                 "id":  "minecraft:torch",
+                                                 "count":  32
+                                             }
+                                },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  3
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Спокойное строительство"
+                                 },
+                    "description":  [
+                                        "**Мегафакел (TorchMaster)** полностью блокирует естественный спавн враждебных мобов в большом радиусе вокруг базы — идеально для уютных заводов и садов *Botania*.",
+                                        "В походах используйте **Спальник (Comforts)** — он позволяет пропустить ночь, не сбивая точку возрождения дома!"
+                                    ],
+                    "groups":  {
+                                   "0. Пролог и Кооператив":  {
+                                                                  "position":  [
+                                                                                   72,
+                                                                                   36
+                                                                               ]
+                                                              }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "torchmaster:megatorch",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Безопасная база"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

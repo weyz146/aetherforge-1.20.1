@@ -1,0 +1,55 @@
+{
+    "dependencies":  [
+
+                     ],
+    "tasks":  {
+                  "rt":  {
+                             "type":  "heracles:item",
+                             "item":  "simplyswords:runic_tablet",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Косы, глефы, катаны и рунические клинки"
+                                 },
+                    "description":  [
+                                        "В связке с **Better Combat** оружие из **Simply Swords** даёт эффектные комбо-атаки, а **Рунические таблички** позволяют выковать легендарные клинки с уникальными умениями!"
+                                    ],
+                    "groups":  {
+                                   "Уют, Кухня и Бестиарий":  {
+                                                                  "position":  [
+                                                                                   216,
+                                                                                   -40
+                                                                               ]
+                                                              }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "simplyswords:runic_tablet",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Уникальное оружие Simply Swords"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

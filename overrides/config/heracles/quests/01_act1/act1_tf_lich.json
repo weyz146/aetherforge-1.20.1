@@ -1,0 +1,65 @@
+{
+    "dependencies":  [
+                         "act1_tf_naga"
+                     ],
+    "tasks":  {
+                  "kill":  {
+                               "type":  "heracles:kill_entity",
+                               "entity":  {
+                                              "type":  "twilightforest:lich"
+                                          },
+                               "amount":  1,
+                               "title":  "Победить Сумеречного Лича"
+                           }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           },
+                    "essence":  {
+                                    "type":  "heracles:item",
+                                    "item":  {
+                                                 "id":  "irons_spellbooks:arcane_essence",
+                                                 "count":  8
+                                             }
+                                }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Добыча Сумеречного Эха"
+                                 },
+                    "description":  [
+                                        "Поднимитесь на вершину замка **Сумеречного Лича**. В первой фазе отбивайте его жемчужины обратно мечом, чтобы разбить щиты!",
+                                        "С Лича гарантированно падает **2× Сумеречное Эхо (kubejs:twilight_echo)** — главный трофей Акта I."
+                                    ],
+                    "groups":  {
+                                   "Акт I: Осколки Старого Мира":  {
+                                                                       "position":  [
+                                                                                        204,
+                                                                                        72
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "twilightforest:lich_trophy",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Босс: Сумеречный Лич"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

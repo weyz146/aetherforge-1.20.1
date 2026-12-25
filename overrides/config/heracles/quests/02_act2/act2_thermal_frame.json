@@ -1,0 +1,65 @@
+{
+    "dependencies":  [
+                         "act2_start"
+                     ],
+    "tasks":  {
+                  "frame":  {
+                                "type":  "heracles:item",
+                                "item":  "thermal:machine_frame",
+                                "amount":  4,
+                                "collection":  "AUTOMATIC"
+                            }
+              },
+    "rewards":  {
+                    "servo":  {
+                                  "type":  "heracles:item",
+                                  "item":  {
+                                               "id":  "thermal:redstone_servo",
+                                               "count":  4
+                                           }
+                              },
+                    "coil":  {
+                                 "type":  "heracles:item",
+                                 "item":  {
+                                              "id":  "thermal:rf_coil",
+                                              "count":  4
+                                          }
+                             }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Машинная рамка через Печать I"
+                                 },
+                    "description":  [
+                                        "Используйте **Печать I: Резонатор Маны** в центре верстака, чтобы собрать **Машинные рамки Thermal** (сразу по 2 штуки за крафт, Печать остаётся у вас!).",
+                                        "Thermal — идеальный мост между шестернями *Create* и тяжёлой энергетикой *Mekanism*."
+                                    ],
+                    "groups":  {
+                                   "Акт II: Бронза, Мана и Небеса":  {
+                                                                         "position":  [
+                                                                                          72,
+                                                                                          -92
+                                                                                      ]
+                                                                     }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "thermal:machine_frame",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Промежуточный слой: Thermal"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

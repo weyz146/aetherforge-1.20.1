@@ -1,0 +1,15 @@
+# Mod binaries (download via Releases or download_mods.py / download_mods.ps1)
+client/mods/*.jar
+server/mods/*.jar
+*.zip
+*.part
+
+# Runtime / OS files
+.DS_Store
+__pycache__/
+logs/
+crash-reports/
+world/
+libraries/
+eula.txt
+.vscode/

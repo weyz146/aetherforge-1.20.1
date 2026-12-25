@@ -1,0 +1,63 @@
+{
+    "dependencies":  [
+                         "act2_solar_boss"
+                     ],
+    "tasks":  {
+                  "ember":  {
+                                "type":  "heracles:item",
+                                "item":  "kubejs:ignis_ember",
+                                "amount":  1,
+                                "collection":  "AUTOMATIC"
+                            }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  8
+                           },
+                    "gapple":  {
+                                   "type":  "heracles:item",
+                                   "item":  {
+                                                "id":  "minecraft:golden_apple",
+                                                "count":  4
+                                            }
+                               }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Огненные титаны Cataclysm и Незера"
+                                 },
+                    "description":  [
+                                        "Найдите в Незере Пылающую Арену (с помощью *Eye of Flame*) или Кузницу Чудовища (*Eye of Monstrous*) из **L_Ender\u0027s Cataclysm**!",
+                                        "**Негасимый Уголь Игниса (kubejs:ignis_ember)** гарантированно падает с **Игниса** (×2), **Незеритового Чудовища** (×2), **Гидры** (×1) и **Перчатки Незера** (*BoMD*, ×1)."
+                                    ],
+                    "groups":  {
+                                   "Акт II: Бронза, Мана и Небеса":  {
+                                                                         "position":  [
+                                                                                          216,
+                                                                                          84
+                                                                                      ]
+                                                                     }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:ignis_ember",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Трофей: Негасимый Уголь Игниса"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

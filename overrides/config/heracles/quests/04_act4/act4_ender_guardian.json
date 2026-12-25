@@ -1,0 +1,56 @@
+{
+    "dependencies":  [
+                         "act4_harbinger"
+                     ],
+    "tasks":  {
+                  "frag":  {
+                               "type":  "heracles:item",
+                               "item":  "kubejs:void_fragment",
+                               "amount":  1,
+                               "collection":  "AUTOMATIC"
+                           }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  12
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Повелитель Цитадели Пустоты"
+                                 },
+                    "description":  [
+                                        "Отправляйтесь в Край с *Eye of Void* (*Cataclysm*) и бросьте вызов **Стражу Края (Ender Guardian)** в Разрушенной Цитадели!",
+                                        "**Фрагмент Пустоты (kubejs:void_fragment)** гарантированно падает со **Стража Края** (×2) и **Обсидилита** (*BoMD*, ×2), а также с *Warden* (75%)."
+                                    ],
+                    "groups":  {
+                                   "Акт IV: Эхо Катастрофы":  {
+                                                                  "position":  [
+                                                                                   216,
+                                                                                   72
+                                                                               ]
+                                                              }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:void_fragment",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "ГЛАВНЫЙ БОСС: Страж Края"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

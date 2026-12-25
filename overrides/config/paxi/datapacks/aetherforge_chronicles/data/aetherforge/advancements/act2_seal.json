@@ -1,0 +1,29 @@
+{
+  "parent": "aetherforge:act1_seal",
+  "display": {
+    "icon": {
+      "item": "kubejs:seal_solar"
+    },
+    "title": {
+      "text": "Акт II: Солнечное Ядро"
+    },
+    "description": {
+      "text": "Соберите Вторую Печать, сплавив Небеса Эфира, пламя Игниса и Thermal Series."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_seal_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["kubejs:seal_solar"]
+          }
+        ]
+      }
+    }
+  }
+}
