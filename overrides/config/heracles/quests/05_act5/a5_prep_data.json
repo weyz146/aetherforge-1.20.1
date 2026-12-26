@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "a5_choice"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:item_storage_cell_64k",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:singularity",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  8
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Подготовка к Сфере 4/6"
+                                 },
+                    "description":  [
+                                        "Подготовьте **64k Ячейки**, **Сингулярности AE2** и все 3 магико-химических моста (\u0007rseng:me_source_jar, \u0007ppbot:fluix_mana_pool, \u0007ppmek:chemical_storage_cell_16k)."
+                                    ],
+                    "groups":  {
+                                   "Акт V: Раскол Архитекторов":  {
+                                                                      "position":  [
+                                                                                       84,
+                                                                                       30
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ae2:item_storage_cell_64k",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Цифровая Матрица"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

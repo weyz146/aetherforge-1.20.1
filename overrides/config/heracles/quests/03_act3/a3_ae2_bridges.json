@@ -1,0 +1,77 @@
+{
+    "dependencies":  [
+                         "a3_ae2_auto"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "appmek:chemical_storage_cell_16k",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "b":  {
+                            "type":  "heracles:item",
+                            "item":  "appbot:fluix_mana_pool",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "a":  {
+                            "type":  "heracles:item",
+                            "item":  "arseng:me_source_jar",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  8
+                           },
+                    "w":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "ae2wtlib:wireless_universal_terminal",
+                                           "count":  1
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Источник + Мана + Газы в одной сети!"
+                                 },
+                    "description":  [
+                                        "По совету Кая объедините всю базу в единую сеть:",
+                                        "- **Ars Énergistique:** \u0007rseng:me_source_jar (Источник в ME)",
+                                        "- **Applied Botanics:** \u0007ppbot:fluix_mana_pool (Мана в ME)",
+                                        "- **Applied Mekanistics:** \u0007ppmek:chemical_storage_cell_16k (Газы в ME)"
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       272,
+                                                                                       -52
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "arseng:me_source_jar",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Три Моста Техномагии AE2"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

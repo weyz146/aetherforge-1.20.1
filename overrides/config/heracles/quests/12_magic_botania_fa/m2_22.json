@@ -1,0 +1,56 @@
+{
+    "dependencies":  [
+                         "m2_11",
+                         "m2_19"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:sphere_ancients",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  12
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Сфера Древних Миров собрана!"
+                                 },
+                    "description":  [
+                                        "Вы покорили Botania, Кузницу Гефеста и все 4 измерения — соберите **Сферу Синтеза: Древние Миры**!"
+                                    ],
+                    "groups":  {
+                                   "Магия II: Botania и Гефест":  {
+                                                                      "position":  [
+                                                                                       408,
+                                                                                       72
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:sphere_ancients",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "Мастер Древней Магии"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

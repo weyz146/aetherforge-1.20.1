@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "m2_10"
+                     ],
+    "tasks":  {
+                  "r":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:mana_ring_greater",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "f":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:flight_tiara",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  8
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Ангельские крылья Botania"
+                                 },
+                    "description":  [
+                                        "Соберите **Флюгель-тиару** и **Большое кольцо маны** — стильный магический полёт в любом измерении!"
+                                    ],
+                    "groups":  {
+                                   "Магия II: Botania и Гефест":  {
+                                                                      "position":  [
+                                                                                       272,
+                                                                                       64
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "botania:flight_tiara",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Флюгель-тиара Полёта"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

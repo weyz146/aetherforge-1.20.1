@@ -1,0 +1,53 @@
+{
+    "id":  "d08_act2_seal_complete",
+    "title":  "Акт II → III: Солнечное Ядро",
+    "description":  "Открытие Mekanism, AE2 и Подсада",
+    "start":  "s1",
+    "allowClose":  true,
+    "entries":  [
+                    {
+                        "id":  "s1",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Вторая Печать — Солнечное Ядро — активирована! Я разблокировала промышленный пакет уровня III: **Стальные корпуса Mekanism** и **ME-контроллер Applied Energistics 2**.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s2"
+                    },
+                    {
+                        "id":  "s2",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Начинается Акт III: «Архивы Подземелий». Постройте каменный портал в **The Undergarden** (активируется Катализатором), исследуйте пещеры **Alex\u0027s Caves** и одолейте Левиафана или Древнего Останка ради Глубинного Катализатора.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "endDialog":  true
+                    }
+                ]
+}

@@ -1,0 +1,64 @@
+{
+    "dependencies":  [
+                         "a2_nether_enter"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "twilightforest:hydra"
+                                       },
+                            "amount":  1,
+                            "title":  "Победить Гидру"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  7
+                           },
+                    "f":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "twilightforest:fiery_ingot",
+                                           "count":  8
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Поручение Валкана"
+                                 },
+                    "description":  [
+                                        "Вернитесь в **Сумеречный Лес** — в Огненных болотах ждёт трёхглавая **Гидра**! Отбивайте её огненные шары и бейте в открытые пасти ради *Огненных слитков* и *Угля Игниса*."
+                                    ],
+                    "groups":  {
+                                   "Акт II: Сломанные Крылья":  {
+                                                                    "position":  [
+                                                                                     136,
+                                                                                     196
+                                                                                 ]
+                                                                }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "twilightforest:hydra_trophy",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Возвращение в Сумерки: Гидра"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

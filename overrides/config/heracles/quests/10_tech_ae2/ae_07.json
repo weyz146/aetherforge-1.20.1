@@ -1,0 +1,67 @@
+{
+    "dependencies":  [
+                         "ae_04"
+                     ],
+    "tasks":  {
+                  "e":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:export_bus",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:storage_bus",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "i":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:import_bus",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Подключаем сундуки к ME"
+                                 },
+                    "description":  [
+                                        "**Шина хранения** мгновенно подключит ваши старые сундуки *Sophisticated Storage* в ME-сеть без перекладывания!"
+                                    ],
+                    "groups":  {
+                                   "Цифра: Applied Energistics 2":  {
+                                                                        "position":  [
+                                                                                         136,
+                                                                                         64
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ae2:storage_bus",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Шины: Импорт, Экспорт, Хранение"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "m1_12"
+                     ],
+    "tasks":  {
+                  "a":  {
+                            "type":  "heracles:item",
+                            "item":  "irons_spellbooks:arcane_anvil",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  4
+                           },
+                    "e":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "irons_spellbooks:arcane_essence",
+                                           "count":  12
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Апгрейд уровня свитков и брони"
+                                 },
+                    "description":  [
+                                        "Объединяйте одинаковые свитки для повышения уровня и накладывайте боевые заклинания прямо на мечи!"
+                                    ],
+                    "groups":  {
+                                   "Магия I: Ars Nouveau и Iron\u0027s":  {
+                                                                              "position":  [
+                                                                                               68,
+                                                                                               136
+                                                                                           ]
+                                                                          }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "irons_spellbooks:arcane_anvil",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Арканная наковальня"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

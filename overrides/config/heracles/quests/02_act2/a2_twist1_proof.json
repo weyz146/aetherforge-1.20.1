@@ -1,0 +1,58 @@
+{
+    "dependencies":  [
+                         "a2_aether_sun",
+                         "a2_nether_ignis"
+                     ],
+    "tasks":  {
+                  "p":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:archivist_seal_proof",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  10
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "☎ Срочная связь: Серафина, Валкан и Вейлан!"
+                                 },
+                    "description":  [
+                                        "# Раскрытие первой лжи АСТРЫ-7!",
+                                        "Соедините в верстаке **Солнечную Эссенцию**, **Уголь Игниса**, **Сумеречное Эхо** и **Бумагу** *(все трофеи боссов возвращаются обратно — не тратятся!)*.",
+                                        "**Сразу нажмите ПКМ по Эфирофону** — вас ждёт большая сцена и **первый важный моральный выбор кампании**!"
+                                    ],
+                    "groups":  {
+                                   "Акт II: Сломанные Крылья":  {
+                                                                    "position":  [
+                                                                                     344,
+                                                                                     72
+                                                                                 ]
+                                                                }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:archivist_seal_proof",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hearts.png",
+                    "title":  {
+                                  "text":  "⚠ ТВИСТ #1: Пломба Ордена"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

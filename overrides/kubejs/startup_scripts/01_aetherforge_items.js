@@ -1,13 +1,22 @@
 // ============================================================================
-// AETHERFORGE: RIFT LEGACY - Custom Progression Items & Relics (Startup Script)
+// AETHERFORGE: RIFT LEGACY v2.0 - Custom Progression Items, Spheres & Relics
 // ============================================================================
-// Все сюжетные Печати, трофеи боссов и техномагические компоненты сборки.
-// Используют ванильные базовые текстуры с уникальной окраской и свечением (glow),
-// чтобы гарантированно отображаться красиво без сторонних ресурспаков.
 
 StartupEvents.registry('item', event => {
   // --------------------------------------------------------------------------
-  // Промежуточные техномагические компоненты
+  // Коммуникатор сюжета и диалогов (VNDialog)
+  // --------------------------------------------------------------------------
+  event
+    .create('aetherphone')
+    .displayName('§b✦ Эфирофон Архитекторов ✦')
+    .texture('minecraft:item/amethyst_shard')
+    .color(0, 0x38BDF8)
+    .maxStackSize(1)
+    .rarity('epic')
+    .glow(true)
+
+  // --------------------------------------------------------------------------
+  // Промежуточные техномагические компоненты (для 200-300ч автоматизации)
   // --------------------------------------------------------------------------
   event
     .create('mana_infused_gear')
@@ -16,6 +25,23 @@ StartupEvents.registry('item', event => {
     .color(0, 0x4FD1FF)
     .maxStackSize(64)
     .rarity('uncommon')
+
+  event
+    .create('incomplete_chrono_core')
+    .displayName('§7Незавершённое Хроно-ядро')
+    .texture('minecraft:item/clock_00')
+    .color(0, 0x94A3B8)
+    .maxStackSize(16)
+    .rarity('common')
+
+  event
+    .create('chrono_core')
+    .displayName('§eХроно-ядро Архитекторов')
+    .texture('minecraft:item/clock_00')
+    .color(0, 0xFBBF24)
+    .maxStackSize(64)
+    .rarity('rare')
+    .glow(true)
 
   event
     .create('aetherium_blend')
@@ -34,8 +60,17 @@ StartupEvents.registry('item', event => {
     .rarity('epic')
     .glow(true)
 
+  event
+    .create('quantum_matrix')
+    .displayName('§bКвантовая Матрица')
+    .texture('minecraft:item/prismarine_crystals')
+    .color(0, 0x67E8F9)
+    .maxStackSize(64)
+    .rarity('epic')
+    .glow(true)
+
   // --------------------------------------------------------------------------
-  // Сюжетные трофеи боссов (выпадают через LootJS)
+  // Сюжетные улики и трофеи боссов (межпространственные ключи)
   // --------------------------------------------------------------------------
   event
     .create('twilight_echo')
@@ -65,10 +100,28 @@ StartupEvents.registry('item', event => {
     .glow(true)
 
   event
+    .create('archivist_seal_proof')
+    .displayName('§eУлика: Пломба Ордена Архитекторов')
+    .texture('minecraft:item/name_tag')
+    .color(0, 0xFDE047)
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
     .create('abyssal_catalyst')
     .displayName('§3Глубинный Катализатор')
     .texture('minecraft:item/heart_of_the_sea')
     .color(0, 0x22D3EE)
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('seed_datapad')
+    .displayName('§cУлика: Диск «Проект Семя»')
+    .texture('minecraft:item/music_disc_5')
+    .color(0, 0xF43F5E)
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -92,7 +145,7 @@ StartupEvents.registry('item', event => {
     .glow(true)
 
   // --------------------------------------------------------------------------
-  // Четыре Печати Эфирокузни (рубежи Актов I-IV)
+  // Четыре Печати Актов I-IV (многоразовые каталитические ключи)
   // --------------------------------------------------------------------------
   event
     .create('seal_resonance')
@@ -131,13 +184,79 @@ StartupEvents.registry('item', event => {
     .glow(true)
 
   // --------------------------------------------------------------------------
-  // Финальный артефакт кампании (Акт V)
+  // Шесть Сфер Синтеза (Акт V — кульминация всех веток на 200-300ч)
+  // --------------------------------------------------------------------------
+  event
+    .create('sphere_kinetics')
+    .displayName('§6Сфера Синтеза: Кинетика')
+    .texture('minecraft:item/magma_cream')
+    .color(0, 0xF59E0B)
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('sphere_thermodynamics')
+    .displayName('§cСфера Синтеза: Термодинамика')
+    .texture('minecraft:item/magma_cream')
+    .color(0, 0xEF4444)
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('sphere_atom')
+    .displayName('§aСфера Синтеза: Атом')
+    .texture('minecraft:item/magma_cream')
+    .color(0, 0x22C55E)
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('sphere_data')
+    .displayName('§bСфера Синтеза: Данные')
+    .texture('minecraft:item/magma_cream')
+    .color(0, 0x38BDF8)
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('sphere_arcana')
+    .displayName('§dСфера Синтеза: Аркана')
+    .texture('minecraft:item/magma_cream')
+    .color(0, 0xD946EF)
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('sphere_ancients')
+    .displayName('§eСфера Синтеза: Древние Миры')
+    .texture('minecraft:item/magma_cream')
+    .color(0, 0xFDE047)
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  // --------------------------------------------------------------------------
+  // Два Финальных Артефакта Концовок (Акт VI)
   // --------------------------------------------------------------------------
   event
     .create('aetherforge_heart')
-    .displayName('§d✦ Сердце Эфирокузни ✦')
+    .displayName('§d✦ Сердце Эфирокузни (Завет Гармонии) ✦')
     .texture('minecraft:item/nether_star')
     .color(0, 0xE879F9)
+    .maxStackSize(1)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('singularity_crown')
+    .displayName('§b✦ Корона Сингулярности (Порядок Машин) ✦')
+    .texture('minecraft:item/golden_helmet')
+    .color(0, 0x38BDF8)
     .maxStackSize(1)
     .rarity('epic')
     .glow(true)

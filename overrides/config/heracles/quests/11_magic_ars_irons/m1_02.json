@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "m1_01"
+                     ],
+    "tasks":  {
+                  "v":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:volcanic_sourcelink",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "m":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:mycelial_sourcelink",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  4
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Разные способы добычи маны"
+                                 },
+                    "description":  [
+                                        "**Вулканический источник** сжигает уголь/лаву, **Алхимический** пьёт зелья, а **Мицелиевый** ест вкусные блюда *Farmer\u0027s Delight*!"
+                                    ],
+                    "groups":  {
+                                   "Магия I: Ars Nouveau и Iron\u0027s":  {
+                                                                              "position":  [
+                                                                                               68,
+                                                                                               -64
+                                                                                           ]
+                                                                          }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ars_nouveau:volcanic_sourcelink",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Источники: Вулкан и Алхимия"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

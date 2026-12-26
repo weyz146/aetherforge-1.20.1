@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "m1_06"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:enchanters_sword",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "m":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:enchanters_mirror",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Заклинания на каждом ударе"
+                                 },
+                    "description":  [
+                                        "Наложите заклинание на **Меч Зачарователя** (бьёт + кастует!), а **Зеркало** применяет баффы прямо на вас со скидкой маны!"
+                                    ],
+                    "groups":  {
+                                   "Магия I: Ars Nouveau и Iron\u0027s":  {
+                                                                              "position":  [
+                                                                                               204,
+                                                                                               64
+                                                                                           ]
+                                                                          }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ars_nouveau:enchanters_sword",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Меч и Зеркало Зачарователя"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

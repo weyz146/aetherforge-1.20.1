@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "cr_01"
+                     ],
+    "tasks":  {
+                  "f":  {
+                            "type":  "heracles:item",
+                            "item":  "create:andesite_funnel",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "b":  {
+                            "type":  "heracles:item",
+                            "item":  "create:belt_connector",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  2
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Автоматическая логистика"
+                                 },
+                    "description":  [
+                                        "Соедините два вала **Механической лентой** и поставьте **Андезитовые воронки** для автоматических линий!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия I: Create и Поезда":  {
+                                                                        "position":  [
+                                                                                         68,
+                                                                                         64
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "create:belt_connector",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Конвейерные ленты"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

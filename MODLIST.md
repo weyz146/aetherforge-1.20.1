@@ -1,9 +1,9 @@
-# Полный список модов — AETHERFORGE: RIFT LEGACY v1.0.1
+# Полный список модов — AETHERFORGE: RIFT LEGACY v2.0.0
 
 - **Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
-- **Всего модов на клиенте:** `166`
-- **Всего модов на сервере:** `135` (автоматически исключены `31` client-only/LAN модов)
+- **Всего модов на клиенте:** `167`
+- **Всего модов на сервере:** `136` (автоматически исключены `31` client-only/LAN модов)
 
 ## Индустрия, энергетика и автоматизация
 
@@ -51,7 +51,6 @@
 | **Deeper and Darker** (`deeperdarker`) | `1.3.3-forge+1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/deeperdarker) |
 | **Dungeons and Taverns** (`dungeons-and-taverns`) | `3.0.3.f+mod` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/dungeons-and-taverns) |
 | **Explorify** (`explorify`) | `v1.6.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/explorify) |
-| **Incendium Legacy** (`incendium`) | `5.3.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/incendium) |
 | **L_Ender's Cataclysm** (`l_enders-cataclysm`) | `3.31` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/l_enders-cataclysm) |
 | **Lootr** (`lootr`) | `0.7.35.94` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/lootr) |
 | **Mowzie's Mobs** (`mowzies-mobs`) | `1.8.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/mowzies-mobs) |
@@ -116,6 +115,7 @@
 | **Max Health Fix** (`max-health-fix`) | `12.0.4` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/max-health-fix) |
 | **Odyssey Quests** (`odyssey-quests`) | `1.1.13` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/odyssey-quests) |
 | **Paxi** (`paxi`) | `1.20-Forge-4.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/paxi) |
+| **VNDialog** (`nvdialog`) | `1.1.2-1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/nvdialog) |
 
 ## Кооператив, звук, карта и интерфейс
 
@@ -191,6 +191,7 @@
 | **Geckolib** (`geckolib`) | `4.8.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/geckolib) |
 | **GuideME** (`guideme`) | `20.1.15` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/guideme) |
 | **Iceberg** (`iceberg`) | `1.1.25` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/iceberg) |
+| **Incendium Legacy** (`incendium-legacy`) | `uUqarp2H` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/incendium-legacy) |
 | **Iron's Lib** (`irons-lib`) | `1.20.1-2.5.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/irons-lib) |
 | **Kotlin for Forge** (`kotlin-for-forge`) | `4.13.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/kotlin-for-forge) |
 | **Lionfish-API** (`lionfish-api`) | `3.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/lionfish-api) |

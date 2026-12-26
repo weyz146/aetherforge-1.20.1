@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "mk_03"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:basic_energy_cube",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "a":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:alloy_reinforced",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Переход на Тир 2–3"
+                                 },
+                    "description":  [
+                                        "Обогащайте алмазы для **Усиленных сплавов** и стройте **Базовый / Совершенный энергокуб**!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия III: Mekanism и Атом":  {
+                                                                          "position":  [
+                                                                                           136,
+                                                                                           0
+                                                                                       ]
+                                                                      }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "mekanism:alloy_reinforced",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Усиленный сплав и Энергокуб"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

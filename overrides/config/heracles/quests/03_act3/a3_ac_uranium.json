@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "a3_alexs_caves"
+                     ],
+    "tasks":  {
+                  "u":  {
+                            "type":  "heracles:item",
+                            "item":  "alexscaves:uranium",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "h":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "alexscaves:hazmat_mask",
+                                           "count":  1
+                                       }
+                          },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Уран и Неодим для Кая"
+                                 },
+                    "description":  [
+                                        "Спуститесь в **Токсичные пещеры** (в защитном костюме!) ради **Урана** и в **Магнитные пещеры** ради неодима — Уран пригодится и для реакторов, и для расшифровки *Проекта Семя*!"
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       136,
+                                                                                       136
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "alexscaves:uranium",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Токсичные и Магнитные пещеры"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

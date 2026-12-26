@@ -1,45 +1,45 @@
 {
     "dependencies":  [
-                         "intro_welcome"
+                         "intro_book"
                      ],
     "tasks":  {
-                  "bp":  {
-                             "type":  "heracles:item",
-                             "item":  "sophisticatedbackpacks:backpack",
-                             "amount":  1,
-                             "collection":  "AUTOMATIC"
-                         }
+                  "i":  {
+                            "type":  "heracles:item",
+                            "item":  "sophisticatedbackpacks:backpack",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
               },
     "rewards":  {
-                    "iron":  {
-                                 "type":  "heracles:item",
-                                 "item":  {
-                                              "id":  "minecraft:iron_ingot",
-                                              "count":  8
-                                          }
-                             },
-                    "leather":  {
-                                    "type":  "heracles:item",
-                                    "item":  {
-                                                 "id":  "minecraft:leather",
-                                                 "count":  6
-                                             }
-                                }
+                    "l":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "minecraft:leather",
+                                           "count":  6
+                                       }
+                          },
+                    "i":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "minecraft:iron_ingot",
+                                           "count":  8
+                                       }
+                          }
                 },
     "display":  {
                     "subtitle":  {
-                                     "text":  "Порядок с первых минут"
+                                     "text":  "Удобство с первых минут"
                                  },
                     "description":  [
-                                        "Вы уже получили стартовый рюкзак **Sophisticated Backpacks**. Его можно надеть в слот спины (*Curios*) и открывать горячей клавишей, а позже улучшать до железного, алмазного и незеритового с магнитом и автокормлением."
+                                        "Наденьте стартовый **Рюкзак** в слот спины (*Curios*) и назначьте горячую клавишу открытия. Позже улучшите его до железного, золотого, алмазного и незеритового!"
                                     ],
                     "groups":  {
-                                   "0. Пролог и Кооператив":  {
-                                                                  "position":  [
-                                                                                   72,
-                                                                                   -36
-                                                                               ]
-                                                              }
+                                   "0. Пролог и Эфирофон":  {
+                                                                "position":  [
+                                                                                 136,
+                                                                                 -64
+                                                                             ]
+                                                            }
                                },
                     "icon":  {
                                  "item":  {
@@ -50,7 +50,7 @@
                              },
                     "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
                     "title":  {
-                                  "text":  "Походный рюкзак"
+                                  "text":  "Рюкзак Экспедиции"
                               }
                 },
     "settings":  {

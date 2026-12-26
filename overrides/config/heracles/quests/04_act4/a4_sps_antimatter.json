@@ -1,0 +1,68 @@
+{
+    "dependencies":  [
+                         "a4_turbine_polonium"
+                     ],
+    "tasks":  {
+                  "a":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:pellet_antimatter",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:sps_casing",
+                            "amount":  16,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  12
+                           },
+                    "i":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "kubejs:aetherium_ingot",
+                                           "count":  2
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Вершина физики Mekanism"
+                                 },
+                    "description":  [
+                                        "Постройте **Сверхкритический фазосдвигатель (SPS)** и синтезируйте **Гранулы Антиматерии** — самый драгоценный промышленный ресурс сборки!"
+                                    ],
+                    "groups":  {
+                                   "Акт IV: Проект Семя":  {
+                                                               "position":  [
+                                                                                204,
+                                                                                -96
+                                                                            ]
+                                                           }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "mekanism:pellet_antimatter",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "SPS и Антиматерия!"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

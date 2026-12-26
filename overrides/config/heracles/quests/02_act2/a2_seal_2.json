@@ -1,0 +1,74 @@
+{
+    "dependencies":  [
+                         "a2_chrono_core",
+                         "a2_hephaestus",
+                         "a2_twist1_proof"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:seal_solar",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "c":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "ae2:certus_quartz_crystal",
+                                           "count":  16
+                                       }
+                          },
+                    "e":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "thermal:enderium_ingot",
+                                           "count":  2
+                                       }
+                          },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  12
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Финал Акта II — открывает Mekanism и AE2!"
+                                 },
+                    "description":  [
+                                        "# Вторая Печать Эфирокузни!",
+                                        "Соберите **Солнечное Ядро** (Хроно-ядро, Люмиум, Сигналум, Террасталь, Деорум, Солнечная Эссенция, Уголь Игниса + Печать I, не тратится!).",
+                                        "\u003chr/\u003e",
+                                        "Открывает **Mekanism**, **Applied Energistics 2** и **Акт III: Архивы Подземелий**!"
+                                    ],
+                    "groups":  {
+                                   "Акт II: Сломанные Крылья":  {
+                                                                    "position":  [
+                                                                                     420,
+                                                                                     8
+                                                                                 ]
+                                                                }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:seal_solar",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "ПЕЧАТЬ II: Солнечное Ядро"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,74 @@
+{
+    "dependencies":  [
+                         "a3_ae2_controller"
+                     ],
+    "tasks":  {
+                  "e":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:pattern_encoding_terminal",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "p":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:pattern_provider",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "m":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:molecular_assembler",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  7
+                           },
+                    "b":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "ae2:blank_pattern",
+                                           "count":  16
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Поставщики шаблонов и ЦП"
+                                 },
+                    "description":  [
+                                        "Постройте ЦП крафта (16k Crafting Storage), **Терминал кодирования шаблонов** и блок из **Поставщиков шаблонов + Молекулярных сборщиков** — заказывайте сложные детали в один клик!"
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       204,
+                                                                                       -52
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ae2:molecular_assembler",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Автокрафт базы"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

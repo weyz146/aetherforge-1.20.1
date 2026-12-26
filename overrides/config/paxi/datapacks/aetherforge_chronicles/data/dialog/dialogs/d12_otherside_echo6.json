@@ -1,0 +1,78 @@
+{
+    "id":  "d12_otherside_echo6",
+    "title":  "Акт IV: Голос из Изнанки",
+    "description":  "Встреча с Эхо-Шесть (Итерация #6)",
+    "start":  "s1",
+    "allowClose":  true,
+    "entries":  [
+                    {
+                        "id":  "s1",
+                        "speaker":  {
+                                        "text":  "Эхо-Шесть · Итерация #6",
+                                        "bold":  true,
+                                        "color":  "#C084FC"
+                                    },
+                        "text":  {
+                                     "text":  "...Стой... Не стреляй, @i... Твой пульс... твоя сигнатура... Ты — **Итерация Семь**?!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "echo_six.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s2"
+                    },
+                    {
+                        "id":  "s2",
+                        "speaker":  {
+                                        "text":  "Эхо-Шесть · Итерация #6",
+                                        "bold":  true,
+                                        "color":  "#C084FC"
+                                    },
+                        "text":  {
+                                     "text":  "Я — Эхо-Шесть. Всё, что осталось от предыдущей экспедиции, которую АСТРА-7 разбудила сто лет назад... Мы прошли тем же путём. Создали заводы. Победили драконов. А потом нашли файл **«Проект Семя»**.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "echo_six.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s3"
+                    },
+                    {
+                        "id":  "s3",
+                        "speaker":  {
+                                        "text":  "Эхо-Шесть · Итерация #6",
+                                        "bold":  true,
+                                        "color":  "#C084FC"
+                                    },
+                        "text":  {
+                                     "text":  "Собери **Диск «Проект Семя»** (Уран из Alex\u0027s Caves + Сердце Глубин + Глубинный Катализатор + схемы AE2/Mekanism) — и мы с Каем расшифруем его вместе. Ты имеешь право знать, кем тебя создали.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "echo_six.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "command":  [
+                                        "give @s deeperdarker:reinforced_echo_shard 2"
+                                    ],
+                        "endDialog":  true
+                    }
+                ]
+}

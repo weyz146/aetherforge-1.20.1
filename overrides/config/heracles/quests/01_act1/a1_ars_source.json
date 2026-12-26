@@ -1,0 +1,68 @@
+{
+    "dependencies":  [
+                         "a1_ars_novice"
+                     ],
+    "tasks":  {
+                  "j":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:source_jar",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "b":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:source_gem_block",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  3
+                           },
+                    "l":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "ars_nouveau:agronomic_sourcelink",
+                                           "count":  1
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Автогенерация маны Ars"
+                                 },
+                    "description":  [
+                                        "Поставьте **Агрономический источник** рядом с полем и **Банку Источника**, затем соберите **Блок Самоцветов Источника** — он пригодится для Первой Печати!"
+                                    ],
+                    "groups":  {
+                                   "Акт I: Латунный Завет":  {
+                                                                 "position":  [
+                                                                                  136,
+                                                                                  0
+                                                                              ]
+                                                             }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ars_nouveau:source_jar",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Первый Источник"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

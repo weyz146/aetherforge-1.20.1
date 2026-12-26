@@ -1,0 +1,68 @@
+{
+    "dependencies":  [
+                         "a2_start"
+                     ],
+    "tasks":  {
+                  "d":  {
+                            "type":  "heracles:item",
+                            "item":  "create:deployer",
+                            "amount":  3,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "p":  {
+                            "type":  "heracles:item",
+                            "item":  "create:precision_mechanism",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           },
+                    "s":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "create:steam_engine",
+                                           "count":  1
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Автоматизация деплойерами"
+                                 },
+                    "description":  [
+                                        "Постройте конвейер с **Деплойерами** для массового выпуска **Точных механизмов** — они нужны для *Waystones*, *Хроно-ядер* и *Сферы Кинетики*!"
+                                    ],
+                    "groups":  {
+                                   "Акт II: Сломанные Крылья":  {
+                                                                    "position":  [
+                                                                                     68,
+                                                                                     -52
+                                                                                 ]
+                                                                }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "create:precision_mechanism",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Линия Точных механизмов"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

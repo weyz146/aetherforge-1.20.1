@@ -1,0 +1,55 @@
+{
+    "dependencies":  [
+                         "cr_13"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "create:schematicannon",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  4
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Копирование и стройка замков"
+                                 },
+                    "description":  [
+                                        "Сохраняйте чертежи и стройте огромные здания автоматически с помощью **Схематической пушки**!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия I: Create и Поезда":  {
+                                                                        "position":  [
+                                                                                         408,
+                                                                                         120
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "create:schematicannon",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Схематическая пушка"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,68 @@
+{
+    "dependencies":  [
+                         "a3_start"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:steel_casing",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "i":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:metallurgic_infuser",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           },
+                    "a":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "mekanism:alloy_infused",
+                                           "count":  8
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Сталь и Обогащённые сплавы"
+                                 },
+                    "description":  [
+                                        "Поставьте **Металлургический наполнитель** для выплавки **Стали** и **Насыщенных сплавов**, а затем соберите **Стальные корпуса** с помощью Печати II (не тратится!)."
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       68,
+                                                                                       -108
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "mekanism:metallurgic_infuser",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Металлургический наполнитель"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

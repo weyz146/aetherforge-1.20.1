@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "m1_17"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "irons_spellbooks:cast_time_ring",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "m":  {
+                            "type":  "heracles:item",
+                            "item":  "irons_spellbooks:mana_ring",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Мана, Перезарядка, Скорость каста"
+                                 },
+                    "description":  [
+                                        "Наденьте в слоты Curios **Кольцо маны**, **Кольцо перезарядки** и **Кольцо скорости каста**!"
+                                    ],
+                    "groups":  {
+                                   "Магия I: Ars Nouveau и Iron\u0027s":  {
+                                                                              "position":  [
+                                                                                               272,
+                                                                                               196
+                                                                                           ]
+                                                                          }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "irons_spellbooks:mana_ring",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Кольца Мага (Curios)"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

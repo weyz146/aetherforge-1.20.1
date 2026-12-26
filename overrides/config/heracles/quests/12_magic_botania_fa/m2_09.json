@@ -1,0 +1,67 @@
+{
+    "dependencies":  [
+                         "m2_06"
+                     ],
+    "tasks":  {
+                  "d":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:spark_upgrade_dominant",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:spark",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "r":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:spark_upgrade_recessive",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Мгновенная переброска маны"
+                                 },
+                    "description":  [
+                                        "Поставьте **Искры** с доминантным и рецессивным улучшениями — бассейны сами перекачивают ману к Плите Террастали!"
+                                    ],
+                    "groups":  {
+                                   "Магия II: Botania и Гефест":  {
+                                                                      "position":  [
+                                                                                       204,
+                                                                                       0
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "botania:spark",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Сеть Искр и Распределитель"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

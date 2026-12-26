@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "bs_14"
+                     ],
+    "tasks":  {
+                  "r":  {
+                            "type":  "heracles:item",
+                            "item":  "alexscaves:raygun",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "u":  {
+                            "type":  "heracles:item",
+                            "item":  "alexscaves:uranium_rod",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  8
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Токсичные пещеры"
+                                 },
+                    "description":  [
+                                        "Соберите **Урановый лучемёт** и **Ядерную печь** из Токсичных пещер!"
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        136,
+                                                                                        48
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "alexscaves:raygun",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Alex\u0027s Caves: Лучемёт и Ядерная печь"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

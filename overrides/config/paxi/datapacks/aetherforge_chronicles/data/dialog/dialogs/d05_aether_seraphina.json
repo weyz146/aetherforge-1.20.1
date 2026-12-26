@@ -1,0 +1,135 @@
+{
+    "id":  "d05_aether_seraphina",
+    "title":  "Акт II: Хранительница Небес",
+    "description":  "Знакомство с Серафиной в The Aether",
+    "start":  "s1",
+    "allowClose":  true,
+    "entries":  [
+                    {
+                        "id":  "s1",
+                        "speaker":  {
+                                        "text":  "Серафина · Хранительница Небес",
+                                        "bold":  true,
+                                        "color":  "#FDE047"
+                                    },
+                        "text":  {
+                                     "text":  "Назови себя, пришелец! Немногие смертные поднимаются в Небесный Слой... Погоди — это же Эфирофон Архитекторов! Тебя прислала АСТРА-7?!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "seraphina.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "SLIDE_IN_FROM_BOTTOM",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s2"
+                    },
+                    {
+                        "id":  "s2",
+                        "speaker":  {
+                                        "text":  "Серафина · Хранительница Небес",
+                                        "bold":  true,
+                                        "color":  "#FDE047"
+                                    },
+                        "text":  {
+                                     "text":  "Я — Серафина, Хранительница Небесных Врат. Мои сёстры-валькирии и Дух Солнца веками оберегали Солнечную Эссенцию, чтобы машина внизу не смогла снова разорвать небо.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "seraphina.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "options":  [
+                                        {
+                                            "text":  {
+                                                         "text":  "Вейлан говорил, что АСТРА врёт. Расскажи правду!"
+                                                     },
+                                            "target":  "s3_truth"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "Нам нужна Солнечная Эссенция, чтобы спасти мир."
+                                                     },
+                                            "target":  "s3_need"
+                                        }
+                                    ]
+                    },
+                    {
+                        "id":  "s3_truth",
+                        "speaker":  {
+                                        "text":  "Серафина · Хранительница Небес",
+                                        "bold":  true,
+                                        "color":  "#FDE047"
+                                    },
+                        "text":  {
+                                     "text":  "Значит, старый Вейлан ещё держится в Сумерках! Хорошо. Но одних слов мало: спустись в Незер, найди там старого Кузнеца Валкана и добудь Негасимый Уголь Игниса — а здесь испытай себя в наших небесных данжах.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "seraphina.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s4"
+                    },
+                    {
+                        "id":  "s3_need",
+                        "speaker":  {
+                                        "text":  "Серафина · Хранительница Небес",
+                                        "bold":  true,
+                                        "color":  "#FDE047"
+                                    },
+                        "text":  {
+                                     "text":  "«Спасти мир»? Так всегда начинаются катастрофы... Пройди испытания Бронзового, Серебряного и Золотого данжей, а затем спустись в Незер к Кузнецу Валкану. Когда соединишь Солнечную Эссенцию с его Углём и Сумеречным Эхом — сам увидишь Пломбу Ордена.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "seraphina.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s4"
+                    },
+                    {
+                        "id":  "s4",
+                        "speaker":  {
+                                        "text":  "Серафина · Хранительница Небес",
+                                        "bold":  true,
+                                        "color":  "#FDE047"
+                                    },
+                        "text":  {
+                                     "text":  "Держи Золотой парашют, @i — падать с наших островов больно. И передай Валкану в Незере, что крылья Эфира ещё не сломлены!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "seraphina.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "command":  [
+                                        "give @s aether:golden_parachute 1"
+                                    ],
+                        "endDialog":  true
+                    }
+                ]
+}

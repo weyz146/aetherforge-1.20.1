@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "a4_fission"
+                     ],
+    "tasks":  {
+                  "p":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:pellet_polonium",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "t":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanismgenerators:turbine_casing",
+                            "amount":  16,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  9
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Топливо эндгейма"
+                                 },
+                    "description":  [
+                                        "Подайте пар из реактора на **Промышленную турбину** (миллионы FE/тик!) и спрессуйте **Гранулы Полония** — ключ к Мека-костюму, Квантовым матрицам и Антиматерии!"
+                                    ],
+                    "groups":  {
+                                   "Акт IV: Проект Семя":  {
+                                                               "position":  [
+                                                                                136,
+                                                                                -96
+                                                                            ]
+                                                           }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "mekanism:pellet_polonium",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Турбина и Гранулы Полония"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

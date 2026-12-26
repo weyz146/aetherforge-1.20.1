@@ -1,0 +1,75 @@
+{
+    "id":  "d04_act1_seal_complete",
+    "title":  "Акт I → II: Резонатор Маны",
+    "description":  "Открытие Thermal, Небес и Незера",
+    "start":  "s1",
+    "allowClose":  true,
+    "entries":  [
+                    {
+                        "id":  "s1",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Первая Печать активна! Поздравляю команду, @i. Важно: сама Печать работает как многоразовый ключ — она НЕ тратится при крафте Машинных рамок Thermal!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s2"
+                    },
+                    {
+                        "id":  "s2",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Впереди Акт II: «Сломанные Крылья». Вам придётся часто перемещаться между мирами: постройте заводы Thermal и Хроно-ядра на линии Create, откройте небесный портал The Aether (светокамень + ведро воды) и спуститесь в Незер за Игнисом.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s3"
+                    },
+                    {
+                        "id":  "s3",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "И не забывайте возвращаться в Сумеречный Лес — за Гидрой, Ур-Гастом и Снежной Королевой! Чем больше миров вы свяжете через Waystones и поезда Create, тем быстрее пойдёт кампания.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "endDialog":  true
+                    }
+                ]
+}

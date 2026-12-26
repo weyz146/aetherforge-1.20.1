@@ -1,0 +1,64 @@
+{
+    "dependencies":  [
+                         "a2_aether_enter"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "aether:slider"
+                                       },
+                            "amount":  1,
+                            "title":  "Победить Слайдера"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           },
+                    "z":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "aether:zanite_gemstone",
+                                           "count":  8
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Кирка — лучшее оружие!"
+                                 },
+                    "description":  [
+                                        "Найдите вход в Бронзовый данж в скалах островов и одолейте каменного **Слайдера** (урон ему наносят ТОЛЬКО кирки!)."
+                                    ],
+                    "groups":  {
+                                   "Акт II: Сломанные Крылья":  {
+                                                                    "position":  [
+                                                                                     136,
+                                                                                     72
+                                                                                 ]
+                                                                }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "aether:bronze_dungeon_key",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Бронзовый данж: Слайдер"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

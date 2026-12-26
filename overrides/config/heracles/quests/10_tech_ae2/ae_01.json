@@ -1,0 +1,67 @@
+{
+    "dependencies":  [
+
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:charger",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "q":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:certus_quartz_crystal",
+                            "amount":  16,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "f":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:fluix_crystal",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  4
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Начало эры AE2"
+                                 },
+                    "description":  [
+                                        "Зарядите **Кристаллы Цертус-кварца** в **Заряднике** и сделайте первые **Кристаллы Флюикса** (можно варить в Миксере Create!)."
+                                    ],
+                    "groups":  {
+                                   "Цифра: Applied Energistics 2":  {
+                                                                        "position":  [
+                                                                                         0,
+                                                                                         0
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ae2:charger",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Зарядник и Цертус-кварц"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

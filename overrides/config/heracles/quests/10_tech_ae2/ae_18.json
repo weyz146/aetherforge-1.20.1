@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "ae_14"
+                     ],
+    "tasks":  {
+                  "r":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:quantum_ring",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "l":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:quantum_link",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  10
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "ME-сеть в любом измерении"
+                                 },
+                    "description":  [
+                                        "Постройте 2 **Квантовых кольца** с **Квантовой камерой связи** и связанной сингулярностью — ваша ME-сеть заработает в Незере, Aether, Сумерках и Крае!"
+                                    ],
+                    "groups":  {
+                                   "Цифра: Applied Energistics 2":  {
+                                                                        "position":  [
+                                                                                         408,
+                                                                                         -64
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ae2:quantum_ring",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Квантовый мост между мирами!"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,57 @@
+{
+    "dependencies":  [
+
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "bosses_of_mass_destruction:lich"
+                                       },
+                            "amount":  1,
+                            "title":  "Победить Ночного Лича"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Ищите через Soul Star"
+                                 },
+                    "description":  [
+                                        "Бросайте *Звезду Душ*, найдите башню **Ночного Лича** и заберите **2× Сумеречное Эхо**!"
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        204,
+                                                                                        -88
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "bosses_of_mass_destruction:ancient_anima",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "BoMD: Ночной Лич"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

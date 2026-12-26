@@ -1,0 +1,57 @@
+{
+    "dependencies":  [
+                         "a3_ac_uranium"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "cataclysm:the_leviathan"
+                                       },
+                            "amount":  1,
+                            "title":  "Победить Левиафана"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  10
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Затонувший город Cataclysm"
+                                 },
+                    "description":  [
+                                        "Призовите владыку глубин **Левиафана** *Жертвой бездны* в Затонувшем городе — эпичный подводный рейд на **2× Глубинный Катализатор**!"
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       204,
+                                                                                       136
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "cataclysm:abyssal_sacrifice",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Океан: ЛЕВИАФАН"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

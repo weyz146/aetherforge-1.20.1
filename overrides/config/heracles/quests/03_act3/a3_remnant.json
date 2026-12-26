@@ -1,0 +1,57 @@
+{
+    "dependencies":  [
+                         "a3_ug_forgotten"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "cataclysm:ancient_remnant"
+                                       },
+                            "amount":  1,
+                            "title":  "Победить Древнего Останка"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  9
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Проклятая пирамида Cataclysm"
+                                 },
+                    "description":  [
+                                        "Найдите в пустыне проклятую пирамиду, пробудите **Древнего Останка (Ancient Remnant)** — награда включает **2× Глубинный Катализатор**!"
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       204,
+                                                                                       72
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "cataclysm:necklace_of_the_desert",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Пустыня: Древний Останок"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

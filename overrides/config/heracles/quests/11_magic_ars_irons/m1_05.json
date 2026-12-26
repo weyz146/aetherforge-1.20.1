@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "m1_03"
+                     ],
+    "tasks":  {
+                  "d":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:drygmy_charm",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "w":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:whirlisprig_charm",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Фермы без убийств!"
+                                 },
+                    "description":  [
+                                        "**Вихрь** выращивает редкие растения и деревья, а **Дригми** собирает лут с мобов вокруг себя вообще без их убийства!"
+                                    ],
+                    "groups":  {
+                                   "Магия I: Ars Nouveau и Iron\u0027s":  {
+                                                                              "position":  [
+                                                                                               136,
+                                                                                               0
+                                                                                           ]
+                                                                          }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ars_nouveau:whirlisprig_charm",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Фамильяры: Вихрь и Дригми"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,73 @@
+{
+    "dependencies":  [
+                         "m2_05"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:rune_autumn",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "d":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:rune_winter",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "b":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:rune_summer",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "a":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:rune_spring",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Весна, Лето, Осень, Зима"
+                                 },
+                    "description":  [
+                                        "Соберите все 4 руны времён года — они открывают высшие реликвии, крылья и руны грехов!"
+                                    ],
+                    "groups":  {
+                                   "Магия II: Botania и Гефест":  {
+                                                                      "position":  [
+                                                                                       204,
+                                                                                       -64
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "botania:rune_spring",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Руны Сезонов"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

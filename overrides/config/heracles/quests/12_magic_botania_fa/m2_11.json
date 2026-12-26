@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "m2_08"
+                     ],
+    "tasks":  {
+                  "g":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:gaia_spreader",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "e":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:elven_spreader",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  7
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Лазерная передача маны"
+                                 },
+                    "description":  [
+                                        "Улучшите распространители до **Эльфийского**, а после победы над Гайей — до **Распространителя Гайи**!"
+                                    ],
+                    "groups":  {
+                                   "Магия II: Botania и Гефест":  {
+                                                                      "position":  [
+                                                                                       272,
+                                                                                       -64
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "botania:gaia_spreader",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Эльфийский и Гайя-распространители"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

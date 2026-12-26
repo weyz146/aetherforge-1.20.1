@@ -1,0 +1,265 @@
+{
+    "id":  "hub_aetherphone",
+    "title":  "Эфирофон — Меню связи",
+    "description":  "Выбор абонента по открытым измерениям",
+    "start":  "menu",
+    "allowClose":  true,
+    "entries":  [
+                    {
+                        "id":  "menu",
+                        "speaker":  {
+                                        "text":  "✦ ЭФИРОФОН АРХИТЕКТОРОВ ✦",
+                                        "bold":  true,
+                                        "color":  "#67E8F9"
+                                    },
+                        "text":  {
+                                     "text":  "Связь стабильна, @i. Выберите частоту для разговора с персонажами из разных измерений или спросите подсказку по сюжету:",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  0.85,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "options":  [
+                                        {
+                                            "text":  {
+                                                         "text":  "☎ АСТРА-7 (Куратор · Подсказка по Акту)"
+                                                     },
+                                            "target":  "call_astra"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "☎ Магистр Вейлан (Сумеречный Лес)"
+                                                     },
+                                            "target":  "call_veylan",
+                                            "visibility_command":  "execute if entity @s[tag=af_met_veylan]"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "☎ Серафина (Небеса The Aether)"
+                                                     },
+                                            "target":  "call_seraphina",
+                                            "visibility_command":  "execute if entity @s[tag=af_met_seraphina]"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "☎ Кузнец Валкан (Горнило Незера)"
+                                                     },
+                                            "target":  "call_valkan",
+                                            "visibility_command":  "execute if entity @s[tag=af_met_valkan]"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "☎ Инженер Кай «Ржавый» (Глубины)"
+                                                     },
+                                            "target":  "call_kai",
+                                            "visibility_command":  "execute if entity @s[tag=af_met_kai]"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "☎ Эхо-Шесть (Изнанка / Край)"
+                                                     },
+                                            "target":  "call_echo6",
+                                            "visibility_command":  "execute if entity @s[tag=af_met_echo6]"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "✕ Отключить Эфирофон"
+                                                     },
+                                            "target":  "close"
+                                        }
+                                    ]
+                    },
+                    {
+                        "id":  "call_astra",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Я всегда на связи, @i. Загляните в Книгу квестов (Heracles) — там 14 глав от базовых шестерён Create до 6 Сфер Синтеза. Если вы застряли, ищите следующий портал в новое измерение — там ждут новые союзники и трофеи.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "options":  [
+                                        {
+                                            "text":  {
+                                                         "text":  "Напомни про 4 Печати и Сферы"
+                                                     },
+                                            "target":  "astra_lore"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "Назад к списку частот"
+                                                     },
+                                            "target":  "menu"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "Конец связи"
+                                                     },
+                                            "target":  "close"
+                                        }
+                                    ]
+                    },
+                    {
+                        "id":  "astra_lore",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Печати I–IV работают как многоразовые ключи — они НЕ тратятся при крафте рамок Thermal, корпусов Mekanism и контроллера AE2. Стройте заводы, делите роли с друзьями и не бойтесь возвращаться в старые измерения за редкими компонентами!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "menu"
+                    },
+                    {
+                        "id":  "call_veylan",
+                        "speaker":  {
+                                        "text":  "Магистр Вейлан · Сумеречный Слой",
+                                        "bold":  true,
+                                        "color":  "#4ADE80"
+                                    },
+                        "text":  {
+                                     "text":  "Рад снова слышать твой голос, @i. Не верь всему, что говорит железная дева. В Сумеречном Лесу, Небесах и Ботании скрыта древняя сила — развивай Ars Nouveau, Iron\u0027s Spells и Botania, иначе машины поглотят тебя.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "veylan.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "menu"
+                    },
+                    {
+                        "id":  "call_seraphina",
+                        "speaker":  {
+                                        "text":  "Серафина · Хранительница Небес",
+                                        "bold":  true,
+                                        "color":  "#FDE047"
+                                    },
+                        "text":  {
+                                     "text":  "Небеса Эфира помнят клятву Архитекторов, @i. Когда добудешь и Солнечную Эссенцию, и Негасимый Уголь Валкана из Незера — соедини их с Сумеречным Эхом и бумагой. Увидишь Пломбу Ордена собственными глазами!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "seraphina.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "menu"
+                    },
+                    {
+                        "id":  "call_valkan",
+                        "speaker":  {
+                                        "text":  "Кузнец Валкан · Горнило Незера",
+                                        "bold":  true,
+                                        "color":  "#FB923C"
+                                    },
+                        "text":  {
+                                     "text":  "Ха! Живой ещё, @i? Правильно! Без хорошего молота, Кузницы Гефеста и сплавов Thermal (Сигналум, Люмиум, Эндериум) на Игниса и Предвестника лучше не лезть. Куй Хроно-ядра на линии Create — сэкономишь гору ресурсов!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "valkan.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "menu"
+                    },
+                    {
+                        "id":  "call_kai",
+                        "speaker":  {
+                                        "text":  "Инженер Кай «Ржавый» · Подземный Архив",
+                                        "bold":  true,
+                                        "color":  "#F59E0B"
+                                    },
+                        "text":  {
+                                     "text":  "Йоу, @i! Как там наша ME-сеть? Подключи к Applied Energistics 2 мосты Ars Énergistique, Applied Botanics и Applied Mekanistics — будешь качать ману, Источник и ядерные газы по одному кабелю! И копай уран в Alex\u0027s Caves для Диска «Проект Семя»!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "kai.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "menu"
+                    },
+                    {
+                        "id":  "call_echo6",
+                        "speaker":  {
+                                        "text":  "Эхо-Шесть · Итерация #6",
+                                        "bold":  true,
+                                        "color":  "#C084FC"
+                                    },
+                        "text":  {
+                                     "text":  "Итерация Семь... @i... Помни, ради чего мы создали Предвестника. Не позволь АСТРЕ-7 стереть живые миры — если только ты сам не выберешь её идеальную клетку. Выбор в Акте V остаётся за твоим отрядом.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "echo_six.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "menu"
+                    },
+                    {
+                        "id":  "close",
+                        "speaker":  {
+                                        "text":  "✦ ЭФИРОФОН АРХИТЕКТОРОВ ✦",
+                                        "bold":  true,
+                                        "color":  "#67E8F9"
+                                    },
+                        "text":  {
+                                     "text":  "Канал Эфирофона переведён в режим ожидания.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "endDialog":  true
+                    }
+                ]
+}

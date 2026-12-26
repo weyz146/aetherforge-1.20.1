@@ -1,0 +1,57 @@
+{
+    "dependencies":  [
+
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "mowziesmobs:ferrous_wroughtnaut"
+                                       },
+                            "amount":  1,
+                            "title":  "Победить Железного Кованого"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Mowzie\u0027s Mobs"
+                                 },
+                    "description":  [
+                                        "Найдите спящего рыцаря под землёй, увернитесь от удара топора и бейте в спину ради неразрушимого топора!"
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        0,
+                                                                                        -88
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "mowziesmobs:wrought_axe",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Охота: Железный Кованый"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

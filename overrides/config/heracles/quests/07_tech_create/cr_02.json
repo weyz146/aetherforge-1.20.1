@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "cr_01"
+                     ],
+    "tasks":  {
+                  "i":  {
+                            "type":  "heracles:item",
+                            "item":  "create:large_water_wheel",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  2
+                           },
+                    "c":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "create:cogwheel",
+                                           "count":  8
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Удвоенная сила вращения"
+                                 },
+                    "description":  [
+                                        "Большое водяное колесо даёт в два раза больше SU при меньшей скорости — ставьте каскадом!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия I: Create и Поезда":  {
+                                                                        "position":  [
+                                                                                         68,
+                                                                                         -64
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "create:large_water_wheel",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Большое водяное колесо"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,67 @@
+{
+    "dependencies":  [
+                         "m2_15"
+                     ],
+    "tasks":  {
+                  "e":  {
+                            "type":  "heracles:item",
+                            "item":  "forbidden_arcanus:soul_extractor",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "forbidden_arcanus:soul",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "a":  {
+                            "type":  "heracles:item",
+                            "item":  "forbidden_arcanus:aureal_bottle",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Извлекатель душ и Аурея"
+                                 },
+                    "description":  [
+                                        "Скрафтите **Извлекатель душ** (вытягивает **Души** из песка душ!) и **Бутылки Ауреи** для питания Кузницы Гефеста!"
+                                    ],
+                    "groups":  {
+                                   "Магия II: Botania и Гефест":  {
+                                                                      "position":  [
+                                                                                       136,
+                                                                                       148
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "forbidden_arcanus:soul_extractor",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Души и Кровь для Кузницы"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

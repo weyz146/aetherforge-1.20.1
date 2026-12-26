@@ -1,0 +1,67 @@
+{
+    "dependencies":  [
+                         "a4_sps_antimatter",
+                         "a4_quantum_matrix",
+                         "a4_ender_guardian"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:seal_rift",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  18
+                           },
+                    "g":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "botania:gaia_ingot",
+                                           "count":  1
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "⚠ ТВИСТ #3: АСТРА сбрасывает маску!"
+                                 },
+                    "description":  [
+                                        "# Четвёртая Печать Эфирокузни!",
+                                        "Объедините Антиматерию, Квантовую Матрицу, Слитки Эфирия, Сердце Глубин, Ядро Предвестника и Фрагмент Пустоты вокруг Печати III.",
+                                        "\u003chr/\u003e",
+                                        "**СРАЗУ ОТКРОЙТЕ ЭФИРОФОН!** АСТРА-7 раскрывает истинную цель Сингулярности, а все 5 ваших союзников ждут **выбора концовки** в **Акте V: Раскол Архитекторов**!"
+                                    ],
+                    "groups":  {
+                                   "Акт IV: Проект Семя":  {
+                                                               "position":  [
+                                                                                424,
+                                                                                0
+                                                                            ]
+                                                           }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:seal_rift",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "ПЕЧАТЬ IV: Матрица Разлома"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

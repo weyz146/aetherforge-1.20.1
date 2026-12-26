@@ -1,41 +1,37 @@
 {
     "dependencies":  [
-                         "intro_welcome"
+                         "intro_wakeup"
                      ],
     "tasks":  {
-                  "ok":  {
-                             "type":  "heracles:check",
-                             "title":  "Понятно!"
-                         }
+                  "c":  {
+                            "type":  "heracles:check",
+                            "title":  "Понятно!"
+                        }
               },
     "rewards":  {
-                    "scrolls":  {
-                                    "type":  "heracles:item",
-                                    "item":  {
-                                                 "id":  "waystones:warp_scroll",
-                                                 "count":  2
-                                             }
-                                }
+                    "s":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "waystones:warp_scroll",
+                                           "count":  3
+                                       }
+                          }
                 },
     "display":  {
                     "subtitle":  {
-                                     "text":  "Вместе веселее и быстрее"
+                                     "text":  "e4mc + Voice Bridge + Lootr"
                                  },
                     "description":  [
-                                        "В **Aetherforge** идеально распределять роли между друзьями:",
-                                        "- **Инженер:** строит заводы *Create*, линии *Thermal*, реакторы *Mekanism* и цифровую сеть *AE2*.",
-                                        "- **Маг:** изучает *Ars Nouveau*, *Iron\u0027s Spells*, *Botania* и *Кузницу Гефеста*.",
-                                        "- **Исследователь:** штурмует данжи, добывает реликвии и ведёт отряд на боссов.",
-                                        "\u003chr/\u003e",
-                                        "Для игры через **e4mc** без лицензии хост в меню *Открыть для сети* выставляет **Online Mode: OFF** и **Allow Flight: ON**. В сундуках **Lootr** лут у каждого друга свой!"
+                                        "В сборку встроены **e4mc**, **Voice Bridge** и **LAN Plug-n-Play**: хост при *Открыть для сети* ставит **Online Mode: OFF** и **Allow Flight: ON**.",
+                                        "Делите роли (**Инженер**, **Маг**, **Исследователь**) — в сундуках **Lootr** лут индивидуальный для каждого друга!"
                                     ],
                     "groups":  {
-                                   "0. Пролог и Кооператив":  {
-                                                                  "position":  [
-                                                                                   0,
-                                                                                   60
-                                                                               ]
-                                                              }
+                                   "0. Пролог и Эфирофон":  {
+                                                                "position":  [
+                                                                                 68,
+                                                                                 -64
+                                                                             ]
+                                                            }
                                },
                     "icon":  {
                                  "item":  {
@@ -44,9 +40,9 @@
                                           },
                                  "type":  "heracles:item"
                              },
-                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hearts.png",
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/circles.png",
                     "title":  {
-                                  "text":  "Кооператив и Роли"
+                                  "text":  "Кооператив без лицензии"
                               }
                 },
     "settings":  {

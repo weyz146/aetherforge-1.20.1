@@ -1,0 +1,79 @@
+{
+    "id":  "d06_nether_valkan",
+    "title":  "Акт II: Горнило Незера",
+    "description":  "Знакомство с Кузнецом Валканом",
+    "start":  "s1",
+    "allowClose":  true,
+    "entries":  [
+                    {
+                        "id":  "s1",
+                        "speaker":  {
+                                        "text":  "Кузнец Валкан · Горнило Незера",
+                                        "bold":  true,
+                                        "color":  "#FB923C"
+                                    },
+                        "text":  {
+                                     "text":  "Ого, свежая кровь в печи! Здорово, @i! Я — Кузнец Валкан. Когда-то ковал корпуса для самой Эфирокузни, а потом послал АСТРУ к чертям и ушёл сюда, поближе к настоящему огню.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "valkan.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "SLIDE_IN_FROM_BOTTOM",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s2"
+                    },
+                    {
+                        "id":  "s2",
+                        "speaker":  {
+                                        "text":  "Кузнец Валкан · Горнило Незера",
+                                        "bold":  true,
+                                        "color":  "#FB923C"
+                                    },
+                        "text":  {
+                                     "text":  "Если ищешь Негасимый Уголь Игниса — готовь лучшую броню, зелья огнестойкости и боевую магию Iron\u0027s Spells. Пылающая Арена Игниса и Кузница Незеритового Чудовища (Cataclysm) ошибок не прощают! Хотя можешь и в Сумеречном Лесу с Гидрой потягаться.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "valkan.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s3"
+                    },
+                    {
+                        "id":  "s3",
+                        "speaker":  {
+                                        "text":  "Кузнец Валкан · Горнило Незера",
+                                        "bold":  true,
+                                        "color":  "#FB923C"
+                                    },
+                        "text":  {
+                                     "text":  "Запомни совет старого кузнеца: построй дома **Кузницу Гефеста** (Forbidden \u0026 Arcanus) и линию **Хроно-ядер** в Create + Thermal. А когда добудешь и мой Уголь, и Солнечную Эссенцию Серафины — сложи их с Сумеречным Эхом и бумагой. Ждёт тебя большой сюрприз!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "valkan.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "command":  [
+                                        "give @s minecraft:potion{Potion:\"minecraft:long_fire_resistance\"} 1",
+                                        "give @s thermal:invar_ingot 4"
+                                    ],
+                        "endDialog":  true
+                    }
+                ]
+}

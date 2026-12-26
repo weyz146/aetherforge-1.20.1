@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "m2_15"
+                     ],
+    "tasks":  {
+                  "o":  {
+                            "type":  "heracles:item",
+                            "item":  "forbidden_arcanus:obsidian_skull",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "q":  {
+                            "type":  "heracles:item",
+                            "item":  "forbidden_arcanus:quantum_catcher",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Полезные артефакты"
+                                 },
+                    "description":  [
+                                        "**Обсидиановый череп** даёт иммунитет к огню в инвентаре, а **Квантовый ловец** переносит любых мобов в кармане!"
+                                    ],
+                    "groups":  {
+                                   "Магия II: Botania и Гефест":  {
+                                                                      "position":  [
+                                                                                       204,
+                                                                                       204
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "forbidden_arcanus:obsidian_skull",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Обсидиановый череп и Ловец"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

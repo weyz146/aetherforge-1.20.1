@@ -1,0 +1,57 @@
+{
+    "dependencies":  [
+                         "intro_book"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "comforts:sleeping_bag_gray",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "a":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "minecraft:golden_apple",
+                                           "count":  2
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Ночёвки без сброса дома"
+                                 },
+                    "description":  [
+                                        "**Спальник (Comforts)** позволяет пропустить ночь в экспедиции, не сбивая точку возрождения у вашей домашней кровати. А при смерти все вещи надёжно лежат в **Трупе (Corpse)**!"
+                                    ],
+                    "groups":  {
+                                   "0. Пролог и Эфирофон":  {
+                                                                "position":  [
+                                                                                 136,
+                                                                                 64
+                                                                             ]
+                                                            }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "comforts:sleeping_bag_gray",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Походный спальник"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

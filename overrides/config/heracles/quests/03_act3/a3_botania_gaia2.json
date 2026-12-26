@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "a3_botania_gaia1"
+                     ],
+    "tasks":  {
+                  "g":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:gaia_ingot",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  9
+                           },
+                    "p":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "botania:pixie_dust",
+                                           "count":  8
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Слиток Духа Гайи"
+                                 },
+                    "description":  [
+                                        "Скуйте **Слиток Духа Гайи** и призовите усиленного **Стража Гайи II** — с него падают легендарные *Кости Судьбы* с артефактами и горы Духов Гайи!"
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       204,
+                                                                                       8
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "botania:gaia_ingot",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Страж Гайи II и Реликвии"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

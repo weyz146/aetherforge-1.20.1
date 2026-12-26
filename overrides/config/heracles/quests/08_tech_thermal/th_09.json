@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "th_06"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "thermal:machine_centrifuge",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "thermal:machine_sawmill",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  4
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Глубокая переработка"
+                                 },
+                    "description":  [
+                                        "**Лесопилка** даёт 6 досок с бревна + опилки, а **Центрифуга** разделяет сложные смеси и соты!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия II: Thermal Series":  {
+                                                                        "position":  [
+                                                                                         204,
+                                                                                         0
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "thermal:machine_sawmill",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Лесопилка и Центрифуга"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

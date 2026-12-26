@@ -1,0 +1,68 @@
+{
+    "dependencies":  [
+                         "a2_terrasteel"
+                     ],
+    "tasks":  {
+                  "e":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:elementium_ingot",
+                            "amount":  6,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "p":  {
+                            "type":  "heracles:item",
+                            "item":  "botania:alfheim_portal",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "d":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "botania:dragonstone",
+                                           "count":  4
+                                       }
+                          },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Элементий и Драконий камень"
+                                 },
+                    "description":  [
+                                        "Постройте **Портал в Альфхейм**, обновите Лексикон и обменяйте Манасталь на **Элементий** — нужен для автоматизации легендарных чернил и эндгейма!"
+                                    ],
+                    "groups":  {
+                                   "Акт II: Сломанные Крылья":  {
+                                                                    "position":  [
+                                                                                     204,
+                                                                                     8
+                                                                                 ]
+                                                                }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "botania:alfheim_portal",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Врата Альфхейма"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

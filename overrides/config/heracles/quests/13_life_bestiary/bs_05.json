@@ -1,0 +1,57 @@
+{
+    "dependencies":  [
+                         "bs_04"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "bosses_of_mass_destruction:gauntlet"
+                                       },
+                            "amount":  1,
+                            "title":  "Победить Перчатку Незера"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  7
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Огненная арена в Незере"
+                                 },
+                    "description":  [
+                                        "Разрушьте гигантскую каменную **Перчатку Незера** ради *Пылающего глаза* и *Угля Игниса*!"
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        272,
+                                                                                        -88
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "bosses_of_mass_destruction:blazing_eye",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "BoMD: Перчатка Незера"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

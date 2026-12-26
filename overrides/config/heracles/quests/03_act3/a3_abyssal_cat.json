@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "a3_remnant"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:abyssal_catalyst",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           },
+                    "e":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "thermal:enderium_ingot",
+                                           "count":  4
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Любой из 5 боссов Акта III"
+                                 },
+                    "description":  [
+                                        "**Глубинный Катализатор** падает с *Левиафана* (×2), *Древнего Останка* (×2), *Забытого Стража* (×1), *Цветка Пустоты* (×1) и *Капитана Корнелии* (75%)."
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       272,
+                                                                                       104
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:abyssal_catalyst",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Трофей: Глубинный Катализатор"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

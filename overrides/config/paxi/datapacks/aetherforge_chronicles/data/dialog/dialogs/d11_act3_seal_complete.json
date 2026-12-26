@@ -1,0 +1,53 @@
+{
+    "id":  "d11_act3_seal_complete",
+    "title":  "Акт III → IV: Протокол Предвестника",
+    "description":  "Кай находит координаты Изнанки",
+    "start":  "s1",
+    "allowClose":  true,
+    "entries":  [
+                    {
+                        "id":  "s1",
+                        "speaker":  {
+                                        "text":  "Инженер Кай «Ржавый» · Подземный Архив",
+                                        "bold":  true,
+                                        "color":  "#F59E0B"
+                                    },
+                        "text":  {
+                                     "text":  "ЕСТЬ! Третья Печать взломала закрытый шлюз! @i, держись крепче — я только что вытащил из архива странный код: «Итерация #6 — сигнал потерян в Изнанке (Otherside)».",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "kai.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s2"
+                    },
+                    {
+                        "id":  "s2",
+                        "speaker":  {
+                                        "text":  "Инженер Кай «Ржавый» · Подземный Архив",
+                                        "bold":  true,
+                                        "color":  "#F59E0B"
+                                    },
+                        "text":  {
+                                     "text":  "Добей Хранителя (Warden) в Древнем городе, открой портал в **Otherside** (Deeper and Darker) и найди, кто шлёт сигнал оттуда! А дома запускай Ядерный реактор деления Mekanism — нам понадобятся Полоний, Антиматерия и Слитки Эфирия!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "kai.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "endDialog":  true
+                    }
+                ]
+}

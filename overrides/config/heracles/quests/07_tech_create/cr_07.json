@@ -1,0 +1,55 @@
+{
+    "dependencies":  [
+                         "cr_04"
+                     ],
+    "tasks":  {
+                  "h":  {
+                            "type":  "heracles:item",
+                            "item":  "create:mechanical_harvester",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  3
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Еда для кулинарии и Ars"
+                                 },
+                    "description":  [
+                                        "**Механический комбайн** автоматически собирает и сажает урожай — идеально для *Farmer\u0027s Delight* и *Агрономического источника*!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия I: Create и Поезда":  {
+                                                                        "position":  [
+                                                                                         136,
+                                                                                         64
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "create:mechanical_harvester",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Ферма урожая: Жатва"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,67 @@
+{
+    "dependencies":  [
+                         "a3_mek_atomic",
+                         "a3_ae2_bridges",
+                         "a3_irons_top",
+                         "a3_abyssal_cat"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:seal_abyssal",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  14
+                           },
+                    "b":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "kubejs:aetherium_blend",
+                                           "count":  3
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Финал Акта III — взлом архивов Кая!"
+                                 },
+                    "description":  [
+                                        "# Третья Печать Эфирокузни!",
+                                        "Соберите **Протокол Предвестника** (Эндериум, Атомный сплав, Совершенная схема, Инженерный процессор AE2, Дух Гайи, Забытый слиток, Глубинный Катализатор + Печать II).",
+                                        "**Примите срочный звонок Кая на Эфирофоне** — он нашёл след Итерации #6 в Изнанке (*Otherside*)!"
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       360,
+                                                                                       8
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:seal_abyssal",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "ПЕЧАТЬ III: Протокол Предвестника"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,63 @@
+{
+    "dependencies":  [
+                         "a2_thermal_alloys",
+                         "a2_create_prec"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:chrono_core",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           },
+                    "c":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "kubejs:chrono_core",
+                                           "count":  2
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Сборочная линия Create Sequenced Assembly!"
+                                 },
+                    "description":  [
+                                        "**Хроно-ядро** можно скрафтить вручную, но на **конвейерной линии Create (Sequenced Assembly)** оно в разы дешевле! Понадобится для Печати II, Квантовых матриц и Сфер Акта V."
+                                    ],
+                    "groups":  {
+                                   "Акт II: Сломанные Крылья":  {
+                                                                    "position":  [
+                                                                                     204,
+                                                                                     -108
+                                                                                 ]
+                                                                }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:chrono_core",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Хроно-ядро Архитекторов"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

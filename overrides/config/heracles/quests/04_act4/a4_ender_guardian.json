@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "a4_harbinger_boss"
+                     ],
+    "tasks":  {
+                  "f":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:void_fragment",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "v":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "cataclysm:void_core",
+                                           "count":  1
+                                       }
+                          },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  14
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "2× Фрагмент Пустоты"
+                                 },
+                    "description":  [
+                                        "Отправляйтесь в **Край** в Разрушенную Цитадель и сразитесь со **Стражем Края (Ender Guardian)** — за победу гарантированно выпадает **2× Фрагмент Пустоты**!"
+                                    ],
+                    "groups":  {
+                                   "Акт IV: Проект Семя":  {
+                                                               "position":  [
+                                                                                344,
+                                                                                88
+                                                                            ]
+                                                           }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:void_fragment",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Край: СТРАЖ КРАЯ (Ender Guardian)"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

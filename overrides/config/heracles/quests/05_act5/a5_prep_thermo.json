@@ -1,0 +1,67 @@
+{
+    "dependencies":  [
+                         "a5_choice"
+                     ],
+    "tasks":  {
+                  "e":  {
+                            "type":  "heracles:item",
+                            "item":  "thermal:enderium_ingot",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "thermal:signalum_ingot",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "l":  {
+                            "type":  "heracles:item",
+                            "item":  "thermal:lumium_ingot",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Подготовка к Сфере 2/6"
+                                 },
+                    "description":  [
+                                        "Подготовьте запас высших сплавов *Thermal*: **Эндериум**, **Люмиум**, **Сигналум**, **Инвар** и *Машинные рамки*."
+                                    ],
+                    "groups":  {
+                                   "Акт V: Раскол Архитекторов":  {
+                                                                      "position":  [
+                                                                                       84,
+                                                                                       -90
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "thermal:enderium_ingot",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Линия Термодинамики"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

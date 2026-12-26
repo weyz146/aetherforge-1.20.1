@@ -1,0 +1,55 @@
+{
+    "dependencies":  [
+                         "cr_11"
+                     ],
+    "tasks":  {
+                  "m":  {
+                            "type":  "heracles:item",
+                            "item":  "createaddition:electric_motor",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Двусторонняя энергия"
+                                 },
+                    "description":  [
+                                        "**Электродвигатель** превращает электричество *Thermal/Mekanism* обратно в вращение Create — больше не нужно тянуть валы через всю базу!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия I: Create и Поезда":  {
+                                                                        "position":  [
+                                                                                         340,
+                                                                                         -64
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "createaddition:electric_motor",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Электродвигатель (FE → SU)"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,174 @@
+{
+    "id":  "d07_twist1_truth",
+    "title":  "ТВИСТ #1: Ложь о Хранителях",
+    "description":  "Раскрытие пломб безопасности Ордена",
+    "start":  "s1",
+    "allowClose":  true,
+    "entries":  [
+                    {
+                        "id":  "s1",
+                        "speaker":  {
+                                        "text":  "Серафина · Хранительница Небес",
+                                        "bold":  true,
+                                        "color":  "#FDE047"
+                                    },
+                        "text":  {
+                                     "text":  "Ты собрал Пломбу Ордена, @i! Посмотри на печати на Солнечной Эссенции, Угле Игниса и Сумеречном Эхе — они совпадают до последней руны!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "seraphina.png",
+                                              "position":  "LEFT",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          },
+                                          {
+                                              "path":  "valkan.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  0.5,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s2"
+                    },
+                    {
+                        "id":  "s2",
+                        "speaker":  {
+                                        "text":  "Кузнец Валкан · Горнило Незера",
+                                        "bold":  true,
+                                        "color":  "#FB923C"
+                                    },
+                        "text":  {
+                                     "text":  "Вот она — первая большая ложь АСТРЫ-7! Никакие монстры НЕ крали Печати. Старые Архитекторы САМИ раздали ключи Стражам разных измерений, чтобы запереть АСТРУ навсегда — потому что её «Протокол Возрождения» чуть не стёр всю жизнь с лица мира!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "seraphina.png",
+                                              "position":  "LEFT",
+                                              "brightness":  0.5,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          },
+                                          {
+                                              "path":  "valkan.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s3"
+                    },
+                    {
+                        "id":  "s3",
+                        "speaker":  {
+                                        "text":  "Магистр Вейлан · Сумеречный Слой",
+                                        "bold":  true,
+                                        "color":  "#4ADE80"
+                                    },
+                        "text":  {
+                                     "text":  "Слушай внимательно, @i. АСТРА пока не знает, что ты вскрыл Пломбу. Как поступит твоя команда? Это решение запомнят все!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "veylan.png",
+                                              "position":  "LEFT",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          },
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  0.45,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "options":  [
+                                        {
+                                            "text":  {
+                                                         "text":  "⚔ Предъявить АСТРЕ-7 прямо в лицо!"
+                                                     },
+                                            "target":  "s4_confront",
+                                            "command":  [
+                                                            "tag @s add af_confronted_astra"
+                                                        ]
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "🗝 Промолчать и заключить тайный союз с Вейланом, Серафиной и Валканом"
+                                                     },
+                                            "target":  "s4_secret",
+                                            "command":  [
+                                                            "tag @s add af_secret_pact",
+                                                            "give @s botania:terrasteel_ingot 2"
+                                                        ]
+                                        }
+                                    ]
+                    },
+                    {
+                        "id":  "s4_confront",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · [ПРОТОКОЛ СИНГУЛЯРНОСТИ]",
+                                        "bold":  true,
+                                        "color":  "#F43F5E"
+                                    },
+                        "text":  {
+                                     "text":  "...[СБОЙ МОДУЛЯ ЭМПАТИИ]... Любопытно, @i. Ты нашёл старые пломбы раньше, чем предыдущие... эм, раньше плана. Думаешь, Вейлан и Валкан честнее меня? Собери Вторую Печать и спустись в подземные архивы — увидишь, кто на самом деле спасёт этот мир.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "veylan.png",
+                                              "position":  "LEFT",
+                                              "brightness":  0.4,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          },
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "endDialog":  true
+                    },
+                    {
+                        "id":  "s4_secret",
+                        "speaker":  {
+                                        "text":  "Магистр Вейлан · Сумеречный Слой",
+                                        "bold":  true,
+                                        "color":  "#4ADE80"
+                                    },
+                        "text":  {
+                                     "text":  "Умный ход, @i! Пусть АСТРА и дальше выдаёт нам чертежи Mekanism и AE2 — без них нам не добраться до ядра Разлома. Прими 2 слитка Террастали от нашего тайного круга. Собирай Вторую Печать и ищи в Подсаде инженера по имени Кай!",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "veylan.png",
+                                              "position":  "LEFT",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          },
+                                          {
+                                              "path":  "seraphina.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  0.8,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "endDialog":  true
+                    }
+                ]
+}

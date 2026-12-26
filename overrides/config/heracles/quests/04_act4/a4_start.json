@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "a3_seal_3"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:check",
+                            "title":  "Начать Акт IV"
+                        }
+              },
+    "rewards":  {
+                    "h":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "mekanism:hdpe_sheet",
+                                           "count":  8
+                                       }
+                          },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Ядерная энергия, Изнанка и Правда"
+                                 },
+                    "description":  [
+                                        "# Акт IV — Расшифровка Прошлого",
+                                        "Кай взломал закрытый сектор архивов. Постройте **Ядерный реактор и SPS (Антиматерия)**, выкуйте **Слитки Эфирия** и **Квантовые Матрицы**, зайдите в **Otherside** к **Эхо-Шесть** и встретьтесь с **Предвестником**!"
+                                    ],
+                    "groups":  {
+                                   "Акт IV: Проект Семя":  {
+                                                               "position":  [
+                                                                                0,
+                                                                                0
+                                                                            ]
+                                                           }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:seal_abyssal",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "Архив #04: Проект Семя"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

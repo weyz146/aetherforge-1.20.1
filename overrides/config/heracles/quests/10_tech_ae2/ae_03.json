@@ -1,0 +1,73 @@
+{
+    "dependencies":  [
+                         "ae_01"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:calculation_processor",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "l":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:logic_processor",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "i":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:inscriber",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "e":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:engineering_processor",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Логика, Вычисление, Инженерия"
+                                 },
+                    "description":  [
+                                        "Поставьте 4–5 **Высекателей** для автоматической штамповки всех трёх видов процессоров AE2!"
+                                    ],
+                    "groups":  {
+                                   "Цифра: Applied Energistics 2":  {
+                                                                        "position":  [
+                                                                                         68,
+                                                                                         0
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ae2:inscriber",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Авто-высекатели процессоров"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

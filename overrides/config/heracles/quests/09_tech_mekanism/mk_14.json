@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "mk_11"
+                     ],
+    "tasks":  {
+                  "h":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:hazmat_mask",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:isotopic_centrifuge",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  8
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Изотопная центрифуга"
+                                 },
+                    "description":  [
+                                        "Переработайте уран + плавиковую кислоту в гексафторид урана и обогатите его в **Изотопной центрифуге** в делящееся топливо!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия III: Mekanism и Атом":  {
+                                                                          "position":  [
+                                                                                           340,
+                                                                                           -64
+                                                                                       ]
+                                                                      }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "mekanism:isotopic_centrifuge",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Ядерное топливо (UF6)"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,56 @@
+{
+    "dependencies":  [
+                         "mk_21",
+                         "mk_22"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:sphere_atom",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  12
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Сфера Атома собрана!"
+                                 },
+                    "description":  [
+                                        "Вы овладели атомом и антиматерией — соберите **Сферу Синтеза: Атом**!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия III: Mekanism и Атом":  {
+                                                                          "position":  [
+                                                                                           544,
+                                                                                           32
+                                                                                       ]
+                                                                      }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:sphere_atom",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "Мастер Mekanism"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

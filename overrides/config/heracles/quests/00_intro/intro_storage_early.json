@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "intro_sleep"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "sophisticatedstorage:iron_chest",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  2
+                           },
+                    "i":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "minecraft:chest",
+                                           "count":  8
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Sophisticated Storage"
+                                 },
+                    "description":  [
+                                        "Улучшайте обычные сундуки и бочки с помощью *Sophisticated Storage* — уже в Акте I вы свяжете их в единый терминал *Tom\u0027s Storage*, а в Акте III подключите к цифровой сети *AE2*!"
+                                    ],
+                    "groups":  {
+                                   "0. Пролог и Эфирофон":  {
+                                                                "position":  [
+                                                                                 204,
+                                                                                 64
+                                                                             ]
+                                                            }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "sophisticatedstorage:iron_chest",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Порядок на старте"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "mk_14"
+                     ],
+    "tasks":  {
+                  "r":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanismgenerators:control_rod_assembly",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "p":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanismgenerators:fission_reactor_port",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  9
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Порты и Стержни управления"
+                                 },
+                    "description":  [
+                                        "Соберите **Стержни управления** и **Порты реактора деления** — всегда держите охлаждение водой на максимуме!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия III: Mekanism и Атом":  {
+                                                                          "position":  [
+                                                                                           340,
+                                                                                           0
+                                                                                       ]
+                                                                      }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "mekanismgenerators:fission_reactor_port",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Запуск Реактора деления"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

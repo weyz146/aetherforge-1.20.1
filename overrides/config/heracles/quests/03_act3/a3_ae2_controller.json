@@ -1,0 +1,74 @@
+{
+    "dependencies":  [
+                         "a3_ae2_inscribe"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:controller",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "d":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:drive",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "t":  {
+                            "type":  "heracles:item",
+                            "item":  "ae2:crafting_terminal",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           },
+                    "s":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "ae2:item_storage_cell_16k",
+                                           "count":  2
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Контроллер, Дисковод, Терминал"
+                                 },
+                    "description":  [
+                                        "Используйте **Печать II** (не тратится!) для сборки **ME-контроллера**, подключите **Дисковод** с ячейками и **ME-терминал крафта** — прощай, хаос в сундуках!"
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       136,
+                                                                                       -52
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ae2:controller",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Ядро ME-сети"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

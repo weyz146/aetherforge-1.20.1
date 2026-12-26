@@ -1,0 +1,67 @@
+{
+    "dependencies":  [
+                         "bs_19"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "farmersdelight:stuffed_pumpkin_block",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "b":  {
+                            "type":  "heracles:item",
+                            "item":  "farmersdelight:honey_glazed_ham_block",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "a":  {
+                            "type":  "heracles:item",
+                            "item":  "farmersdelight:roast_chicken_block",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Праздничные блюда на стол"
+                                 },
+                    "description":  [
+                                        "Приготовьте **Запечённую курицу**, **Медовую ветчину** и **Фаршированную тыкву** — поставьте на общий стол перед рейдом!"
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        68,
+                                                                                        116
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "farmersdelight:roast_chicken_block",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hearts.png",
+                    "title":  {
+                                  "text":  "Пир для всей команды!"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

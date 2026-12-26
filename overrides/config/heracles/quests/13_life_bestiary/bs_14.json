@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "bs_13"
+                     ],
+    "tasks":  {
+                  "h":  {
+                            "type":  "heracles:item",
+                            "item":  "alexscaves:diving_helmet",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "alexscaves:submarine",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  7
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Подводная лодка!"
+                                 },
+                    "description":  [
+                                        "Постройте настоящую **Подводную лодку** и **Водолазный шлем** для исследования Глубоководной впадины!"
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        68,
+                                                                                        48
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "alexscaves:submarine",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Alex\u0027s Caves: Бездны Океана"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

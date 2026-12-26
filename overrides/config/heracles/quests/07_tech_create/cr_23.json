@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "cr_20"
+                     ],
+    "tasks":  {
+                  "r":  {
+                            "type":  "heracles:item",
+                            "item":  "create:rope_pulley",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "g":  {
+                            "type":  "heracles:item",
+                            "item":  "create:gantry_carriage",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  4
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Подвижные конструкции"
+                                 },
+                    "description":  [
+                                        "**Каретка портала** и **Канатный блок** позволяют строить автоматические карьеры, склады и лифты!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия I: Create и Поезда":  {
+                                                                        "position":  [
+                                                                                         476,
+                                                                                         -32
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "create:gantry_carriage",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Лифты и Козловые краны"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

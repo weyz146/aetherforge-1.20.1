@@ -1,0 +1,64 @@
+{
+    "dependencies":  [
+                         "a1_twilight_enter"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "twilightforest:naga"
+                                       },
+                            "amount":  1,
+                            "title":  "Победить Нагу"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           },
+                    "s":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "twilightforest:naga_scale",
+                                           "count":  8
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Первый страж Вейлана"
+                                 },
+                    "description":  [
+                                        "Найдите каменный двор **Наги**. Блокируйте её рывок щитом, чтобы оглушить змею! Победа снимает защитный барьер с башни Сумеречного Лича."
+                                    ],
+                    "groups":  {
+                                   "Акт I: Латунный Завет":  {
+                                                                 "position":  [
+                                                                                  136,
+                                                                                  88
+                                                                              ]
+                                                             }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "twilightforest:naga_scale",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Босс: Сумеречная Нага"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,57 @@
+{
+    "dependencies":  [
+                         "ae_15",
+                         "ae_16",
+                         "ae_17"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "kubejs:sphere_data",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  12
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Сфера Данных собрана!"
+                                 },
+                    "description":  [
+                                        "Вы объединили все данные, ману, Источник и газы — соберите **Сферу Синтеза: Данные**!"
+                                    ],
+                    "groups":  {
+                                   "Цифра: Applied Energistics 2":  {
+                                                                        "position":  [
+                                                                                         476,
+                                                                                         32
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:sphere_data",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "Мастер Applied Energistics 2"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

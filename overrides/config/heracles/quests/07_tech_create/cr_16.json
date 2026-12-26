@@ -1,0 +1,68 @@
+{
+    "dependencies":  [
+                         "cr_12"
+                     ],
+    "tasks":  {
+                  "s":  {
+                            "type":  "heracles:item",
+                            "item":  "create:sturdy_sheet",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "st":  {
+                             "type":  "heracles:item",
+                             "item":  "create:track_station",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           },
+                    "t":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "create:track",
+                                           "count":  32
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Эра железных дорог"
+                                 },
+                    "description":  [
+                                        "Спрессуйте обсидиановую пыль с лавой в **Прочные пластины** и постройте **Станцию поездов**!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия I: Create и Поезда":  {
+                                                                        "position":  [
+                                                                                         340,
+                                                                                         0
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "create:sturdy_sheet",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Прочные пластины и Поезда"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

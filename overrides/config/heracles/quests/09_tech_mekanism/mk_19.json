@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "mk_17",
+                         "mk_18"
+                     ],
+    "tasks":  {
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:supercharged_coil",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "p":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:sps_port",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  12
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Сверхзаряженные катушки"
+                                 },
+                    "description":  [
+                                        "Соберите купол **SPS** из корпусов, портов и **Сверхзаряженных катушек** — превращайте Полоний в **Антиматерию**!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия III: Mekanism и Атом":  {
+                                                                          "position":  [
+                                                                                           408,
+                                                                                           64
+                                                                                       ]
+                                                                      }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "mekanism:sps_port",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Сборка SPS (Антиматерия)"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

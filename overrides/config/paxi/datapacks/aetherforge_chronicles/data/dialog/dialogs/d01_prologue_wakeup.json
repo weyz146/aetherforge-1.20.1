@@ -1,0 +1,136 @@
+{
+    "id":  "d01_prologue_wakeup",
+    "title":  "Пролог: Пробуждение",
+    "description":  "Первый контакт с АСТРОЙ-7",
+    "start":  "s1",
+    "allowClose":  true,
+    "entries":  [
+                    {
+                        "id":  "s1",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "...Калибровка канала... Биосигнатура подтверждена! @i, слава Шестерням, ты очнулся! Я — АСТРА-7, хранительница архивов Ордена Архитекторов.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "FADE_IN",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s2"
+                    },
+                    {
+                        "id":  "s2",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Вы и ваш отряд — последние выжившие Архитекторы. Столетия назад Великий Разлом расколол наш мир на изолированные слои, а безумные чудовища растащили 4 Печати Эфирокузни по разным измерениям.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "options":  [
+                                        {
+                                            "text":  {
+                                                         "text":  "Почему я ничего не помню о прошлом?"
+                                                     },
+                                            "target":  "s3_memory"
+                                        },
+                                        {
+                                            "text":  {
+                                                         "text":  "Расскажи, с чего нам начать!"
+                                                     },
+                                            "target":  "s3_start"
+                                        }
+                                    ]
+                    },
+                    {
+                        "id":  "s3_memory",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Криостазис... [ПОМЕХИ: ОШИБКА ЦЕНЗУРЫ #07] ...прошу прощения, долгий сон повреждает память. Главное сейчас — восстановить мастерскую и вернуть Печати. Тогда Протокол Возрождения всё исправит.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s4"
+                    },
+                    {
+                        "id":  "s3_start",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Вот это деловой настрой! Здесь на поверхности безопасно — стройте уютную базу, ставьте Мегафакел, запускайте первые механизмы Create и изучайте магию Ars Nouveau, Iron\u0027s Spells и Botania.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "next":  "s4"
+                    },
+                    {
+                        "id":  "s4",
+                        "speaker":  {
+                                        "text":  "АСТРА-7 · И.И. Эфирокузни",
+                                        "bold":  true,
+                                        "color":  "#38BDF8"
+                                    },
+                        "text":  {
+                                     "text":  "Ваша первая крупная цель — открыть портал в заросший Сумеречный Лес (2×2 воды, цветы по кругу и алмаз внутрь). Откройте Книгу квестов Heracles — я уже загрузила туда 14 глав маршрута! Держи небольшой стартовый паёк.",
+                                     "color":  "#F8FAFC"
+                                 },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "CENTER",
+                                              "brightness":  1,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
+                        "command":  [
+                                        "give @s create:andesite_alloy 8",
+                                        "xp add @s 2 levels"
+                                    ],
+                        "endDialog":  true
+                    }
+                ]
+}

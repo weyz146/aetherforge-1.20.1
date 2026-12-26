@@ -1,0 +1,68 @@
+{
+    "dependencies":  [
+                         "a3_mek_3x"
+                     ],
+    "tasks":  {
+                  "h":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:hdpe_sheet",
+                            "amount":  8,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "p":  {
+                            "type":  "heracles:item",
+                            "item":  "mekanism:pressurized_reaction_chamber",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "j":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "mekanism:jetpack",
+                                           "count":  1
+                                       }
+                          },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Пластик для эндгейма"
+                                 },
+                    "description":  [
+                                        "С помощью **Реакционной камеры под давлением (PRC)** переработайте биотопливо в этилен и спрессуйте **Листы HDPE** — понадобятся для *Мека-костюма* и *Сферы Атома*!"
+                                    ],
+                    "groups":  {
+                                   "Акт III: Архивы Подземелий":  {
+                                                                      "position":  [
+                                                                                       204,
+                                                                                       -108
+                                                                                   ]
+                                                                  }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "mekanism:hdpe_sheet",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Химия: Этилен и HDPE"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

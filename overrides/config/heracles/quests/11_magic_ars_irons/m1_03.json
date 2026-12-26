@@ -1,0 +1,68 @@
+{
+    "dependencies":  [
+                         "m1_01"
+                     ],
+    "tasks":  {
+                  "r":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:relay",
+                            "amount":  2,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "w":  {
+                            "type":  "heracles:item",
+                            "item":  "ars_nouveau:dominion_wand",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  4
+                           },
+                    "s":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "ars_nouveau:relay_splitter",
+                                           "count":  1
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Беспроводная передача Источника"
+                                 },
+                    "description":  [
+                                        "Связывайте **Банки Источника** и **Реле** *Жезлом Доминиона*, а для далёких баз используйте *Варп-реле*!"
+                                    ],
+                    "groups":  {
+                                   "Магия I: Ars Nouveau и Iron\u0027s":  {
+                                                                              "position":  [
+                                                                                               68,
+                                                                                               0
+                                                                                           ]
+                                                                          }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "ars_nouveau:dominion_wand",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/diamonds.png",
+                    "title":  {
+                                  "text":  "Жезл Доминиона и Реле"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "cr_11"
+                     ],
+    "tasks":  {
+                  "r":  {
+                            "type":  "heracles:item",
+                            "item":  "createaddition:rolling_mill",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        },
+                  "c":  {
+                            "type":  "heracles:item",
+                            "item":  "createaddition:capacitor",
+                            "amount":  4,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  4
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Провода и конденсаторы"
+                                 },
+                    "description":  [
+                                        "**Прокатный стан** (*Crafts \u0026 Additions*) делает медные и золотые провода для электродвигателей, генераторов и конденсаторов!"
+                                    ],
+                    "groups":  {
+                                   "Инженерия I: Create и Поезда":  {
+                                                                        "position":  [
+                                                                                         340,
+                                                                                         -120
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "createaddition:rolling_mill",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Прокатный стан (C\u0026A)"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}
