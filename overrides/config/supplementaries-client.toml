@@ -1,0 +1,3 @@
+[general]
+	#Disables Amendments suggestion screen on first launch
+	no_amendments_screen = true
