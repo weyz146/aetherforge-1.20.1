@@ -28,41 +28,41 @@
                         "options":  [
                                         {
                                             "text":  {
-                                                         "text":  "☎ АСТРА-7 (Куратор · Подсказка по Акту)"
+                                                         "text":  "☎ АСТРА-7 (Куратор)"
                                                      },
                                             "target":  "call_astra"
                                         },
                                         {
                                             "text":  {
-                                                         "text":  "☎ Магистр Вейлан (Сумеречный Лес)"
+                                                         "text":  "☎ Вейлан (Сумеречный Лес)"
                                                      },
                                             "target":  "call_veylan",
                                             "visibility_command":  "execute if entity @s[tag=af_met_veylan]"
                                         },
                                         {
                                             "text":  {
-                                                         "text":  "☎ Серафина (Небеса The Aether)"
+                                                         "text":  "☎ Серафина (Небеса Эфира)"
                                                      },
                                             "target":  "call_seraphina",
                                             "visibility_command":  "execute if entity @s[tag=af_met_seraphina]"
                                         },
                                         {
                                             "text":  {
-                                                         "text":  "☎ Кузнец Валкан (Горнило Незера)"
+                                                         "text":  "☎ Валкан (Кузница Незера)"
                                                      },
                                             "target":  "call_valkan",
                                             "visibility_command":  "execute if entity @s[tag=af_met_valkan]"
                                         },
                                         {
                                             "text":  {
-                                                         "text":  "☎ Инженер Кай «Ржавый» (Глубины)"
+                                                         "text":  "☎ Кай «Ржавый» (Глубины)"
                                                      },
                                             "target":  "call_kai",
                                             "visibility_command":  "execute if entity @s[tag=af_met_kai]"
                                         },
                                         {
                                             "text":  {
-                                                         "text":  "☎ Эхо-Шесть (Изнанка / Край)"
+                                                         "text":  "☎ Эхо-Шесть (Изнанка)"
                                                      },
                                             "target":  "call_echo6",
                                             "visibility_command":  "execute if entity @s[tag=af_met_echo6]"
@@ -98,7 +98,7 @@
                         "options":  [
                                         {
                                             "text":  {
-                                                         "text":  "Напомни про 4 Печати и Сферы"
+                                                         "text":  "Напомни про Печати и Сферы"
                                                      },
                                             "target":  "astra_lore"
                                         },
