@@ -1,0 +1,26 @@
+{
+    "parent":  "aetherforge:act1_seal",
+    "display":  {
+                    "icon":  {
+                                 "item":  "cataclysm:the_incinerator"
+                             },
+                    "title":  {
+                                  "text":  "Горнило Отречённого"
+                              },
+                    "description":  {
+                                        "text":  "Спуститесь в Незер — в Кодексе открыт журнал Кузнеца Валкана!"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "enter":  {
+                                   "trigger":  "minecraft:changed_dimension",
+                                   "conditions":  {
+                                                      "to":  "minecraft:the_nether"
+                                                  }
+                               }
+                 }
+}

@@ -1,0 +1,79 @@
+{
+    "dependencies":  [
+                         "th_col_spheres"
+                     ],
+    "tasks":  {
+                  "c3":  {
+                             "type":  "heracles:item",
+                             "item":  "mekanism:creative_energy_cube",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "c4":  {
+                             "type":  "heracles:item",
+                             "item":  "appbot:creative_mana_cell",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "c2":  {
+                             "type":  "heracles:item",
+                             "item":  "botania:creative_pool",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "c5":  {
+                             "type":  "heracles:item",
+                             "item":  "arseng:creative_source_cell",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "c1":  {
+                             "type":  "heracles:item",
+                             "item":  "create:creative_motor",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  35
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Коллекция 3/4 · Все Творческие Артефакты"
+                                 },
+                    "description":  [
+                                        "Скрафтите все **5 Творческих Постгейм-артефактов** Акта VI: **Творческий мотор Create**, **Вечный бассейн Botania**, **Творческий энергокуб Mekanism**, **Бесконечную ячейку маны** и **Бесконечную ячейку Источника**!"
+                                    ],
+                    "groups":  {
+                                   "Зал Трофеев и 100% Коллекция":  {
+                                                                        "position":  [
+                                                                                         440,
+                                                                                         192
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "create:creative_motor",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/gears.png",
+                    "title":  {
+                                  "text":  "Пантеон Бесконечности (5/5)"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

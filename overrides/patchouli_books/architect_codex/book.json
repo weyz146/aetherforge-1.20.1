@@ -1,0 +1,13 @@
+{
+    "name":  "Кодекс Архитекторов",
+    "landing_text":  "Секретный архив Ордена Архитекторов, дневники героев и летопись Итераций #1–#7.$(br2)По мере путешествий по измерениям и раскрытия тайн Разлома в этой книге будут $(#0284C7)автоматически открываться новые засекреченные главы$().$(br2)$(o)Нажмите ПКМ по Эфирофону, чтобы услышать героев вживую!$()",
+    "subtitle":  "Завет Разлома · Архив Итераций",
+    "book_texture":  "patchouli:textures/gui/book_blue.png",
+    "model":  "patchouli:book_blue",
+    "creative_tab":  "minecraft:tools_and_utilities",
+    "use_resource_pack":  false,
+    "show_progress":  true,
+    "show_toasts":  true,
+    "advancements_tab":  "aetherforge:root",
+    "version":  2
+}

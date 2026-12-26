@@ -1,9 +1,12 @@
 // ============================================================================
-// AETHERFORGE: RIFT LEGACY v2.0 - 200-300h Technomagic Progression Recipes
+// AETHERFORGE: RIFT LEGACY v2.0 - Balanced Technomagic & Adventure Progression
 // ============================================================================
-// 6-актовая кампания: Create 6.0.8 -> Thermal Series -> Mekanism + AE2
-// в тесной связке с Ars Nouveau, Iron's Spells, Botania, Forbidden & Arcanus
-// и 6 измерениями (Twilight Forest, Aether, Nether, Undergarden, Alex's Caves, Otherside).
+// Линейный стержень 6 Актов с широкой свободой развития модов:
+// Create 6.0.8 (+ Crafts & Additions, Steam 'n' Rails, Enchantment Industry, Ars Creo)
+//   -> Thermal Series + Immersive Aircraft + Forbidden & Arcanus + Botania Alfheim
+//   -> Mekanism + Applied Energistics 2 (+ 3 магических моста) + Alex's Caves + Undergarden
+//   -> Nuclear/Antimatter + Deeper & Darker (Otherside) + The End + Apotheosis Mythic
+//   -> 6 Сфер Синтеза + 2 Концовки + 5 Творческих Постгейм-трофеев!
 
 ServerEvents.recipes(event => {
   // ==========================================================================
@@ -20,11 +23,17 @@ ServerEvents.recipes(event => {
     G: 'minecraft:gold_nugget'
   }).id('aetherforge:craft_aetherphone')
 
+  // Запасной Кодекс Архитекторов (Patchouli — лор и досье героев)
+  event.shapeless(
+    Item.of('patchouli:guide_book', '{"patchouli:book":"patchouli:architect_codex"}'),
+    ['minecraft:book', 'minecraft:amethyst_shard', 'minecraft:copper_ingot']
+  ).id('aetherforge:craft_architect_codex')
+
   // ==========================================================================
   // 1. ПРОМЕЖУТОЧНЫЕ ТЕХНОМАГИЧЕСКИЕ УЗЛЫ И КРОСС-МОД АВТОМАТИЗАЦИЯ
   // ==========================================================================
 
-  // Мана-шестерня (Акт I)
+  // Мана-шестерня (Акт I: Create + Botania + Ars Nouveau)
   event.shaped('2x kubejs:mana_infused_gear', [
     'BMB',
     'SCS',
@@ -43,32 +52,33 @@ ServerEvents.recipes(event => {
     'ars_nouveau:source_gem'
   ]).heated().id('aetherforge:mana_infused_gear_mixing')
 
-  // Хроно-ядро Архитекторов (Акт II-V):
-  // Вариант А — 4-шаговая сборочная линия Create Sequenced Assembly (выгодно!)
-  const incCore = 'kubejs:incomplete_chrono_core'
+  // Хроно-ядро Архитекторов (Акт II–V: связывает Create + Crafts & Additions + Thermal + Ars!)
+  // Вариант А — 4-шаговая сборочная линия Create Sequenced Assembly (самый выгодный!)
+  let incCore = 'kubejs:incomplete_chrono_core'
   event.recipes.create.sequenced_assembly([
     Item.of('kubejs:chrono_core').withChance(100.0)
   ], 'create:precision_mechanism', [
+    event.recipes.create.deploying(incCore, [incCore, 'createaddition:capacitor']),
     event.recipes.create.deploying(incCore, [incCore, 'thermal:signalum_ingot']),
     event.recipes.create.deploying(incCore, [incCore, 'thermal:lumium_ingot']),
-    event.recipes.create.deploying(incCore, [incCore, 'ars_nouveau:source_gem']),
     event.recipes.create.pressing(incCore, incCore)
   ]).transitionalItem(incCore).loops(2).id('aetherforge:chrono_core_assembly')
 
-  // Вариант Б — ручная сборка (дороже, чтобы автоматизация реально окупалась)
+  // Вариант Б — ручная сборка (дороже, чтобы конвейер Create реально окупался)
   event.shaped('kubejs:chrono_core', [
     'SLS',
-    'MPM',
-    'LGL'
+    'CPC',
+    'MGL'
   ], {
     S: 'thermal:signalum_ingot',
     L: 'thermal:lumium_ingot',
-    M: 'kubejs:mana_infused_gear',
+    C: 'createaddition:capacitor',
     P: 'create:precision_mechanism',
+    M: 'kubejs:mana_infused_gear',
     G: 'ars_nouveau:source_gem_block'
   }).id('aetherforge:chrono_core_hand')
 
-  // Кросс-мод синтез Арканной Эссенции и чернил Iron's Spells
+  // Кросс-мод синтез магии и фабричных материалов (взаимная польза всех школ!)
   event.shapeless('4x irons_spellbooks:arcane_essence', [
     'ars_nouveau:source_gem',
     'botania:mana_powder',
@@ -94,6 +104,20 @@ ServerEvents.recipes(event => {
     'botania:elementium_ingot'
   ]).superheated().id('aetherforge:legendary_ink_mixing')
 
+  // Алхимия Create + Ars + Botania -> Пыль Мундабитура (Forbidden & Arcanus) и Пыль Самоцветов (Apotheosis)
+  event.recipes.create.mixing('4x forbidden_arcanus:mundabitur_dust', [
+    'ars_nouveau:source_gem',
+    'botania:mana_powder',
+    'minecraft:redstone',
+    'minecraft:bone_meal'
+  ]).id('aetherforge:mundabitur_dust_mixing')
+
+  event.recipes.create.mixing('2x apotheosis:gem_dust', [
+    'minecraft:amethyst_shard',
+    'ars_nouveau:source_gem',
+    'forbidden_arcanus:arcane_crystal_dust'
+  ]).heated().id('aetherforge:gem_dust_mixing')
+
   // Заводской синтез кристаллов Флюикса (AE2)
   event.recipes.create.mixing('2x ae2:fluix_crystal', [
     'ae2:certus_quartz_crystal',
@@ -102,7 +126,7 @@ ServerEvents.recipes(event => {
     Fluid.of('minecraft:water', 250)
   ]).id('aetherforge:fluix_crystal_mixing')
 
-  // Слиток Эфирия (Акт IV)
+  // Слиток Эфирия (Акт IV: союз всех 6 технологических и магических школ)
   event.shaped('2x kubejs:aetherium_blend', [
     'EAT',
     'SFD',
@@ -130,16 +154,17 @@ ServerEvents.recipes(event => {
   event.smelting('kubejs:aetherium_ingot', 'kubejs:aetherium_blend', 2.0, 400)
     .id('aetherforge:aetherium_ingot_smelting')
 
-  // Квантовая Матрица (Акт IV-VI)
+  // Квантовая Матрица (Акт IV–VI: теперь включает Неодим из Магнитных пещер Alex's Caves!)
   event.shaped('2x kubejs:quantum_matrix', [
-    'IPI',
+    'NPN',
     'CSC',
     'IUI'
   ], {
-    I: 'kubejs:aetherium_ingot',
+    N: 'alexscaves:scarlet_neodymium_ingot',
     P: 'mekanism:pellet_polonium',
     C: 'kubejs:chrono_core',
     S: 'ae2:singularity',
+    I: 'kubejs:aetherium_ingot',
     U: 'mekanism:ultimate_control_circuit'
   }).id('aetherforge:quantum_matrix')
 
@@ -147,7 +172,7 @@ ServerEvents.recipes(event => {
   // 2. СЮЖЕТНЫЕ УЛИКИ ТВИСТОВ (НЕ тратят трофеи боссов!)
   // ==========================================================================
 
-  // ТВИСТ #1 (Акт II): Пломба Ордена Архитекторов (связывает Aether + Nether + Twilight)
+  // ТВИСТ #1 (Акт II): Пломба Ордена Архитекторов (Aether + Nether + Twilight)
   event.shapeless('kubejs:archivist_seal_proof', [
     'kubejs:solar_essence',
     'kubejs:ignis_ember',
@@ -159,7 +184,7 @@ ServerEvents.recipes(event => {
     .keepIngredient('kubejs:twilight_echo')
     .id('aetherforge:archivist_seal_proof')
 
-  // ТВИСТ #2 (Акт IV): Диск «Проект Семя» (связывает Otherside + Alex's Caves + AE2 + Mekanism)
+  // ТВИСТ #2 (Акт IV): Диск «Проект Семя» (Otherside + Toxic Caves Uranium + AE2 + Mekanism)
   event.shaped('kubejs:seed_datapad', [
     'UEU',
     'CAH',
@@ -176,10 +201,10 @@ ServerEvents.recipes(event => {
     .id('aetherforge:seed_datapad')
 
   // ==========================================================================
-  // 3. ЧЕТЫРЕ ПЕЧАТИ АКТОВ I-IV (многоразовые каталитические ключи)
+  // 3. ЧЕТЫРЕ ПЕЧАТИ АКТОВ I–IV (многоразовые каталитические ключи)
   // ==========================================================================
 
-  // ПЕЧАТЬ I: Резонатор Маны (конец Акта I)
+  // ПЕЧАТЬ I: Резонатор Маны (конец Акта I: Create + Ars + Botania + Iron's + Twilight)
   event.shaped('kubejs:seal_resonance', [
     'CGC',
     'SER',
@@ -193,7 +218,7 @@ ServerEvents.recipes(event => {
     A: 'irons_spellbooks:arcane_essence'
   }).id('aetherforge:seal_resonance')
 
-  // ПЕЧАТЬ II: Солнечное Ядро (конец Акта II — требует Хроно-ядро + Пломбу Ордена!)
+  // ПЕЧАТЬ II: Солнечное Ядро (конец Акта II: Thermal + Хроно-ядро + Aether + Nether + Botania + F&A)
   event.shaped('kubejs:seal_solar', [
     'LCL',
     'SKF',
@@ -209,7 +234,7 @@ ServerEvents.recipes(event => {
     I: 'kubejs:ignis_ember'
   }).keepIngredient('kubejs:seal_resonance').id('aetherforge:seal_solar')
 
-  // ПЕЧАТЬ III: Протокол Предвестника (конец Акта III)
+  // ПЕЧАТЬ III: Протокол Предвестника (конец Акта III: Mekanism + AE2 + Undergarden + Gaia + Cataclysm)
   event.shaped('kubejs:seal_abyssal', [
     'EAE',
     'CKP',
@@ -225,7 +250,7 @@ ServerEvents.recipes(event => {
     U: 'undergarden:forgotten_ingot'
   }).keepIngredient('kubejs:seal_solar').id('aetherforge:seal_abyssal')
 
-  // ПЕЧАТЬ IV: Матрица Разлома (конец Акта IV)
+  // ПЕЧАТЬ IV: Матрица Разлома (конец Акта IV: Antimatter + Quantum Matrix + Harbinger + End + Otherside)
   event.shaped('kubejs:seal_rift', [
     'QMQ',
     'HKV',
@@ -241,89 +266,94 @@ ServerEvents.recipes(event => {
   }).keepIngredient('kubejs:seal_abyssal').id('aetherforge:seal_rift')
 
   // ==========================================================================
-  // 4. ШЕСТЬ СФЕР СИНТЕЗА (АКТ V — мега-рубежи на 200-300ч геймплея!)
+  // 4. ШЕСТЬ СФЕР СИНТЕЗА (АКТ V — объединяют ВСЕ ключевые моды сборки!)
   // ==========================================================================
 
-  // 1) Сфера Кинетики (Create + аддоны)
+  // 1) Сфера Кинетики (Create + Steam 'n' Rails + Crafts & Additions + Enchantment Industry + Ars Creo + Immersive Aircraft!)
   event.shaped('kubejs:sphere_kinetics', [
-    'WCW',
-    'SPS',
-    'EHE'
+    'WCR',
+    'SPM',
+    'EHA'
   ], {
     W: 'create:crushing_wheel',
     C: 'kubejs:chrono_core',
+    R: 'create:railway_casing',
     S: 'create:steam_engine',
-    P: 'create:precision_mechanism',
+    P: 'immersive_aircraft:enhanced_propeller',
+    M: 'createaddition:electric_motor',
     E: 'create_enchantment_industry:hyper_experience_bottle',
-    H: 'ars_creo:starbuncle_wheel'
+    H: 'ars_creo:starbuncle_wheel',
+    A: 'create:precision_mechanism'
   }).id('aetherforge:sphere_kinetics')
 
   // 2) Сфера Термодинамики (Thermal Series)
   event.shaped('kubejs:sphere_thermodynamics', [
     'ELE',
     'SFS',
-    'ICI'
+    'RCR'
   ], {
     E: 'thermal:enderium_ingot',
     L: 'thermal:lumium_ingot',
     S: 'thermal:signalum_ingot',
     F: 'thermal:machine_frame',
-    I: 'thermal:invar_ingot',
+    R: 'thermal:rf_coil',
     C: 'kubejs:chrono_core'
   }).id('aetherforge:sphere_thermodynamics')
 
-  // 3) Сфера Атома (Mekanism Nuclear & Antimatter)
+  // 3) Сфера Атома (Mekanism Nuclear & Antimatter + Alex's Caves Uranium & Neodymium!)
   event.shaped('kubejs:sphere_atom', [
     'QMQ',
     'URU',
-    'HAH'
+    'NXH'
   ], {
     Q: 'mekanism:pellet_antimatter',
     M: 'kubejs:quantum_matrix',
     U: 'mekanism:ultimate_control_circuit',
     R: 'mekanismgenerators:fission_reactor_casing',
-    H: 'mekanism:hdpe_sheet',
-    A: 'mekanism:alloy_atomic'
+    N: 'alexscaves:scarlet_neodymium_ingot',
+    X: 'alexscaves:uranium',
+    H: 'mekanism:hdpe_sheet'
   }).id('aetherforge:sphere_atom')
 
   // 4) Сфера Данных (AE2 + все 3 техномагических моста!)
   event.shaped('kubejs:sphere_data', [
     'SMS',
     'ABC',
-    'DMD'
+    'DKD'
   ], {
     S: 'ae2:singularity',
     M: 'kubejs:quantum_matrix',
     A: 'arseng:me_source_jar',
     B: 'appbot:fluix_mana_pool',
     C: 'appmek:chemical_storage_cell_16k',
-    D: 'ae2:item_storage_cell_64k'
+    D: 'ae2:item_storage_cell_64k',
+    K: 'ae2:controller'
   }).id('aetherforge:sphere_data')
 
-  // 5) Сфера Арканы (Ars Nouveau + Iron's Spells)
+  // 5) Сфера Арканы (Ars Nouveau + Iron's Spells + Apotheosis Mythic!)
   event.shaped('kubejs:sphere_arcana', [
     'BWB',
-    'LIL',
+    'LML',
     'EAE'
   ], {
     B: 'ars_nouveau:source_gem_block',
     W: 'ars_nouveau:wilden_tribute',
     L: 'irons_spellbooks:legendary_ink',
-    I: 'kubejs:aetherium_ingot',
+    M: 'apotheosis:mythic_material',
     E: 'kubejs:twilight_echo',
-    A: 'irons_spellbooks:arcane_essence'
+    A: 'kubejs:aetherium_ingot'
   }).id('aetherforge:sphere_arcana')
 
-  // 6) Сфера Древних Миров (Botania + Forbidden & Arcanus + все 4 измерения!)
+  // 6) Сфера Древних Миров (Botania + F&A + Twilight + Aether + Undergarden + Otherside + Mowzie/Aquamirae + Cataclysm!)
   event.shaped('kubejs:sphere_ancients', [
     'FGE',
-    'ASD',
+    'XSD',
     'UHU'
   ], {
     F: 'twilightforest:fiery_ingot',
     G: 'botania:gaia_ingot',
     E: 'aether:enchanted_gravitite',
-    A: 'kubejs:aetherium_ingot',
+    X: 'kubejs:expedition_crest',
     S: 'forbidden_arcanus:eternal_stella',
     D: 'deeperdarker:heart_of_the_deep',
     U: 'undergarden:forgotten_ingot',
@@ -369,9 +399,11 @@ ServerEvents.recipes(event => {
   }).id('aetherforge:ending_singularity_crown')
 
   // ==========================================================================
-  // 6. МЯГКИЙ ГЕЙТИНГ КЛЮЧЕВЫХ ПЕРЕХОДОВ (Печати возвращаются через keepIngredient!)
+  // 6. ГЕРМЕТИЧНЫЙ БАЛАНС ПЕРЕХОДОВ АКТ I -> II -> III -> IV (без лазеек!)
+  //    Все Печати и Знак Первопроходца возвращаются через keepIngredient!
   // ==========================================================================
 
+  // АКТ I -> II: Waystones (требует техномагию Create + Мана-шестерню)
   event.remove({ output: 'waystones:waystone' })
   event.shaped('waystones:waystone', [
     ' G ',
@@ -384,6 +416,7 @@ ServerEvents.recipes(event => {
     O: 'minecraft:obsidian'
   }).id('aetherforge:gated_waystone')
 
+  // АКТ II: Thermal Machine Frame (открывается Печатью I, выход ×2!)
   event.remove({ output: 'thermal:machine_frame' })
   event.shaped('2x thermal:machine_frame', [
     'IGI',
@@ -397,6 +430,83 @@ ServerEvents.recipes(event => {
     T: 'thermal:invar_ingot'
   }).keepIngredient('kubejs:seal_resonance').id('aetherforge:gated_thermal_frame')
 
+  // АКТ II (МАГИЯ): Алтарь Террастали Botania (открывает Террасталь и Альфхейм!)
+  event.remove({ output: 'botania:terra_plate' })
+  event.shaped('botania:terra_plate', [
+    'L1L',
+    'WFE',
+    'MMM'
+  ], {
+    L: 'minecraft:lapis_block',
+    1: 'kubejs:seal_resonance',
+    W: 'botania:rune_water',
+    F: 'botania:rune_fire',
+    E: 'botania:rune_earth',
+    M: 'botania:manasteel_ingot'
+  }).keepIngredient('kubejs:seal_resonance').id('aetherforge:gated_terra_plate')
+
+  // АКТ II (МАГИЯ): Книга Подмастерья Ars Nouveau (Тир 2 магии — сохраняет все заклинания!)
+  event.remove({ output: 'ars_nouveau:apprentice_spell_book' })
+  event.shapeless('ars_nouveau:apprentice_spell_book', [
+    'ars_nouveau:novice_spell_book',
+    'kubejs:seal_resonance',
+    'ars_nouveau:source_gem_block',
+    'create:brass_ingot',
+    'minecraft:diamond',
+    'minecraft:diamond',
+    'minecraft:blaze_rod',
+    'minecraft:obsidian'
+  ])
+    .keepIngredient('kubejs:seal_resonance')
+    .modifyResult((grid, result) => {
+      let book = grid.find('ars_nouveau:novice_spell_book')
+      return book && book.nbt ? result.withNBT(book.nbt) : result
+    })
+    .id('aetherforge:gated_ars_apprentice')
+
+  // АКТ II (МАГИЯ): Кузница Гефеста (Forbidden & Arcanus)
+  event.remove({ output: 'forbidden_arcanus:hephaestus_forge' })
+  event.shaped('forbidden_arcanus:hephaestus_forge', [
+    'D1D',
+    'ISI',
+    'CCC'
+  ], {
+    D: 'forbidden_arcanus:mundabitur_dust',
+    1: 'kubejs:seal_resonance',
+    I: 'thermal:invar_ingot',
+    S: 'minecraft:smithing_table',
+    C: 'forbidden_arcanus:arcane_chiseled_polished_darkstone'
+  }).keepIngredient('kubejs:seal_resonance').id('aetherforge:gated_hephaestus_forge')
+
+  // АКТ II: Двигатель Воздушных Судов (Immersive Aircraft — Create + Thermal RF!)
+  event.remove({ output: 'immersive_aircraft:engine' })
+  event.shaped('immersive_aircraft:engine', [
+    'BPB',
+    'RFR',
+    'BCB'
+  ], {
+    B: 'create:brass_ingot',
+    P: 'create:precision_mechanism',
+    R: 'thermal:rf_coil',
+    F: 'minecraft:blast_furnace',
+    C: 'createaddition:capacitor'
+  }).id('aetherforge:gated_aircraft_engine')
+
+  // АКТ III: Mekanism Metallurgic Infuser (закрывает лазейку раннего Mekanism!)
+  event.remove({ output: 'mekanism:metallurgic_infuser' })
+  event.shaped('mekanism:metallurgic_infuser', [
+    'IFI',
+    'R2R',
+    'IOI'
+  ], {
+    I: 'thermal:invar_ingot',
+    F: 'thermal:machine_frame',
+    R: 'thermal:rf_coil',
+    2: 'kubejs:seal_solar',
+    O: '#forge:ingots/osmium'
+  }).keepIngredient('kubejs:seal_solar').id('aetherforge:gated_mek_infuser')
+
+  // АКТ III: Mekanism Steel Casing (выход ×2!)
   event.remove({ output: 'mekanism:steel_casing' })
   event.shaped('2x mekanism:steel_casing', [
     'SGS',
@@ -410,6 +520,49 @@ ServerEvents.recipes(event => {
     O: '#forge:ingots/osmium'
   }).keepIngredient('kubejs:seal_solar').id('aetherforge:gated_mek_steel_casing')
 
+  // АКТ III: Mekanism Wind Generator (закрывает читерный пассивный RF в День 1!)
+  event.remove({ output: 'mekanismgenerators:wind_generator' })
+  event.shaped('mekanismgenerators:wind_generator', [
+    ' P ',
+    'OAO',
+    'ERE'
+  ], {
+    P: 'create:propeller',
+    O: '#forge:ingots/osmium',
+    A: 'mekanism:alloy_infused',
+    E: 'mekanism:energy_tablet',
+    R: 'thermal:rf_coil'
+  }).id('aetherforge:gated_mek_wind_gen')
+
+  // АКТ III: AE2 Inscriber (закрывает лазейку ad-hoc ME-сети в Акте I–II!)
+  event.remove({ output: 'ae2:inscriber' })
+  event.shaped('ae2:inscriber', [
+    'IPI',
+    'F2C',
+    'IPI'
+  ], {
+    I: 'thermal:invar_ingot',
+    P: 'create:mechanical_press',
+    F: 'thermal:machine_frame',
+    2: 'kubejs:seal_solar',
+    C: 'ae2:fluix_crystal'
+  }).keepIngredient('kubejs:seal_solar').id('aetherforge:gated_ae2_inscriber')
+
+  // АКТ III: AE2 Energy Acceptor (связывает Thermal RF + Мана-шестерню -> AE2!)
+  event.remove({ output: 'ae2:energy_acceptor' })
+  event.shaped('ae2:energy_acceptor', [
+    'IGI',
+    'RMR',
+    'IFI'
+  ], {
+    I: 'thermal:invar_ingot',
+    G: 'ae2:quartz_glass',
+    R: 'thermal:rf_coil',
+    M: 'kubejs:mana_infused_gear',
+    F: 'ae2:fluix_crystal'
+  }).id('aetherforge:gated_ae2_acceptor')
+
+  // АКТ III: AE2 ME Controller
   event.remove({ output: 'ae2:controller' })
   event.shaped('ae2:controller', [
     'BFB',
@@ -423,6 +576,97 @@ ServerEvents.recipes(event => {
     S: 'thermal:signalum_ingot'
   }).keepIngredient('kubejs:seal_solar').id('aetherforge:gated_ae2_controller')
 
+  // АКТ III: Катализатор Подсада (The Undergarden — экспедиционный ключ Акта III!)
+  // Требует Печать II и Знак Первопроходца (Mowzie/Aquamirae) — ОБА НЕ тратятся!
+  event.remove({ output: 'undergarden:catalyst' })
+  event.shaped('undergarden:catalyst', [
+    'GSG',
+    'T2X',
+    'GDG'
+  ], {
+    G: 'minecraft:gold_ingot',
+    S: 'thermal:signalum_ingot',
+    T: 'botania:terrasteel_ingot',
+    2: 'kubejs:seal_solar',
+    X: 'kubejs:expedition_crest',
+    D: 'minecraft:diamond'
+  })
+    .keepIngredient('kubejs:seal_solar')
+    .keepIngredient('kubejs:expedition_crest')
+    .id('aetherforge:gated_undergarden_catalyst')
+
+  // АКТ III (МАГИЯ): Книга Архимага Ars Nouveau (Тир 3 — сохраняет все заклинания!)
+  event.remove({ output: 'ars_nouveau:archmage_spell_book' })
+  event.shapeless('ars_nouveau:archmage_spell_book', [
+    'ars_nouveau:apprentice_spell_book',
+    'kubejs:seal_solar',
+    'ars_nouveau:wilden_tribute',
+    'botania:terrasteel_ingot',
+    'minecraft:nether_star',
+    'minecraft:totem_of_undying',
+    'minecraft:ender_pearl'
+  ])
+    .keepIngredient('kubejs:seal_solar')
+    .modifyResult((grid, result) => {
+      let book = grid.find('ars_nouveau:apprentice_spell_book')
+      return book && book.nbt ? result.withNBT(book.nbt) : result
+    })
+    .id('aetherforge:gated_ars_archmage')
+
+  // АКТ III (МАГИЯ): Пилон Гайи Botania (призыв Стража Гайи I и II!)
+  event.remove({ output: 'botania:gaia_pylon' })
+  event.shaped('botania:gaia_pylon', [
+    ' D ',
+    'E2E',
+    ' P '
+  ], {
+    D: 'botania:pixie_dust',
+    E: 'botania:elementium_ingot',
+    2: 'kubejs:seal_solar',
+    P: 'botania:mana_pylon'
+  }).keepIngredient('kubejs:seal_solar').id('aetherforge:gated_gaia_pylon')
+
+  // АКТ III (ЭКИПИРОВКА): Стол Перековки Apotheosis (перековка артефактов!)
+  event.remove({ output: 'apotheosis:reforging_table' })
+  event.shaped('apotheosis:reforging_table', [
+    'G2G',
+    'EFE',
+    'NNN'
+  ], {
+    G: 'apotheosis:gem_dust',
+    2: 'kubejs:seal_solar',
+    E: 'minecraft:enchanting_table',
+    F: 'thermal:machine_frame',
+    N: 'minecraft:nether_bricks'
+  }).keepIngredient('kubejs:seal_solar').id('aetherforge:gated_apotheosis_reforging')
+
+  // АКТ IV (ЯДЕРКА): Корпус Реактора Деления Mekanism (выход ×4, Печать III не тратится!)
+  event.remove({ output: 'mekanismgenerators:fission_reactor_casing' })
+  event.shaped('4x mekanismgenerators:fission_reactor_casing', [
+    'LAL',
+    'S3S',
+    'LAL'
+  ], {
+    L: '#forge:ingots/lead',
+    A: 'mekanism:alloy_atomic',
+    S: 'mekanism:steel_casing',
+    3: 'kubejs:seal_abyssal'
+  }).keepIngredient('kubejs:seal_abyssal').id('aetherforge:gated_fission_casing')
+
+  // АКТ IV (АНТИМАТЕРИЯ): Корпус Камеры SPS Mekanism (выход ×4, Печать III не тратится!)
+  event.remove({ output: 'mekanism:sps_casing' })
+  event.shaped('4x mekanism:sps_casing', [
+    'HPH',
+    'I3I',
+    'HPH'
+  ], {
+    H: 'mekanism:hdpe_sheet',
+    P: 'mekanism:pellet_polonium',
+    I: 'kubejs:aetherium_ingot',
+    3: 'kubejs:seal_abyssal'
+  }).keepIngredient('kubejs:seal_abyssal').id('aetherforge:gated_sps_casing')
+
+  // АКТ IV: Шлем MekaSuit (Эфирий + Полоний + Печать III)
   event.remove({ output: 'mekanism:mekasuit_helmet' })
   event.shaped('mekanism:mekasuit_helmet', [
     'HCH',
@@ -440,7 +684,7 @@ ServerEvents.recipes(event => {
   // ==========================================================================
   // 7. ПОСТГЕЙМ-ТРОФЕИ (АКТ VI — открываются ЛЮБОЙ из двух концовок!)
   // ==========================================================================
-  const endings = [
+  let endings = [
     { id: 'heart', item: 'kubejs:aetherforge_heart' },
     { id: 'crown', item: 'kubejs:singularity_crown' }
   ]

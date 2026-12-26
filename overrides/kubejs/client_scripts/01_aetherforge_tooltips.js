@@ -10,8 +10,8 @@ ItemEvents.tooltip(event => {
   ])
 
   event.add('heracles:quest_book', [
-    Text.of('§dПутеводитель кампании Aetherforge v2.0 (14 глав, 276 квестов).'),
-    Text.of('§7ПКМ — открыть сюжетные Акты, гайды по модам и награды.')
+    Text.of('§dПутеводитель кампании Aetherforge v2.0 (16 глав, 330 квестов).'),
+    Text.of('§7ПКМ — открыть сюжетные Акты, Побочные Хроники, гайды и Зал Трофеев 100%.')
   ])
 
   // Техномагические узлы
@@ -37,6 +37,11 @@ ItemEvents.tooltip(event => {
   ])
 
   // Улики и трофеи боссов
+  event.add('kubejs:expedition_crest', [
+    Text.of('§aТрофей Первопроходца (Акт I–II): §7Рыцарь-Автомат, Умвути, Морозный Зев (Mowzie\'s) или Капитан Корнелия (Aquamirae).'),
+    Text.of('§7Открывает Катализатор Подсада (не тратится!) и входит в Сферу Древних Миров.')
+  ])
+
   event.add('kubejs:twilight_echo', [
     Text.of('§2Трофей Акта I: §7Сумеречный Лич (Twilight Forest), Ночной Лич (BoMD) или Мёртвый Король (Iron\'s).')
   ])
@@ -73,16 +78,16 @@ ItemEvents.tooltip(event => {
 
   // Печати Актов
   event.add('kubejs:seal_resonance', [
-    Text.of('§aПечать I (Акт I): §7открывает §eThermal Series §7и §bWaystones§7. При крафте не тратится!')
+    Text.of('§aПечать I (Акт I → II): §7открывает §eThermal§7, §eThe Aether§7, §bТеррасталь§7, §dArs Тир 2§7 и §6Гефеста§7! Не тратится!')
   ])
   event.add('kubejs:seal_solar', [
-    Text.of('§6Печать II (Акт II): §7открывает §bMekanism §7и §dAE2§7. При крафте не тратится!')
+    Text.of('§6Печать II (Акт II → III): §7открывает §bMekanism§7, §dAE2§7, §3Подсад§7, §aГайю§7, §dArs Тир 3§7 и §eПерековку Apotheosis§7! Не тратится!')
   ])
   event.add('kubejs:seal_abyssal', [
-    Text.of('§3Печать III (Акт III): §7открывает ядерный лейтгейм, §dЭфирий §7и Акт IV.')
+    Text.of('§3Печать III (Акт III → IV): §7открывает §5Otherside§7, §aЯдерный реактор§7, §dSPS Антиматерию§7 и §bMekaSuit§7! Не тратится!')
   ])
   event.add('kubejs:seal_rift', [
-    Text.of('§5Печать IV (Акт IV): §7открывает Акт V, 6 Сфер Синтеза и выбор концовки!')
+    Text.of('§5Печать IV (Акт IV → V): §7открывает 6 Сфер Синтеза и финальный выбор концовки!')
   ])
 
   // 6 Сфер Синтеза (Акт V)
@@ -103,11 +108,25 @@ ItemEvents.tooltip(event => {
     Text.of('§7Путь АСТРЫ-7. Открывает все 5 творческих постгейм-трофеев!')
   ])
 
-  // Модифицированные ключевые блоки
-  event.add('waystones:waystone', [Text.of('§bАкт II: §7требует Мана-шестерню и Точный механизм Create.')])
-  event.add('thermal:machine_frame', [Text.of('§eАкт II: §7открывается Печатью I (Печать не тратится, даёт ×2!).')])
-  event.add('mekanism:steel_casing', [Text.of('§bАкт III: §7открывается Печатью II (Печать не тратится, даёт ×2!).')])
-  event.add('ae2:controller', [Text.of('§dАкт III: §7открывается Печатью II (Печать не тратится!).')])
+  // Модифицированные ключевые блоки (баланс переходов между Актами)
+  event.add('waystones:waystone', [Text.of('§bАкт I–II: §7требует Мана-шестерню и Точный механизм Create.')])
+  event.add('thermal:machine_frame', [Text.of('§eАкт II: §7открывается Печатью I (не тратится, даёт ×2!).')])
+  event.add('botania:terra_plate', [Text.of('§eАкт II (Магия): §7открывается Печатью I (не тратится!).')])
+  event.add('ars_nouveau:apprentice_spell_book', [Text.of('§eАкт II (Магия Тир 2): §7открывается Печатью I (не тратится, все заклинания сохраняются!).')])
+  event.add('forbidden_arcanus:hephaestus_forge', [Text.of('§eАкт II (Магия): §7открывается Печатью I (не тратится!).')])
+  event.add('immersive_aircraft:engine', [Text.of('§eАкт II: §7техномагический двигатель Create + Thermal для дирижаблей и бипланов.')])
+  event.add('mekanism:metallurgic_infuser', [Text.of('§bАкт III: §7открывается Печатью II (не тратится!) и Машинной рамкой Thermal.')])
+  event.add('mekanism:steel_casing', [Text.of('§bАкт III: §7открывается Печатью II (не тратится, даёт ×2!).')])
+  event.add('mekanismgenerators:wind_generator', [Text.of('§bАкт III: §7сбалансирован под пропеллер Create + катушку Thermal + сплавы Mekanism.')])
+  event.add('ae2:inscriber', [Text.of('§dАкт III: §7открывается Печатью II (не тратится!) + Пресс Create + Рамка Thermal.')])
+  event.add('ae2:energy_acceptor', [Text.of('§dАкт III: §7мост питания Thermal RF + Мана-шестерня в сеть AE2.')])
+  event.add('ae2:controller', [Text.of('§dАкт III: §7открывается Печатью II (не тратится!).')])
+  event.add('undergarden:catalyst', [Text.of('§3Акт III: §7открывается Печатью II и Знаком Первопроходца (оба НЕ тратятся!).')])
+  event.add('ars_nouveau:archmage_spell_book', [Text.of('§dАкт III (Магия Тир 3): §7открывается Печатью II (не тратится, все заклинания сохраняются!).')])
+  event.add('botania:gaia_pylon', [Text.of('§aАкт III (Магия): §7открывается Печатью II (не тратится!).')])
+  event.add('apotheosis:reforging_table', [Text.of('§eАкт III (Перековка): §7открывается Печатью II (не тратится!).')])
+  event.add('mekanismgenerators:fission_reactor_casing', [Text.of('§aАкт IV (Ядерная эра): §7открывается Печатью III (не тратится, даёт ×4!).')])
+  event.add('mekanism:sps_casing', [Text.of('§dАкт IV (Антиматерия): §7открывается Печатью III (не тратится, даёт ×4!).')])
   event.add('mekanism:mekasuit_helmet', [Text.of('§cАкт IV: §7требует Слитки Эфирия и Печать III (не тратится).')])
 
   // Постгейм-трофеи
@@ -116,4 +135,10 @@ ItemEvents.tooltip(event => {
   event.add('mekanism:creative_energy_cube', [Text.of('§dПостгейм (Акт VI): §7крафтится с помощью Сердца Эфирокузни или Короны Сингулярности.')])
   event.add('appbot:creative_mana_cell', [Text.of('§dПостгейм (Акт VI): §7бесконечная мана прямо в вашей ME-сети!')])
   event.add('arseng:creative_source_cell', [Text.of('§dПостгейм (Акт VI): §7бесконечный Источник Ars Nouveau в ME-сети!')])
+
+  event.add('kubejs:eternal_architect_badge', [
+    Text.of('§6★ ОРДЕН ВЕЧНОГО АРХИТЕКТОРА (100% ПРОХОЖДЕНИЕ) ★'),
+    Text.of('§eВысшая награда Зала Трофеев: §7все 30 боссов, 6 Сфер и 5 Творческих Артефактов!'),
+    Text.of('§b«Вы переписали Завет Разлома навсегда.»')
+  ])
 })

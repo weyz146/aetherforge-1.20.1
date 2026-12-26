@@ -6,6 +6,18 @@
 
 LootJS.modifiers(event => {
   // --------------------------------------------------------------------------
+  // ОХОТА ПЕРВОПРОХОДЦА (Акт I-II) — Знак Первопроходца (Mowzie's Mobs & Aquamirae)
+  // --------------------------------------------------------------------------
+  event
+    .addEntityLootModifier(
+      'mowziesmobs:ferrous_wroughtnaut',
+      'mowziesmobs:umvuthi',
+      'mowziesmobs:frostmaw',
+      'aquamirae:captain_cornelia'
+    )
+    .addLoot(Item.of('kubejs:expedition_crest', 2))
+
+  // --------------------------------------------------------------------------
   // АКТ I — Сумеречное Эхо (Twilight Forest / BoMD / Iron's Spells)
   // --------------------------------------------------------------------------
   event

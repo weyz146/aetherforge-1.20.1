@@ -1,0 +1,56 @@
+{
+    "dependencies":  [
+                         "trophy_hall_intro"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "cataclysm:the_harbinger"
+                                       },
+                            "amount":  1
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  10
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Cataclysm · 5/7"
+                                 },
+                    "description":  [
+                                        "Активируйте Звездой Незера боевого титана **HARBINGER-0** в *Древней Фабрике*!"
+                                    ],
+                    "groups":  {
+                                   "Зал Трофеев и 100% Коллекция":  {
+                                                                        "position":  [
+                                                                                         368,
+                                                                                         0
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "cataclysm:laser_gatling",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Предвестник (The Harbinger)"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

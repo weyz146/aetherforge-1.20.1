@@ -1,0 +1,59 @@
+{
+  "dependencies": ["a3_alexs_caves"],
+  "tasks": {
+    "neo": {
+      "type": "heracles:item",
+      "item": "alexscaves:scarlet_neodymium_ingot",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:xp",
+      "xptype": "LEVEL",
+      "amount": 6
+    },
+    "az": {
+      "type": "heracles:item",
+      "item": {
+        "id": "alexscaves:azure_neodymium_ingot",
+        "count": 4
+      }
+    }
+  },
+  "display": {
+    "subtitle": {
+      "text": "Alex's Caves — Магнитные Пещеры"
+    },
+    "description": [
+      "Отправьтесь в подземную экспедицию в **Магнитные пещеры** (*Alex's Caves*) и добудьте **Алый Неодим**!",
+      "",
+      "**Неодим** напрямую требуется для сборки **Квантовых Матриц** в Акте IV и **Сферы Атома** в Акте V, а Кай «Ржавый» выйдет на связь, как только вы поднимете первый слиток!"
+    ],
+    "groups": {
+      "Акт III: Архивы Подземелий": {
+        "position": [136, 196]
+      }
+    },
+    "icon": {
+      "item": {
+        "id": "alexscaves:scarlet_neodymium_ingot",
+        "count": 1
+      },
+      "type": "heracles:item"
+    },
+    "icon_background": "heracles:textures/gui/quest_backgrounds/hexagons.png",
+    "title": {
+      "text": "Магнитные Пещеры"
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  }
+}

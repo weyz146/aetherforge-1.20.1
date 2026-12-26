@@ -1,44 +1,38 @@
 // ============================================================================
-// AETHERFORGE: RIFT LEGACY v2.0 - Custom Progression Items, Spheres & Relics
+// AETHERFORGE: RIFT LEGACY v2.0 - 29 Custom Items with Author Pixel-Art Icons
 // ============================================================================
+// Все 29 предметов используют авторские 64x64 пиксель-арт иконки из
+// kubejs/assets/kubejs/textures/item/<id>.png (подгружаются автоматически!).
 
 StartupEvents.registry('item', event => {
-  // --------------------------------------------------------------------------
   // Коммуникатор сюжета и диалогов (VNDialog)
-  // --------------------------------------------------------------------------
   event
     .create('aetherphone')
     .displayName('§b✦ Эфирофон Архитекторов ✦')
-    .texture('minecraft:item/amethyst_shard')
-    .color(0, 0x38BDF8)
+    .texture('kubejs:item/aetherphone')
     .maxStackSize(1)
     .rarity('epic')
     .glow(true)
 
-  // --------------------------------------------------------------------------
   // Промежуточные техномагические компоненты (для 200-300ч автоматизации)
-  // --------------------------------------------------------------------------
   event
     .create('mana_infused_gear')
     .displayName('§bМана-шестерня Архитекторов')
-    .texture('minecraft:item/clock_00')
-    .color(0, 0x4FD1FF)
+    .texture('kubejs:item/mana_infused_gear')
     .maxStackSize(64)
     .rarity('uncommon')
 
   event
     .create('incomplete_chrono_core')
     .displayName('§7Незавершённое Хроно-ядро')
-    .texture('minecraft:item/clock_00')
-    .color(0, 0x94A3B8)
+    .texture('kubejs:item/incomplete_chrono_core')
     .maxStackSize(16)
     .rarity('common')
 
   event
     .create('chrono_core')
     .displayName('§eХроно-ядро Архитекторов')
-    .texture('minecraft:item/clock_00')
-    .color(0, 0xFBBF24)
+    .texture('kubejs:item/chrono_core')
     .maxStackSize(64)
     .rarity('rare')
     .glow(true)
@@ -46,16 +40,14 @@ StartupEvents.registry('item', event => {
   event
     .create('aetherium_blend')
     .displayName('§dЭфирная амальгама')
-    .texture('minecraft:item/glowstone_dust')
-    .color(0, 0xC07BFF)
+    .texture('kubejs:item/aetherium_blend')
     .maxStackSize(64)
     .rarity('rare')
 
   event
     .create('aetherium_ingot')
     .displayName('§dСлиток Эфирия')
-    .texture('minecraft:item/netherite_ingot')
-    .color(0, 0xA855F7)
+    .texture('kubejs:item/aetherium_ingot')
     .maxStackSize(64)
     .rarity('epic')
     .glow(true)
@@ -63,20 +55,24 @@ StartupEvents.registry('item', event => {
   event
     .create('quantum_matrix')
     .displayName('§bКвантовая Матрица')
-    .texture('minecraft:item/prismarine_crystals')
-    .color(0, 0x67E8F9)
+    .texture('kubejs:item/quantum_matrix')
     .maxStackSize(64)
     .rarity('epic')
     .glow(true)
 
-  // --------------------------------------------------------------------------
   // Сюжетные улики и трофеи боссов (межпространственные ключи)
-  // --------------------------------------------------------------------------
+  event
+    .create('expedition_crest')
+    .displayName('§aЗнак Первопроходца')
+    .texture('kubejs:item/expedition_crest')
+    .maxStackSize(16)
+    .rarity('rare')
+    .glow(true)
+
   event
     .create('twilight_echo')
     .displayName('§2Сумеречное Эхо')
-    .texture('minecraft:item/ender_eye')
-    .color(0, 0x4ADE80)
+    .texture('kubejs:item/twilight_echo')
     .maxStackSize(16)
     .rarity('rare')
     .glow(true)
@@ -84,8 +80,7 @@ StartupEvents.registry('item', event => {
   event
     .create('solar_essence')
     .displayName('§eСолнечная Эссенция Эфира')
-    .texture('minecraft:item/blaze_powder')
-    .color(0, 0xFACC15)
+    .texture('kubejs:item/solar_essence')
     .maxStackSize(16)
     .rarity('rare')
     .glow(true)
@@ -93,8 +88,7 @@ StartupEvents.registry('item', event => {
   event
     .create('ignis_ember')
     .displayName('§6Негасимый Уголь Игниса')
-    .texture('minecraft:item/fire_charge')
-    .color(0, 0xFB923C)
+    .texture('kubejs:item/ignis_ember')
     .maxStackSize(16)
     .rarity('rare')
     .glow(true)
@@ -102,8 +96,7 @@ StartupEvents.registry('item', event => {
   event
     .create('archivist_seal_proof')
     .displayName('§eУлика: Пломба Ордена Архитекторов')
-    .texture('minecraft:item/name_tag')
-    .color(0, 0xFDE047)
+    .texture('kubejs:item/archivist_seal_proof')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -111,8 +104,7 @@ StartupEvents.registry('item', event => {
   event
     .create('abyssal_catalyst')
     .displayName('§3Глубинный Катализатор')
-    .texture('minecraft:item/heart_of_the_sea')
-    .color(0, 0x22D3EE)
+    .texture('kubejs:item/abyssal_catalyst')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -120,8 +112,7 @@ StartupEvents.registry('item', event => {
   event
     .create('seed_datapad')
     .displayName('§cУлика: Диск «Проект Семя»')
-    .texture('minecraft:item/music_disc_5')
-    .color(0, 0xF43F5E)
+    .texture('kubejs:item/seed_datapad')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -129,8 +120,7 @@ StartupEvents.registry('item', event => {
   event
     .create('harbinger_core')
     .displayName('§cЯдро Предвестника')
-    .texture('minecraft:item/nether_star')
-    .color(0, 0xF43F5E)
+    .texture('kubejs:item/harbinger_core')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -138,20 +128,16 @@ StartupEvents.registry('item', event => {
   event
     .create('void_fragment')
     .displayName('§5Фрагмент Пустоты')
-    .texture('minecraft:item/echo_shard')
-    .color(0, 0x9333EA)
+    .texture('kubejs:item/void_fragment')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
 
-  // --------------------------------------------------------------------------
   // Четыре Печати Актов I-IV (многоразовые каталитические ключи)
-  // --------------------------------------------------------------------------
   event
     .create('seal_resonance')
     .displayName('§aПечать I: Резонатор Маны')
-    .texture('minecraft:item/compass_00')
-    .color(0, 0x34D399)
+    .texture('kubejs:item/seal_resonance')
     .maxStackSize(16)
     .rarity('rare')
     .glow(true)
@@ -159,8 +145,7 @@ StartupEvents.registry('item', event => {
   event
     .create('seal_solar')
     .displayName('§6Печать II: Солнечное Ядро')
-    .texture('minecraft:item/nether_star')
-    .color(0, 0xFBBF24)
+    .texture('kubejs:item/seal_solar')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -168,8 +153,7 @@ StartupEvents.registry('item', event => {
   event
     .create('seal_abyssal')
     .displayName('§3Печать III: Протокол Предвестника')
-    .texture('minecraft:item/recovery_compass_00')
-    .color(0, 0x06B6D4)
+    .texture('kubejs:item/seal_abyssal')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -177,20 +161,16 @@ StartupEvents.registry('item', event => {
   event
     .create('seal_rift')
     .displayName('§5Печать IV: Матрица Разлома')
-    .texture('minecraft:item/end_crystal')
-    .color(0, 0xC026D3)
+    .texture('kubejs:item/seal_rift')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
 
-  // --------------------------------------------------------------------------
   // Шесть Сфер Синтеза (Акт V — кульминация всех веток на 200-300ч)
-  // --------------------------------------------------------------------------
   event
     .create('sphere_kinetics')
     .displayName('§6Сфера Синтеза: Кинетика')
-    .texture('minecraft:item/magma_cream')
-    .color(0, 0xF59E0B)
+    .texture('kubejs:item/sphere_kinetics')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -198,8 +178,7 @@ StartupEvents.registry('item', event => {
   event
     .create('sphere_thermodynamics')
     .displayName('§cСфера Синтеза: Термодинамика')
-    .texture('minecraft:item/magma_cream')
-    .color(0, 0xEF4444)
+    .texture('kubejs:item/sphere_thermodynamics')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -207,8 +186,7 @@ StartupEvents.registry('item', event => {
   event
     .create('sphere_atom')
     .displayName('§aСфера Синтеза: Атом')
-    .texture('minecraft:item/magma_cream')
-    .color(0, 0x22C55E)
+    .texture('kubejs:item/sphere_atom')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -216,8 +194,7 @@ StartupEvents.registry('item', event => {
   event
     .create('sphere_data')
     .displayName('§bСфера Синтеза: Данные')
-    .texture('minecraft:item/magma_cream')
-    .color(0, 0x38BDF8)
+    .texture('kubejs:item/sphere_data')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -225,8 +202,7 @@ StartupEvents.registry('item', event => {
   event
     .create('sphere_arcana')
     .displayName('§dСфера Синтеза: Аркана')
-    .texture('minecraft:item/magma_cream')
-    .color(0, 0xD946EF)
+    .texture('kubejs:item/sphere_arcana')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
@@ -234,20 +210,16 @@ StartupEvents.registry('item', event => {
   event
     .create('sphere_ancients')
     .displayName('§eСфера Синтеза: Древние Миры')
-    .texture('minecraft:item/magma_cream')
-    .color(0, 0xFDE047)
+    .texture('kubejs:item/sphere_ancients')
     .maxStackSize(16)
     .rarity('epic')
     .glow(true)
 
-  // --------------------------------------------------------------------------
   // Два Финальных Артефакта Концовок (Акт VI)
-  // --------------------------------------------------------------------------
   event
     .create('aetherforge_heart')
     .displayName('§d✦ Сердце Эфирокузни (Завет Гармонии) ✦')
-    .texture('minecraft:item/nether_star')
-    .color(0, 0xE879F9)
+    .texture('kubejs:item/aetherforge_heart')
     .maxStackSize(1)
     .rarity('epic')
     .glow(true)
@@ -255,8 +227,16 @@ StartupEvents.registry('item', event => {
   event
     .create('singularity_crown')
     .displayName('§b✦ Корона Сингулярности (Порядок Машин) ✦')
-    .texture('minecraft:item/golden_helmet')
-    .color(0, 0x38BDF8)
+    .texture('kubejs:item/singularity_crown')
+    .maxStackSize(1)
+    .rarity('epic')
+    .glow(true)
+
+  // Высший трофей 100% прохождения сборки (Глава 16: Зал Трофеев)
+  event
+    .create('eternal_architect_badge')
+    .displayName('§6✦ Знак Вечного Архитектора (100%) ✦')
+    .texture('kubejs:item/eternal_architect_badge')
     .maxStackSize(1)
     .rarity('epic')
     .glow(true)

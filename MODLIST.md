@@ -2,8 +2,8 @@
 
 - **Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
-- **Всего модов на клиенте:** `167`
-- **Всего модов на сервере:** `136` (автоматически исключены `31` client-only/LAN модов)
+- **Всего модов на клиенте:** `168`
+- **Всего модов на сервере:** `137` (автоматически исключены `31` client-only/LAN модов)
 
 ## Индустрия, энергетика и автоматизация
 
@@ -13,7 +13,7 @@
 | **Applied Energistics 2** (`ae2`) | `15.4.12` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ae2) |
 | **Applied Energistics 2 Wireless Terminals** (`applied-energistics-2-wireless-terminals`) | `15.3.3-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/applied-energistics-2-wireless-terminals) |
 | **Applied Mekanistics** (`applied-mekanistics`) | `1.4.3` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/applied-mekanistics) |
-| **Ars Ãnergistique** (`ars-energistique`) | `1.2.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ars-energistique) |
+| **Ars Énergistique** (`ars-energistique`) | `1.2.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ars-energistique) |
 | **Ars Creo** (`ars-creo`) | `4.3.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ars-creo) |
 | **Create** (`create`) | `mc1.20.1-6.0.8` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/create) |
 | **Create Crafts & Additions** (`createaddition`) | `forge-1.20.1-1.3.3` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/createaddition) |
@@ -130,7 +130,7 @@
 | **Crafting Tweaks** (`crafting-tweaks`) | `18.2.9+forge-1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/crafting-tweaks) |
 | **e4mc** (`e4mc`) | `6.2.3-forge` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/e4mc) |
 | **Enchantment Descriptions** (`enchantment-descriptions`) | `17.1.21` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/enchantment-descriptions) |
-| **Jade ð** (`jade`) | `11.13.4+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jade) |
+| **Jade** (`jade`) | `11.13.4+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jade) |
 | **Just Enough Items (JEI)** (`jei`) | `15.75.0.244` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jei) |
 | **Just Enough Resources (JER)** (`just-enough-resources-jer`) | `1.4.0.247` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/just-enough-resources-jer) |
 | **LAN World Plug-n-Play (mcwifipnp)** (`mcwifipnp`) | `1.7.6` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/mcwifipnp) |
@@ -139,6 +139,7 @@
 | **No Chat Reports** (`no-chat-reports`) | `Forge-MC1.20.1-v2.2.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/no-chat-reports) |
 | **Not Enough Animations** (`not-enough-animations`) | `1.12.8` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/not-enough-animations) |
 | **Open Parties and Claims** (`open-parties-and-claims`) | `forge-1.20.1-0.34.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/open-parties-and-claims) |
+| **PlayerRevive** (`playerrevive`) | `2.0.31` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/playerrevive) |
 | **Polymorph** (`polymorph`) | `0.49.11+1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/polymorph) |
 | **Presence Footsteps [FORGE]** (`presence-footsteps-forge`) | `1.0.0` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/presence-footsteps-forge) |
 | **Simple Voice Chat** (`simple-voice-chat`) | `forge-1.20.1-2.6.22` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |

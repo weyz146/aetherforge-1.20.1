@@ -1,0 +1,32 @@
+{
+    "parent":  "aetherforge:act3_seal",
+    "display":  {
+                    "icon":  {
+                                 "item":  "kubejs:seed_datapad"
+                             },
+                    "title":  {
+                                  "text":  "Засекречено: Проект Семя"
+                              },
+                    "description":  {
+                                        "text":  "Расшифрованы файлы Итераций #1–#6 — откройте Кодекс Архитекторов!"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has":  {
+                                 "trigger":  "minecraft:inventory_changed",
+                                 "conditions":  {
+                                                    "items":  [
+                                                                  {
+                                                                      "items":  [
+                                                                                    "kubejs:seed_datapad"
+                                                                                ]
+                                                                  }
+                                                              ]
+                                                }
+                             }
+                 }
+}

@@ -1,0 +1,56 @@
+{
+    "dependencies":  [
+                         "trophy_hall_intro"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "twilightforest:alpha_yeti"
+                                       },
+                            "amount":  1
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Twilight Forest · 7/8"
+                                 },
+                    "description":  [
+                                        "Спуститесь в ледяную пещеру и одолейте **Альфа-Йети**, чтобы рассеять метель над Ледником."
+                                    ],
+                    "groups":  {
+                                   "Зал Трофеев и 100% Коллекция":  {
+                                                                        "position":  [
+                                                                                         512,
+                                                                                         -192
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "twilightforest:alpha_yeti_trophy",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Альфа-Йети"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,7 @@
+# AETHERFORGE: RIFT LEGACY v2.0 - ServerCore Low-Level Optimizations
+# Requires server restart to take effect.
+
+reduce-sync-loads: true
+cache-ticking-chunks: true
+fast-biome-lookups: true
+cancel-duplicate-fluid-ticks: true

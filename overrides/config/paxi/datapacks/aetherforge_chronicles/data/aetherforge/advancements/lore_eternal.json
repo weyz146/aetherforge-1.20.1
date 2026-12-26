@@ -1,0 +1,32 @@
+{
+    "parent":  "aetherforge:act5_heart",
+    "display":  {
+                    "icon":  {
+                                 "item":  "kubejs:eternal_architect_badge"
+                             },
+                    "title":  {
+                                  "text":  "Орден Вечного Архитектора"
+                              },
+                    "description":  {
+                                        "text":  "Абсолютное 100% прохождение Зала Трофеев — финальная страница Кодекса открыта!"
+                                    },
+                    "frame":  "challenge",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has":  {
+                                 "trigger":  "minecraft:inventory_changed",
+                                 "conditions":  {
+                                                    "items":  [
+                                                                  {
+                                                                      "items":  [
+                                                                                    "kubejs:eternal_architect_badge"
+                                                                                ]
+                                                                  }
+                                                              ]
+                                                }
+                             }
+                 }
+}

@@ -1,0 +1,46 @@
+#.
+#Client-only settings - Tuned for smooth Create factories in Aetherforge: Rift Legacy v2.0
+[client]
+	enableTooltips = true
+	enableOverstressedTooltip = true
+	explainRenderErrors = false
+	#Reduced from 0.5 -> 0.25 for smoother FPS in large Create fan arrays
+	#Range: 0.0 ~ 1.0
+	fanParticleDensity = 0.25
+	#Reduced from 10.0 -> 8.0 for cleaner factory rendering
+	#Range: 1.0 ~ 3.4028234663852886E38
+	filterItemRenderDistance = 8.0
+	mainMenuConfigButtonRow = 2
+	mainMenuConfigButtonOffsetX = -4
+	ingameMenuConfigButtonRow = 3
+	ingameMenuConfigButtonOffsetX = -4
+	ignoreFabulousWarning = false
+	rotateWhenSeated = true
+
+	[client.fluidFogSettings]
+		honey = 1.0
+		chocolate = 1.0
+
+	[client.goggleOverlay]
+		overlayOffsetX = 20
+		overlayOffsetY = 0
+		customColorsOverlay = false
+		customBackgroundOverlay = -267386864
+		customBorderTopOverlay = 1347420415
+		customBorderBotOverlay = 1344798847
+
+	[client.sound]
+		enableAmbientSounds = true
+		#Slightly gentler factory hum
+		#Range: 0.0 ~ 1.0
+		ambientVolumeCap = 0.08
+
+	[client.jeiIntegration]
+		syncJeiSearch = true
+
+	[client.trains]
+		mountedZoomMultiplier = 3.0
+		showTrackGraphOnF3 = false
+		showExtendedTrackGraphOnF3 = false
+		showTrainMapOverlay = true
+		trainMapColorTheme = "RED"

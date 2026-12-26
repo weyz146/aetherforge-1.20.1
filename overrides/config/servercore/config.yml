@@ -1,0 +1,255 @@
+# AETHERFORGE: RIFT LEGACY v2.0 - ServerCore Multiplayer & 8 GB RAM Performance Config
+# Most settings reload live with /servercore reload.
+
+features:
+  # Unloads world spawn chunks when no player is nearby (saves significant RAM & CPU).
+  disable-spawn-chunks: true
+  # Prevents lagspikes when multiple players fly/explore into unloaded chunks simultaneously.
+  prevent-moving-into-unloaded-chunks: true
+  # Auto-save interval in ticks (6000 = 5 minutes).
+  autosave-interval: 6000
+  # Faster XP orb & dropped item merging in factories and mob farms.
+  xp-merge-fraction: 10
+  xp-merge-radius: 1.5
+  item-merge-radius: 1.5
+  lobotomize-villagers:
+    # Reduces CPU cost of villagers trapped in 1x1 trading halls.
+    enabled: true
+    tick-interval: 20
+
+# Automatically adapts view/simulation distance & mobcaps if MSPT rises with many players.
+dynamic:
+  enabled: true
+  target-mspt: 38
+  dynamic-settings:
+    - setting: 'CHUNK_TICK_DISTANCE'
+      max: 8
+      min: 4
+      increment: 1
+      interval: 15
+
+    - setting: 'MOBCAP_PERCENTAGE'
+      max: 100
+      min: 40
+      increment: 10
+      interval: 15
+
+    - setting: 'SIMULATION_DISTANCE'
+      max: 8
+      min: 5
+      increment: 1
+      interval: 20
+
+    - setting: 'VIEW_DISTANCE'
+      max: 10
+      min: 6
+      increment: 1
+      interval: 120
+
+# Prevents runaway multiplayer animal/villager farms from tanking server TPS.
+breeding-cap:
+  enabled: true
+  villagers:
+    limit: 24
+    range: 64
+  animals:
+    limit: 32
+    range: 64
+
+# Balanced multiplayer mobcaps (keeps caves & dungeons lively without lagging 4-10 players).
+mob-spawning:
+  zombie-reinforcements:
+    enforce-mobcap: true
+    additional-capacity: 24
+  nether-portal-randomticks:
+    enforce-mobcap: true
+    additional-capacity: 24
+  monster-spawners:
+    enforce-mobcap: true
+    additional-capacity: 24
+  categories:
+    - category: 'MONSTER'
+      mobcap: 60
+      spawn-interval: 2
+    - category: 'CREATURE'
+      mobcap: 10
+      spawn-interval: 400
+    - category: 'AMBIENT'
+      mobcap: 10
+      spawn-interval: 4
+    - category: 'AXOLOTLS'
+      mobcap: 5
+      spawn-interval: 2
+    - category: 'UNDERGROUND_WATER_CREATURE'
+      mobcap: 5
+      spawn-interval: 2
+    - category: 'WATER_CREATURE'
+      mobcap: 5
+      spawn-interval: 2
+    - category: 'WATER_AMBIENT'
+      mobcap: 15
+      spawn-interval: 2
+
+commands:
+  status-enabled: true
+  mobcaps-enabled: true
+  colors:
+    primary: 'dark_aqua'
+    secondary: 'green'
+    tertiary: 'aqua'
+
+# Smart Entity Activation Range: cuts idle mob CPU by 50-70% while keeping ALL 30 bosses,
+# Create contraptions, Botania mana bursts, and Immersive Aircraft 100% exempt!
+activation-range:
+  enabled: true
+  tick-new-entities: true
+  use-vertical-range: true
+  skip-non-immune: false
+  villager-tick-panic: true
+  villager-work-immunity-after: 20
+  villager-work-immunity-for: 20
+  excluded-entity-types:
+    - 'minecraft:ghast'
+    - 'minecraft:hopper_minecart'
+    - 'minecraft:warden'
+    - 'minecraft:ender_dragon'
+    - 'minecraft:wither'
+    - 'deeperdarker:stalker'
+    - 'alexscaves:tremorzilla'
+    - 'alexscaves:hullbreaker'
+    - 'alexscaves:forsaken'
+    - 'irons_spellbooks:dead_king'
+    - 'irons_spellbooks:fire_boss'
+    - 'create:contraption'
+    - 'create:stationary_contraption'
+    - 'create:gantry_contraption'
+    - 'create:carriage_contraption'
+    - 'botania:mana_burst'
+    - 'botania:doppleganger'
+    - 'immersive_aircraft:airship'
+    - 'immersive_aircraft:cargo_airship'
+    - 'immersive_aircraft:warship'
+    - 'immersive_aircraft:biplane'
+    - 'immersive_aircraft:bamboo_hopper'
+    - 'immersive_aircraft:gyrodyne'
+    - 'immersive_aircraft:quadrocopter'
+    - 'twilightforest:naga'
+    - 'twilightforest:lich'
+    - 'twilightforest:minoshroom'
+    - 'twilightforest:hydra'
+    - 'twilightforest:knight_phantom'
+    - 'twilightforest:ur_ghast'
+    - 'twilightforest:alpha_yeti'
+    - 'twilightforest:snow_queen'
+    - 'aether:slider'
+    - 'aether:valkyrie_queen'
+    - 'aether:sun_spirit'
+    - 'mowziesmobs:ferrous_wroughtnaut'
+    - 'mowziesmobs:umvuthi'
+    - 'mowziesmobs:frostmaw'
+    - 'aquamirae:captain_cornelia'
+    - 'cataclysm:netherite_monstrosity'
+    - 'cataclysm:ignis'
+    - 'cataclysm:ancient_remnant'
+    - 'cataclysm:the_leviathan'
+    - 'cataclysm:the_harbinger'
+    - 'cataclysm:maledictus'
+    - 'cataclysm:ender_guardian'
+    - 'bosses_of_mass_destruction:lich'
+    - 'bosses_of_mass_destruction:gauntlet'
+    - 'bosses_of_mass_destruction:void_blossom'
+    - 'bosses_of_mass_destruction:obsidilith'
+    - 'undergarden:forgotten_guardian'
+  default-activation-type:
+    activation-range: 16
+    tick-interval: 20
+    wakeup-interval: -1
+    extra-height-up: false
+    extra-height-down: false
+  custom-activation-types:
+    - name: 'raider'
+      activation-range: 48
+      tick-interval: 20
+      wakeup-interval: 20
+      extra-height-up: true
+      extra-height-down: false
+      entity-matcher:
+        - 'typeof:raider'
+
+    - name: 'water'
+      activation-range: 16
+      tick-interval: 20
+      wakeup-interval: 60
+      extra-height-up: false
+      extra-height-down: false
+      entity-matcher:
+        - 'typeof:water_animal'
+
+    - name: 'villager'
+      activation-range: 16
+      tick-interval: 20
+      wakeup-interval: 30
+      extra-height-up: false
+      extra-height-down: false
+      entity-matcher:
+        - 'typeof:villager'
+
+    - name: 'zombie'
+      activation-range: 16
+      tick-interval: 20
+      wakeup-interval: 20
+      extra-height-up: true
+      extra-height-down: false
+      entity-matcher:
+        - 'minecraft:zombie'
+        - 'minecraft:husk'
+
+    - name: 'monster-below'
+      activation-range: 32
+      tick-interval: 20
+      wakeup-interval: 20
+      extra-height-up: true
+      extra-height-down: true
+      entity-matcher:
+        - 'minecraft:creeper'
+        - 'minecraft:slime'
+        - 'minecraft:magma_cube'
+        - 'minecraft:hoglin'
+
+    - name: 'flying-monster'
+      activation-range: 48
+      tick-interval: 20
+      wakeup-interval: 20
+      extra-height-up: true
+      extra-height-down: false
+      entity-matcher:
+        - 'minecraft:ghast'
+        - 'minecraft:phantom'
+
+    - name: 'monster'
+      activation-range: 32
+      tick-interval: 20
+      wakeup-interval: 20
+      extra-height-up: true
+      extra-height-down: false
+      entity-matcher:
+        - 'typeof:monster'
+
+    - name: 'animal'
+      activation-range: 16
+      tick-interval: 20
+      wakeup-interval: 60
+      extra-height-up: false
+      extra-height-down: false
+      entity-matcher:
+        - 'typeof:animal'
+        - 'typeof:ambient'
+
+    - name: 'creature'
+      activation-range: 24
+      tick-interval: 20
+      wakeup-interval: 30
+      extra-height-up: false
+      extra-height-down: false
+      entity-matcher:
+        - 'typeof:mob'

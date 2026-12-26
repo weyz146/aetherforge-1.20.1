@@ -1,0 +1,56 @@
+{
+    "dependencies":  [
+                         "trophy_hall_intro"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "cataclysm:the_leviathan"
+                                       },
+                            "amount":  1
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  10
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Cataclysm · 4/7"
+                                 },
+                    "description":  [
+                                        "Нырните в *Затонувший Город* океана и бросьте вызов космическому **Левиафану**!"
+                                    ],
+                    "groups":  {
+                                   "Зал Трофеев и 100% Коллекция":  {
+                                                                        "position":  [
+                                                                                         296,
+                                                                                         0
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "cataclysm:tidal_claws",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Левиафан Глубин"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

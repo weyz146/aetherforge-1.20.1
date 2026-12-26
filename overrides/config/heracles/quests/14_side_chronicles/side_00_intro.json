@@ -1,0 +1,54 @@
+{
+    "dependencies":  [
+
+                     ],
+    "tasks":  {
+                  "ok":  {
+                             "type":  "heracles:check"
+                         }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  2
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Уютные истории и личные ветки"
+                                 },
+                    "description":  [
+                                        "Между крупными Актами и битвами с боссами в мире **Aetherforge** живут **7 опциональных побочных историй**!",
+                                        "",
+                                        "Они приходят в Эфирофон с отдельной зелёной пометкой **✦ [ПОБОЧНАЯ ХРОНИКА]** — когда вы готовите еду, строите поезда, исследуете ледяные корабли, изучаете реликвии или открываете личные тайны Валкана, Серафины, Кая и АСТРЫ. Их можно проходить в любом порядке!"
+                                    ],
+                    "groups":  {
+                                   "Побочные Хроники: Живой Мир":  {
+                                                                       "position":  [
+                                                                                        0,
+                                                                                        0
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:aetherphone",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hearts.png",
+                    "title":  {
+                                  "text":  "Побочные Хроники"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

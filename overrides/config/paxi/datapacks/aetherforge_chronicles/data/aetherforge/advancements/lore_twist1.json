@@ -1,0 +1,32 @@
+{
+    "parent":  "aetherforge:act1_seal",
+    "display":  {
+                    "icon":  {
+                                 "item":  "kubejs:archivist_seal_proof"
+                             },
+                    "title":  {
+                                  "text":  "Засекречено: Пломба Ордена"
+                              },
+                    "description":  {
+                                        "text":  "Вскрыта первая ложь АСТРЫ-7 — в Кодексе открыт Протокол Четырёх Стражей!"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has":  {
+                                 "trigger":  "minecraft:inventory_changed",
+                                 "conditions":  {
+                                                    "items":  [
+                                                                  {
+                                                                      "items":  [
+                                                                                    "kubejs:archivist_seal_proof"
+                                                                                ]
+                                                                  }
+                                                              ]
+                                                }
+                             }
+                 }
+}

@@ -1,0 +1,63 @@
+{
+    "dependencies":  [
+                         "side_00_intro"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "farmersdelight:cooking_pot",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  3
+                           },
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "farmersdelight:steak_and_potatoes",
+                                            "count":  3
+                                        }
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Побочка #1 · Farmer\u0027s Delight"
+                                 },
+                    "description":  [
+                                        "Скрафтите **Котелок** (*Farmer\u0027s Delight*) — и на частоту Эфирофона ворвутся **Валкан и Вейлан** с несерьёзным кулинарным спором!",
+                                        "Рассудите кузнеца и архимага и не забывайте про **Spice of Life**: новые блюда **навсегда** увеличивают ваши сердца (и больше не сбрасываются при смерти!)."
+                                    ],
+                    "groups":  {
+                                   "Побочные Хроники: Живой Мир":  {
+                                                                       "position":  [
+                                                                                        88,
+                                                                                        -120
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "farmersdelight:cooking_pot",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/circles.png",
+                    "title":  {
+                                  "text":  "Кулинарный Суд"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,59 @@
+{
+  "dependencies": ["a1_tf_map"],
+  "tasks": {
+    "crest": {
+      "type": "heracles:item",
+      "item": "kubejs:expedition_crest",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:xp",
+      "xptype": "LEVEL",
+      "amount": 5
+    },
+    "scroll": {
+      "type": "heracles:item",
+      "item": {
+        "id": "waystones:warp_scroll",
+        "count": 2
+      }
+    }
+  },
+  "display": {
+    "subtitle": {
+      "text": "Mowzie's Mobs / Aquamirae"
+    },
+    "description": [
+      "Одолейте **любого** из бродячих стражей Верхнего мира: **Рыцаря-Автомата**, **Умвути**, **Морозного Зева** (*Mowzie's Mobs*) или **Капитана Корнелию** в ледяных морях (*Aquamirae*)!",
+      "",
+      "С каждого гарантированно падает **2× Знак Первопроходца** — он откроет **Катализатор Подсада** в Акте III (не тратится!) и войдёт в **Сферу Древних Миров**, а также вызовет диалог Валкана и Серафины!"
+    ],
+    "groups": {
+      "Акт I: Латунный Завет": {
+        "position": [272, 144]
+      }
+    },
+    "icon": {
+      "item": {
+        "id": "kubejs:expedition_crest",
+        "count": 1
+      },
+      "type": "heracles:item"
+    },
+    "icon_background": "heracles:textures/gui/quest_backgrounds/diamonds.png",
+    "title": {
+      "text": "Охота Первопроходца"
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  }
+}

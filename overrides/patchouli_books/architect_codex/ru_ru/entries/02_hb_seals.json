@@ -1,0 +1,18 @@
+{
+    "name":  "Карта Печатей и Барьеров",
+    "icon":  "kubejs:seal_abyssal",
+    "category":  "patchouli:04_handbook",
+    "sortnum":  2,
+    "pages":  [
+                  {
+                      "type":  "patchouli:text",
+                      "text":  "• $(#15803D)Печать I (Акт I→II):$() открывает Thermal, Террасталь, Ars Тир 2, Гефеста, Дирижабли и снимает $(b)Барьер The Aether$().$(br)• $(#D97706)Печать II (Акт II→III):$() открывает Mekanism, AE2, Подсад, Гайю, Ars Тир 3 и Перековку Apotheosis.",
+                      "title":  "Линейная прогрессия Актов"
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "text":  "• $(#0E7490)Печать III (Акт III→IV):$() открывает Ядерный реактор, Антиматерию SPS, MekaSuit и взламывает $(b)Барьер Otherside$().$(br)• $(#9333EA)Печать IV (Акт IV→V):$() финал сюжета, выбор концовки и 6 Сфер Синтеза!",
+                      "title":  "Эндгейм и Барьер Изнанки"
+                  }
+              ]
+}

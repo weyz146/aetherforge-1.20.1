@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "side_00_intro"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "simplyswords:runic_tablet",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  5
+                           },
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "apotheosis:epic_material",
+                                            "count":  2
+                                        }
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Побочка #7 · Simply Swords"
+                                 },
+                    "description":  [
+                                        "Найдите в данжах **Руническую табличку** (*Simply Swords*) для ковки уникальных катан, клейморов и рунических мечей — **Валкан** расскажет легенду об Авангарде старого Ордена!"
+                                    ],
+                    "groups":  {
+                                   "Побочные Хроники: Живой Мир":  {
+                                                                       "position":  [
+                                                                                        176,
+                                                                                        24
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "simplyswords:runic_tablet",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Шёпот Забытых Клинков"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

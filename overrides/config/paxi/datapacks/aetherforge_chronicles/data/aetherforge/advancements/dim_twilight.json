@@ -1,0 +1,26 @@
+{
+    "parent":  "aetherforge:root",
+    "display":  {
+                    "icon":  {
+                                 "item":  "twilightforest:naga_trophy"
+                             },
+                    "title":  {
+                                  "text":  "Шёпот Сумеречного Леса"
+                              },
+                    "description":  {
+                                        "text":  "Ступите в Сумеречный Слой — в Кодексе открыто досье Магистра Вейлана!"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "enter":  {
+                                   "trigger":  "minecraft:changed_dimension",
+                                   "conditions":  {
+                                                      "to":  "twilightforest:twilight_forest"
+                                                  }
+                               }
+                 }
+}

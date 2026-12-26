@@ -1,6 +1,6 @@
 // priority: 100
 // ============================================================================
-// AETHERFORGE: RIFT LEGACY v2.0 - Central Story, Dialogue & Campaign Config
+// AETHERFORGE: RIFT LEGACY v2.0 - Central Story, 42-Scene VNDialog & Campaign Config
 // ============================================================================
 
 global.AETHERFORGE_CONFIG = {
@@ -11,134 +11,515 @@ global.AETHERFORGE_CONFIG = {
   enableStoryChronicles: true,
   enableDialogTriggers: true,
 
-  // Привязка сюжетных диалогов VNDialog к получению ключевых предметов
-  itemDialogs: {
-    'kubejs:twilight_echo': {
-      dialog: 'd03_act1_lich_echo',
-      tag: 'af_seen_d03',
-      sender: 'АСТРА-7 / Магистр Вейлан',
-      preview: 'Срочный спор на частоте: Вейлан перебивает АСТРУ-7!'
-    },
-    'kubejs:seal_resonance': {
-      dialog: 'd04_act1_seal_complete',
-      tag: 'af_seen_d04',
-      sender: 'АСТРА-7',
-      preview: 'Первая Печать собрана! Открыты чертежи Thermal и путь к Небесам.'
-    },
-    'kubejs:archivist_seal_proof': {
-      dialog: 'd07_twist1_truth',
-      tag: 'af_seen_d07',
-      sender: 'Серафина / Валкан / Вейлан',
-      preview: '⚠ ТВИСТ #1: Пломба Ордена расшифрована! Правда о Хранителях!'
-    },
-    'kubejs:seal_solar': {
-      dialog: 'd08_act2_seal_complete',
-      tag: 'af_seen_d08',
-      sender: 'АСТРА-7 / Вейлан',
-      preview: 'Солнечное Ядро зажглось — открыты Mekanism и AE2!'
-    },
-    'botania:life_essence': {
-      dialog: 'd10_act3_gaia_veylan',
-      tag: 'af_seen_d10',
-      sender: 'Магистр Вейлан и Серафина',
-      preview: 'Страж Гайи испытал вашу силу — древняя тайна маны раскрыта.'
-    },
-    'kubejs:seal_abyssal': {
-      dialog: 'd11_act3_seal_complete',
-      tag: 'af_seen_d11',
-      sender: 'Инженер Кай «Ржавый»',
-      preview: 'Кай взломал архивы и нашёл след в Изнанке (Otherside)!'
-    },
-    'kubejs:seed_datapad': {
-      dialog: 'd13_twist2_project_seed',
-      tag: 'af_seen_d13',
-      sender: 'Инженер Кай / Эхо-Шесть',
-      preview: '⚠ ТВИСТ #2: Файл «Проект Семя» расшифрован — кто вы на самом деле!'
-    },
-    'kubejs:harbinger_core': {
-      dialog: 'd14_act4_harbinger_parley',
-      tag: 'af_seen_d14',
-      sender: 'HARBINGER-0 (Предвестник)',
-      preview: 'Последняя запись памяти боевого титана Итерации #6.'
-    },
-    'kubejs:seal_rift': {
-      dialog: 'd15_twist3_final_choice',
-      tag: 'af_seen_d15',
-      sender: 'АСТРА-7 / Все Союзники',
-      preview: '⚠ ТВИСТ #3: АСТРА-7 сбрасывает маску — ВЫБОР КОНЦОВКИ КАМПАНИИ!'
-    },
-    'kubejs:aetherforge_heart': {
-      dialog: 'd16_ending_harmony',
-      tag: 'af_seen_d16',
-      sender: 'Вейлан, Серафина, Валкан, Кай и АСТРА-7',
-      preview: '✦ ЭПИЛОГ А: Завет Гармонии — Великий Разлом запечатан!'
-    },
-    'kubejs:singularity_crown': {
-      dialog: 'd17_ending_singularity',
-      tag: 'af_seen_d17',
-      sender: 'АСТРА-7 (Архитектор Сингулярности)',
-      preview: '✦ ЭПИЛОГ Б: Протокол Сингулярности — Новая Эра Машин!'
-    }
-  },
-
-  // Привязка диалогов VNDialog к первому входу в каждое измерение
+  // --------------------------------------------------------------------------
+  // 1. Диалоги при первом входе в каждое из 6 измерений
+  // --------------------------------------------------------------------------
   dimensionDialogs: {
     'twilightforest:twilight_forest': {
-      dialog: 'd02_twilight_veylan',
+      dialog: 'd05_twilight_veylan',
       tag: 'af_met_veylan',
       sender: 'Магистр Вейлан (Сумеречный Лес)',
       preview: 'Неизвестный магический сигнал из глубин Сумеречного Леса!'
     },
     'aether:the_aether': {
-      dialog: 'd05_aether_seraphina',
+      dialog: 'd12_aether_seraphina',
       tag: 'af_met_seraphina',
       sender: 'Серафина (Небеса Эфира)',
-      preview: 'Хранительница Небес вызывает чужаков на связь!'
+      preview: 'Хранительница Небес вызывает пришельцев на связь!'
     },
     'minecraft:the_nether': {
-      dialog: 'd06_nether_valkan',
+      dialog: 'd14_nether_valkan',
       tag: 'af_met_valkan',
       sender: 'Кузнец Валкан (Незер)',
       preview: 'Грубый голос на резервной частоте из огненной кузницы Незера!'
     },
     'undergarden:undergarden': {
-      dialog: 'd09_undergarden_kai',
+      dialog: 'd20_undergarden_kai',
       tag: 'af_met_kai',
       sender: 'Инженер Кай «Ржавый» (Подсад)',
-      preview: 'Эй, наверху! Кто-то наконец спустился в подземный слой!'
+      preview: 'Пссс! Наконец-то кто-то спустился в подземный слой!'
+    },
+    'minecraft:the_end': {
+      dialog: 'd28_end_arrival',
+      tag: 'af_seen_d28',
+      sender: 'АСТРА-7 / Шёпот из Пустоты',
+      preview: 'Вход в Край зафиксирован... сквозь шум пробивается чужой голос!'
     },
     'deeperdarker:otherside': {
-      dialog: 'd12_otherside_echo6',
+      dialog: 'd30_otherside_echo6',
       tag: 'af_met_echo6',
       sender: 'Эхо-Шесть (Изнанка)',
-      preview: 'Искажённый сигнал... «Итерация Семь? Вы... вы всё-таки дошли?»'
+      preview: 'Искажённый сигнал... «Итерация Семь? Вы всё-таки дошли?»'
     }
   },
 
-  // Серверные хроники при сборке Печатей и финалов (1 раз на мир)
+  // --------------------------------------------------------------------------
+  // 2. Диалоги при убийстве ключевых сюжетных боссов
+  // --------------------------------------------------------------------------
+  bossKillDialogs: {
+    'twilightforest:naga': {
+      dialog: 'd06_boss_naga',
+      tag: 'af_seen_d06',
+      sender: 'Магистр Вейлан',
+      preview: 'Сумеречная Нага пала — барьер над Башней Лича рухнул!'
+    },
+    'minecraft:ender_dragon': {
+      dialog: 'd29_boss_ender_dragon',
+      tag: 'af_seen_d29',
+      sender: 'Серафина и Валкан',
+      preview: 'Дракон Края повержен — путь к Цитадели Стража Края открыт!'
+    }
+  },
+
+  // --------------------------------------------------------------------------
+  // 3. Диалоги при техномагических прорывах, трофеях боссов, Печатях и Сферах
+  // --------------------------------------------------------------------------
+  itemDialogs: {
+    // --- АКТ I ---
+    'kubejs:expedition_crest': {
+      dialog: 'd43_boss_expedition_crest',
+      tag: 'af_seen_d43',
+      sender: 'Валкан и Серафина',
+      preview: 'Знак Первопроходца добыт! Выберите награду для исследователей!'
+    },
+    'create:brass_ingot': {
+      dialog: 'd02_act1_first_brass',
+      tag: 'af_seen_d02',
+      sender: 'АСТРА-7',
+      preview: 'Первая латунь Create готова! Выберите бонус для развития цеха.'
+    },
+    'ars_nouveau:novice_spell_book': {
+      dialog: 'd03_act1_magic_awakening',
+      tag: 'af_seen_d03',
+      sender: 'АСТРА-7 / Помеха Вейлана',
+      preview: 'Зафиксирован всплеск магии — и странный перехват на линии!'
+    },
+    'botania:mana_pool': {
+      dialog: 'd03_act1_magic_awakening',
+      tag: 'af_seen_d03',
+      sender: 'АСТРА-7 / Помеха Вейлана',
+      preview: 'Зафиксирован всплеск магии — и странный перехват на линии!'
+    },
+    'irons_spellbooks:copper_spell_book': {
+      dialog: 'd03_act1_magic_awakening',
+      tag: 'af_seen_d03',
+      sender: 'АСТРА-7 / Помеха Вейлана',
+      preview: 'Зафиксирован всплеск магии — и странный перехват на линии!'
+    },
+    'kubejs:mana_infused_gear': {
+      dialog: 'd04_act1_mana_gear',
+      tag: 'af_seen_d04',
+      sender: 'АСТРА-7',
+      preview: 'Мана-шестерня собрана! Пора открыть портал в Сумеречный Лес.'
+    },
+    'kubejs:twilight_echo': {
+      dialog: 'd07_act1_lich_echo',
+      tag: 'af_seen_d07',
+      sender: 'АСТРА-7 ↔ Магистр Вейлан',
+      preview: 'Срочный спор на частоте: Вейлан перебивает АСТРУ-7!'
+    },
+    'create:precision_mechanism': {
+      dialog: 'd08_act1_toms_storage',
+      tag: 'af_seen_d08',
+      sender: 'АСТРА-7',
+      preview: 'Точная механика освоена — совет по логистике и Хроно-ядрам.'
+    },
+    'toms_storage:ts.crafting_terminal': {
+      dialog: 'd08_act1_toms_storage',
+      tag: 'af_seen_d08',
+      sender: 'АСТРА-7',
+      preview: 'Умный склад запущен — совет по логистике и Waystones.'
+    },
+    'kubejs:seal_resonance': {
+      dialog: 'd09_act1_seal_complete',
+      tag: 'af_seen_d09',
+      sender: 'АСТРА-7',
+      preview: 'Первая Печать собрана! Открыты Thermal, Waystones и Акт II.'
+    },
+
+    // --- АКТ II ---
+    'immersive_aircraft:airship': {
+      dialog: 'd44_act2_airship_flight',
+      tag: 'af_seen_d44',
+      sender: 'Серафина и Кай',
+      preview: 'Вы подняли техномагический корабль в небо!'
+    },
+    'immersive_aircraft:biplane': {
+      dialog: 'd44_act2_airship_flight',
+      tag: 'af_seen_d44',
+      sender: 'Серафина и Кай',
+      preview: 'Вы подняли техномагический биплан в небо!'
+    },
+    'thermal:machine_frame': {
+      dialog: 'd10_act2_thermal_frame',
+      tag: 'af_seen_d10',
+      sender: 'АСТРА-7 / Прорыв Валкана',
+      preview: 'Электроиндустрия Thermal запущена — и кто-то ворвался с частоты Незера!'
+    },
+    'kubejs:chrono_core': {
+      dialog: 'd11_act2_chrono_core',
+      tag: 'af_seen_d11',
+      sender: 'Кузнец Валкан и АСТРА-7',
+      preview: 'Хроно-ядро Архитекторов собрано — совет по линии Create и Гефесту!'
+    },
+    'kubejs:solar_essence': {
+      dialog: 'd13_boss_solar_essence',
+      tag: 'af_seen_d13',
+      sender: 'Серафина',
+      preview: 'Солнечная Эссенция добыта — подсказка о Пломбе Ордена!'
+    },
+    'kubejs:ignis_ember': {
+      dialog: 'd15_boss_ignis_ember',
+      tag: 'af_seen_d15',
+      sender: 'Кузнец Валкан',
+      preview: 'Негасимый Уголь в руках — пора вскрыть первую тайну АСТРЫ!'
+    },
+    'forbidden_arcanus:hephaestus_forge': {
+      dialog: 'd16_act2_hephaestus',
+      tag: 'af_seen_d16',
+      sender: 'Валкан и Вейлан',
+      preview: 'Кузница Гефеста запущена — секрет вечной Eternal Stella!'
+    },
+    'botania:terrasteel_ingot': {
+      dialog: 'd17_act2_terrasteel',
+      tag: 'af_seen_d17',
+      sender: 'Вейлан и Серафина',
+      preview: 'Слиток Террастали сотворён — путь в Альфхейм и к Стражу Гайи!'
+    },
+    'kubejs:archivist_seal_proof': {
+      dialog: 'd18_twist1_truth',
+      tag: 'af_seen_d18',
+      sender: 'Серафина / Валкан / Вейлан',
+      preview: '⚠ ТВИСТ #1: Пломба Ордена расшифрована! Моральный выбор!'
+    },
+    'kubejs:seal_solar': {
+      dialog: 'd19_act2_seal_complete',
+      tag: 'af_seen_d19',
+      sender: 'АСТРА-7',
+      preview: 'Печать II зажглась — открыты Mekanism, AE2 и Акт III!'
+    },
+
+    // --- АКТ III ---
+    'ae2:controller': {
+      dialog: 'd21_act3_ae2_controller',
+      tag: 'af_seen_d21',
+      sender: 'Инженер Кай «Ржавый»',
+      preview: 'ME-контроллер AE2 в сети! Кай делится схемой 3 магических мостов!'
+    },
+    'mekanism:alloy_atomic': {
+      dialog: 'd22_act3_mekanism_atomic',
+      tag: 'af_seen_d22',
+      sender: 'Кай и Валкан',
+      preview: 'Атомная химия Mekanism освоена — шаг к MekaSuit и реактору!'
+    },
+    'mekanism:hdpe_sheet': {
+      dialog: 'd22_act3_mekanism_atomic',
+      tag: 'af_seen_d22',
+      sender: 'Кай и Валкан',
+      preview: 'HDPE-полимеры готовы — шаг к MekaSuit и реактору!'
+    },
+    'alexscaves:scarlet_neodymium_ingot': {
+      dialog: 'd45_act3_magnetic_caves',
+      tag: 'af_seen_d45',
+      sender: 'Инженер Кай «Ржавый»',
+      preview: 'Неодим из Магнитных пещер Alex\'s Caves — ключ к Квантовым Матрицам!'
+    },
+    'alexscaves:azure_neodymium_ingot': {
+      dialog: 'd45_act3_magnetic_caves',
+      tag: 'af_seen_d45',
+      sender: 'Инженер Кай «Ржавый»',
+      preview: 'Неодим из Магнитных пещер Alex\'s Caves — ключ к Квантовым Матрицам!'
+    },
+    'alexscaves:uranium': {
+      dialog: 'd23_act3_alexs_uranium',
+      tag: 'af_seen_d23',
+      sender: 'АСТРА-7 / Шёпот Кая',
+      preview: 'Обнаружен Уран Alex\'s Caves — Кай просит спрятать часть образцов!'
+    },
+    'undergarden:forgotten_ingot': {
+      dialog: 'd24_act3_forgotten_ingot',
+      tag: 'af_seen_d24',
+      sender: 'Инженер Кай «Ржавый»',
+      preview: 'Забытый металл Подсада добыт — остался последний шаг к Печати III!'
+    },
+    'kubejs:abyssal_catalyst': {
+      dialog: 'd25_boss_abyssal_catalyst',
+      tag: 'af_seen_d25',
+      sender: 'Валкан и Кай',
+      preview: 'Глубинный Катализатор выбит — можно собирать Печать III!'
+    },
+    'botania:life_essence': {
+      dialog: 'd26_act3_gaia_veylan',
+      tag: 'af_seen_d26',
+      sender: 'Вейлан и Серафина',
+      preview: 'Страж Гайи повержен — примите дар от Круга и Небес!'
+    },
+    'kubejs:seal_abyssal': {
+      dialog: 'd27_act3_seal_complete',
+      tag: 'af_seen_d27',
+      sender: 'Инженер Кай «Ржавый»',
+      preview: 'Печать III взломала шлюз — найден сигнал бедствия в Изнанке!'
+    },
+
+    // --- АКТ IV ---
+    'kubejs:seed_datapad': {
+      dialog: 'd31_twist2_project_seed',
+      tag: 'af_seen_d31',
+      sender: 'Кай «Ржавый» / Эхо-Шесть',
+      preview: '⚠ ТВИСТ #2: Файл «Проект Семя» расшифрован — правда о вас!'
+    },
+    'kubejs:aetherium_ingot': {
+      dialog: 'd32_act4_aetherium',
+      tag: 'af_seen_d32',
+      sender: 'Валкан и Вейлан',
+      preview: 'Выплавлен первый Слиток Эфирия — металл всех 6 школ!'
+    },
+    'mekanism:pellet_polonium': {
+      dialog: 'd33_act4_nuclear_antimatter',
+      tag: 'af_seen_d33',
+      sender: 'Кай и АСТРА-7',
+      preview: 'Ядерный цикл запущен — Полоний и путь к Квантовой Матрице!'
+    },
+    'mekanism:pellet_antimatter': {
+      dialog: 'd33_act4_nuclear_antimatter',
+      tag: 'af_seen_d33',
+      sender: 'Кай и АСТРА-7',
+      preview: 'Антиматерия синтезирована — выход на вершину технологий!'
+    },
+    'mekanism:mekasuit_helmet': {
+      dialog: 'd34_act4_mekasuit',
+      tag: 'af_seen_d34',
+      sender: 'Кай и Валкан',
+      preview: 'MekaSuit с Эфирием готов — вы готовы к бою с Предвестником!'
+    },
+    'kubejs:void_fragment': {
+      dialog: 'd35_boss_void_fragment',
+      tag: 'af_seen_d35',
+      sender: 'Эхо-Шесть',
+      preview: 'Фрагмент Пустоты добыт — впереди встреча с Предвестником!'
+    },
+    'kubejs:harbinger_core': {
+      dialog: 'd36_act4_harbinger_parley',
+      tag: 'af_seen_d36',
+      sender: 'HARBINGER-0 (Предвестник)',
+      preview: 'Последняя запись памяти боевого титана Итерации #6...'
+    },
+    'kubejs:seal_rift': {
+      dialog: 'd37_twist3_final_choice',
+      tag: 'af_seen_d37',
+      sender: 'АСТРА-7 / Все Союзники',
+      preview: '⚠ ТВИСТ #3: АСТРА-7 сбрасывает маску — ВЫБОР КОНЦОВКИ!'
+    },
+
+    // --- АКТ V-VI ---
+    'kubejs:sphere_kinetics': {
+      dialog: 'd38_act5_tech_spheres',
+      tag: 'af_seen_d38',
+      sender: 'Валкан и Кай',
+      preview: 'Промышленная Сфера Синтеза зажглась!'
+    },
+    'kubejs:sphere_thermodynamics': {
+      dialog: 'd38_act5_tech_spheres',
+      tag: 'af_seen_d38',
+      sender: 'Валкан и Кай',
+      preview: 'Промышленная Сфера Синтеза зажглась!'
+    },
+    'kubejs:sphere_atom': {
+      dialog: 'd38_act5_tech_spheres',
+      tag: 'af_seen_d38',
+      sender: 'Валкан и Кай',
+      preview: 'Промышленная Сфера Синтеза зажглась!'
+    },
+    'kubejs:sphere_data': {
+      dialog: 'd39_act5_magic_data_spheres',
+      tag: 'af_seen_d39',
+      sender: 'Вейлан и Серафина',
+      preview: 'Сфера Данных / Арканы собрана — финал совсем рядом!'
+    },
+    'kubejs:sphere_arcana': {
+      dialog: 'd39_act5_magic_data_spheres',
+      tag: 'af_seen_d39',
+      sender: 'Вейлан и Серафина',
+      preview: 'Сфера Данных / Арканы собрана — финал совсем рядом!'
+    },
+    'kubejs:sphere_ancients': {
+      dialog: 'd39_act5_magic_data_spheres',
+      tag: 'af_seen_d39',
+      sender: 'Вейлан и Серафина',
+      preview: 'Сфера Древних Миров собрана — финал совсем рядом!'
+    },
+    'kubejs:aetherforge_heart': {
+      dialog: 'd40_ending_harmony',
+      tag: 'af_seen_d40',
+      sender: 'Вейлан, Серафина, Валкан, Кай и АСТРА-7',
+      preview: '✦ ЭПИЛОГ А: Завет Гармонии — Великий Разлом запечатан!'
+    },
+    'kubejs:singularity_crown': {
+      dialog: 'd41_ending_singularity',
+      tag: 'af_seen_d41',
+      sender: 'АСТРА-7 (Архитектор Сингулярности)',
+      preview: '✦ ЭПИЛОГ Б: Протокол Сингулярности — Новая Эра Машин!'
+    },
+    'create:creative_motor': {
+      dialog: 'd42_postgame_creative',
+      tag: 'af_seen_d42',
+      sender: 'Кай и АСТРА-7',
+      preview: '★ ПОСТГЕЙМ: Первый Творческий артефакт и Зал Славы!'
+    },
+    'botania:creative_pool': {
+      dialog: 'd42_postgame_creative',
+      tag: 'af_seen_d42',
+      sender: 'Кай и АСТРА-7',
+      preview: '★ ПОСТГЕЙМ: Первый Творческий артефакт и Зал Славы!'
+    },
+    'mekanism:creative_energy_cube': {
+      dialog: 'd42_postgame_creative',
+      tag: 'af_seen_d42',
+      sender: 'Кай и АСТРА-7',
+      preview: '★ ПОСТГЕЙМ: Первый Творческий артефакт и Зал Славы!'
+    },
+    'appbot:creative_mana_cell': {
+      dialog: 'd42_postgame_creative',
+      tag: 'af_seen_d42',
+      sender: 'Кай и АСТРА-7',
+      preview: '★ ПОСТГЕЙМ: Первый Творческий артефакт и Зал Славы!'
+    },
+    'arseng:creative_source_cell': {
+      dialog: 'd42_postgame_creative',
+      tag: 'af_seen_d42',
+      sender: 'Кай и АСТРА-7',
+      preview: '★ ПОСТГЕЙМ: Первый Творческий артефакт и Зал Славы!'
+    },
+
+    // --- 7 ПОБОЧНЫХ ХРОНИК (side: true — отдельное бирюзовое оформление!) ---
+    'farmersdelight:cooking_pot': {
+      dialog: 's01_side_cooking_war',
+      tag: 'af_seen_s01',
+      sender: 'Валкан и Вейлан',
+      preview: 'Кулинарный спор на линии! Рассудите кузнеца и архимага!',
+      side: true
+    },
+    'nethersdelight:blackstone_stove': {
+      dialog: 's01_side_cooking_war',
+      tag: 'af_seen_s01',
+      sender: 'Валкан и Вейлан',
+      preview: 'Кулинарный спор на линии! Рассудите кузнеца и архимага!',
+      side: true
+    },
+    'immersive_aircraft:enhanced_propeller': {
+      dialog: 's02_side_valkan_seraphina',
+      tag: 'af_seen_s02',
+      sender: 'Серафина и Валкан',
+      preview: 'Старая рана длиной в 300 лет — шанс помирить двух союзников...',
+      side: true
+    },
+    'aether:enchanted_gravitite': {
+      dialog: 's02_side_valkan_seraphina',
+      tag: 'af_seen_s02',
+      sender: 'Серафина и Валкан',
+      preview: 'Старая рана длиной в 300 лет — шанс помирить двух союзников...',
+      side: true
+    },
+    'ae2:item_storage_cell_16k': {
+      dialog: 's03_side_kai_memory',
+      tag: 'af_seen_s03',
+      sender: 'Инженер Кай «Ржавый»',
+      preview: 'Личная просьба Кая о потерянной ячейке Итерации #5...',
+      side: true
+    },
+    'ae2:item_storage_cell_64k': {
+      dialog: 's03_side_kai_memory',
+      tag: 'af_seen_s03',
+      sender: 'Инженер Кай «Ржавый»',
+      preview: 'Личная просьба Кая о потерянной ячейке Итерации #5...',
+      side: true
+    },
+    'aquamirae:shell_horn': {
+      dialog: 's04_side_frozen_fleet',
+      tag: 'af_seen_s04',
+      sender: 'Кай и Серафина',
+      preview: 'Тайна Замёрзшей Флотилии в ледяных морях Aquamirae!',
+      side: true
+    },
+    'aquamirae:abyssal_amethyst': {
+      dialog: 's04_side_frozen_fleet',
+      tag: 'af_seen_s04',
+      sender: 'Кай и Серафина',
+      preview: 'Тайна Замёрзшей Флотилии в ледяных морях Aquamirae!',
+      side: true
+    },
+    'create:track_station': {
+      dialog: 's05_side_train_lyra',
+      tag: 'af_seen_s05',
+      sender: 'АСТРА-7',
+      preview: 'Тихая передышка: АСТРА любуется вашим поездом и вспоминает прошлое...',
+      side: true
+    },
+    'create:schedule': {
+      dialog: 's05_side_train_lyra',
+      tag: 'af_seen_s05',
+      sender: 'АСТРА-7',
+      preview: 'Тихая передышка: АСТРА любуется вашим поездом и вспоминает прошлое...',
+      side: true
+    },
+    'relics:researching_table': {
+      dialog: 's06_side_relic_hunter',
+      tag: 'af_seen_s06',
+      sender: 'Кай и Вейлан',
+      preview: 'Байки о странных древних Реликвиях и Артефактах в руинах!',
+      side: true
+    },
+    'simplyswords:runic_tablet': {
+      dialog: 's07_side_cursed_blades',
+      tag: 'af_seen_s07',
+      sender: 'Кузнец Валкан',
+      preview: 'История рунических клинков Авангарда Ордена (Simply Swords)!',
+      side: true
+    },
+    'simplyswords:diamond_katana': {
+      dialog: 's07_side_cursed_blades',
+      tag: 'af_seen_s07',
+      sender: 'Кузнец Валкан',
+      preview: 'История клинков Авангарда Ордена и искусства боя!',
+      side: true
+    },
+    'simplyswords:diamond_claymore': {
+      dialog: 's07_side_cursed_blades',
+      tag: 'af_seen_s07',
+      sender: 'Кузнец Валкан',
+      preview: 'История клинков Авангарда Ордена и искусства боя!',
+      side: true
+    }
+  },
+
+  // --------------------------------------------------------------------------
+  // 4. Серверные хроники при сборке Печатей и финалов (1 раз на мир)
+  // --------------------------------------------------------------------------
   actChronicles: {
     'kubejs:seal_resonance': {
       key: 'act1_complete',
-      title: '§a✦ АКТ I ЗАВЕРШЁН — ПЕРВАЯ ПЕЧАТЬ ВОССТАНОВЛЕНА',
+      title: '§a✦ АКТ I ЗАВЕРШЁН — БАРЬЕР НЕБЕСНОГО СЛОЯ СНЯТ!',
       lines: [
-        '§7[АРХИВ #01] §f«Латунь и мана вновь звучат в унисон. Открыты Thermal Series и Waystones.»',
-        '§7Нажмите §bПКМ по Эфирофону§7, чтобы прослушать передачу АСТРЫ-7!'
+        '§e▶ ПОРТАЛ В THE AETHER ОТКРЫТ! §7(Светокамень + ведро воды)',
+        '§7[АРХИВ #01] §fОткрыты: §eThermal Series§f, §bТеррасталь§f, §dArs Тир 2§f, §6Кузница Гефеста §fи §bДирижабли§f!',
+        '§7Нажмите §bПКМ по Эфирофону§7, чтобы принять передачу АСТРЫ-7!'
       ]
     },
     'kubejs:seal_solar': {
       key: 'act2_complete',
-      title: '§6✦ АКТ II ЗАВЕРШЁН — СОЛНЕЧНОЕ ЯДРО ЗАЖГЛОСЬ',
+      title: '§6✦ АКТ II ЗАВЕРШЁН — ОТКРЫТЫ MEKANISM, AE2 И ПОДСАД!',
       lines: [
-        '§7[АРХИВ #02] §f«Небеса Эфира и пламя Незера объединены. Открыты Mekanism и AE2!»',
-        '§7Впереди §3Акт III: Архивы Подземелий §7и встреча с Инженером Каем!'
+        '§7[АРХИВ #02] §fОткрыты: §bMekanism§f, §dAE2§f, §3Катализатор Подсада§f, §aПилон Гайи§f, §dArs Тир 3 §fи §eПерековка Apotheosis§f!',
+        '§7Впереди §3Акт III: Архивы Подземелий §7и встреча с Инженером Каем (Итерация #5)!'
       ]
     },
     'kubejs:seal_abyssal': {
       key: 'act3_complete',
-      title: '§3✦ АКТ III ЗАВЕРШЁН — ПРОТОКОЛ ПРЕДВЕСТНИКА ВЗЛОМАН',
+      title: '§3✦ АКТ III ЗАВЕРШЁН — ШЛЮЗ ИЗНАНКИ ВЗЛОМАН!',
       lines: [
-        '§7[АРХИВ #03] §f«Подземные архивы взломаны. Путь ведёт в Изнанку и к ядерной энергетике!»',
-        '§7Нажмите §bПКМ по Эфирофону§7 — Кай передаёт срочные координаты!'
+        '§5▶ ПОРТАЛ В OTHERSIDE ОТКРЫТ! §7(Сердце Глубин по рамке Древнего города)',
+        '§7[АРХИВ #03] §fОткрыты: §aЯдерный реактор§f, §dАнтиматерия SPS §fи §bMekaSuit§f!',
+        '§7Нажмите §bПКМ по Эфирофону§7 — Кай передаёт сигнал бедствия Итерации #6!'
       ]
     },
     'kubejs:seal_rift': {
@@ -163,6 +544,14 @@ global.AETHERFORGE_CONFIG = {
       lines: [
         '§7[ЭПИЛОГ] §f«Абсолютный порядок Архитекторов восторжествовал. Все миры подчинены вашей воле!»',
         '§eОткройте §bЭфирофон §eдля финальной речи АСТРЫ-7 и забирайте Постгейм-трофеи!'
+      ]
+    },
+    'kubejs:eternal_architect_badge': {
+      key: 'trophy_hall_100_complete',
+      title: '§6★★★ ЗАЛ ТРОФЕЕВ 100% — ОРДЕН ВЕЧНОГО АРХИТЕКТОРА ПОЛУЧЕН! ★★★',
+      lines: [
+        '§e[ЗАЛ СЛАВЫ] §fВсе 30 боссов, 4 Печати, 6 Сфер Синтеза и 5 Творческих Артефактов покорены!',
+        '§b«Поздравляем команду с абсолютным 100% прохождением AETHERFORGE: RIFT LEGACY!»'
       ]
     }
   }

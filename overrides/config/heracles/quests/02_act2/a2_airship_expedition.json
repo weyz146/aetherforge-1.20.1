@@ -1,0 +1,59 @@
+{
+  "dependencies": ["a2_create_rf_bridge"],
+  "tasks": {
+    "eng": {
+      "type": "heracles:item",
+      "item": "immersive_aircraft:engine",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:xp",
+      "xptype": "LEVEL",
+      "amount": 5
+    },
+    "prop": {
+      "type": "heracles:item",
+      "item": {
+        "id": "immersive_aircraft:enhanced_propeller",
+        "count": 1
+      }
+    }
+  },
+  "display": {
+    "subtitle": {
+      "text": "Immersive Aircraft — Полёты!"
+    },
+    "description": [
+      "Соберите техномагический **Двигатель** (Create + Thermal RF) и постройте свой первый **Дирижабль** или **Биплан**!",
+      "",
+      "Воздушный корабль идеально подходит для перелётов между парящими островами **The Aether** и поиска далёких замков **When Dungeons Arise**, кораблей **Aquamirae** и арен **Cataclysm**!"
+    ],
+    "groups": {
+      "Акт II: Сломанные Крылья": {
+        "position": [272, -52]
+      }
+    },
+    "icon": {
+      "item": {
+        "id": "immersive_aircraft:airship",
+        "count": 1
+      },
+      "type": "heracles:item"
+    },
+    "icon_background": "heracles:textures/gui/quest_backgrounds/octagons.png",
+    "title": {
+      "text": "Крылья Исследователей"
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  }
+}

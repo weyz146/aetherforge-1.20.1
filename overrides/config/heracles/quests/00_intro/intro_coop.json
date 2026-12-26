@@ -5,7 +5,7 @@
     "tasks":  {
                   "c":  {
                             "type":  "heracles:check",
-                            "title":  "Понятно!"
+                            "title":  "Готовы к кооперативу!"
                         }
               },
     "rewards":  {
@@ -15,15 +15,27 @@
                                            "id":  "waystones:warp_scroll",
                                            "count":  3
                                        }
+                          },
+                    "b":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "minecraft:cooked_beef",
+                                           "count":  6
+                                       }
                           }
                 },
     "display":  {
                     "subtitle":  {
-                                     "text":  "e4mc + Voice Bridge + Lootr"
+                                     "text":  "PlayerRevive, /af tp, OpenPAC и Chunky"
                                  },
                     "description":  [
-                                        "В сборку встроены **e4mc**, **Voice Bridge** и **LAN Plug-n-Play**: хост при *Открыть для сети* ставит **Online Mode: OFF** и **Allow Flight: ON**.",
-                                        "Делите роли (**Инженер**, **Маг**, **Исследователь**) — в сундуках **Lootr** лут индивидуальный для каждого друга!"
+                                        "# Как играть с друзьями без проблем",
+                                        "- **Хост (без лицензии):** *Открыть для сети* -\u003e **Online Mode: OFF**, **Allow Flight: ON**, **PvP: OFF** (**e4mc** + **Voice Bridge** + **mcwifipnp**).",
+                                        "- **Оживление в бою (PlayerRevive):** если друг упал на боссе, у команды есть **60 сек** подбежать и зажать **ПКМ**, чтобы поднять его!",
+                                        "- **Команды отряда (без OP):** /af status (Акт и барьеры), /af bosses (счёт 30 боссов), /af tp \u003cник\u003e (телепорт к другу за **1 Аметист** или **1 Жемчуг Края**, КД 60с), /af codex (вернуть *Кодекс Архитекторов*).",
+                                        "- **Команда (OpenPAC) и лут:** нажмите **O** (/openpac-parties create) — общие приваты и защита от огня по своим; прогресс **Heracles** общий, лут **Lootr** свой у каждого!",
+                                        "- **Совет хосту (0 фризов):** перед первым сбором введите /chunky radius 1500 и /chunky start (5–10 мин) — мир вокруг базы прогрузится заранее!",
+                                        "- **Клавиши без конфликтов:** **K** Квесты · **B** Рюкзак · **O** Пати · **V/H/N** Войсчат · **M/J/,** Карта и метки · **C/X** Ars · **R/G** Iron\u0027s."
                                     ],
                     "groups":  {
                                    "0. Пролог и Эфирофон":  {
@@ -42,7 +54,7 @@
                              },
                     "icon_background":  "heracles:textures/gui/quest_backgrounds/circles.png",
                     "title":  {
-                                  "text":  "Кооператив без лицензии"
+                                  "text":  "Кооператив: Быстрый Старт"
                               }
                 },
     "settings":  {

@@ -1,0 +1,26 @@
+{
+    "parent":  "aetherforge:act1_seal",
+    "display":  {
+                    "icon":  {
+                                 "item":  "aether:gold_dungeon_key"
+                             },
+                    "title":  {
+                                  "text":  "Небеса Сломанных Крыльев"
+                              },
+                    "description":  {
+                                        "text":  "Поднимитесь в The Aether — в Кодексе открыто досье Хранительницы Серафины!"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "enter":  {
+                                   "trigger":  "minecraft:changed_dimension",
+                                   "conditions":  {
+                                                      "to":  "aether:the_aether"
+                                                  }
+                               }
+                 }
+}

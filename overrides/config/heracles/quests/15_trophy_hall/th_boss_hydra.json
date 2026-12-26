@@ -1,0 +1,56 @@
+{
+    "dependencies":  [
+                         "trophy_hall_intro"
+                     ],
+    "tasks":  {
+                  "k":  {
+                            "type":  "heracles:kill_entity",
+                            "entity":  {
+                                           "type":  "twilightforest:hydra"
+                                       },
+                            "amount":  1
+                        }
+              },
+    "rewards":  {
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Twilight Forest · 4/8"
+                                 },
+                    "description":  [
+                                        "Победите многоголовую **Гидру** на Огненных болотах — её огненная кровь куёт лучшую броню Сумерек."
+                                    ],
+                    "groups":  {
+                                   "Зал Трофеев и 100% Коллекция":  {
+                                                                        "position":  [
+                                                                                         296,
+                                                                                         -192
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "twilightforest:hydra_trophy",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Огненная Гидра"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}
