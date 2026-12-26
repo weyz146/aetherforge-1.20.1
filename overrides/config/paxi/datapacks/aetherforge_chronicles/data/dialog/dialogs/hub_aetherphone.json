@@ -259,6 +259,15 @@
                                      "text":  "Канал Эфирофона переведён в режим ожидания.",
                                      "color":  "#F8FAFC"
                                  },
+                        "portraits":  [
+                                          {
+                                              "path":  "astra.png",
+                                              "position":  "RIGHT",
+                                              "brightness":  0.45,
+                                              "animationType":  "NONE",
+                                              "size":  1
+                                          }
+                                      ],
                         "endDialog":  true
                     }
                 ]

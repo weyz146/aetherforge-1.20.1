@@ -10,7 +10,7 @@ ItemEvents.tooltip(event => {
   ])
 
   event.add('heracles:quest_book', [
-    Text.of('§dПутеводитель кампании Aetherforge v2.0 (14 глав, 260+ квестов).'),
+    Text.of('§dПутеводитель кампании Aetherforge v2.0 (14 глав, 276 квестов).'),
     Text.of('§7ПКМ — открыть сюжетные Акты, гайды по модам и награды.')
   ])
 

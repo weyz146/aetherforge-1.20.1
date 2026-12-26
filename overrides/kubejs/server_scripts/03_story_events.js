@@ -8,7 +8,7 @@
 // 4. Кооперативные хроники и праздничные баффы за Акты и Концовки
 
 function queueDialogForPlayer(player, dialogId, tagName, sender, preview) {
-  const pdata = player.persistentData
+  let pdata = player.persistentData
   if (tagName && pdata.getBoolean(tagName)) return
 
   if (tagName) {
@@ -25,17 +25,17 @@ function queueDialogForPlayer(player, dialogId, tagName, sender, preview) {
   player.tell(Text.of('§a▶ Возьмите §bЭфирофон §aи нажмите §eПКМ§a, чтобы принять связь!'))
   player.tell(Text.of('§8--------------------------------------------------------'))
 
-  const server = player.server
-  if (server) {
-    server.runCommandSilent(`playsound minecraft:block.amethyst_block.chime player ${player.username} ~ ~ ~ 0.9 1.15`)
+  let srv = player.server
+  if (srv) {
+    srv.runCommandSilent(`playsound minecraft:block.amethyst_block.chime player ${player.username} ~ ~ ~ 0.9 1.15`)
   }
 }
 
 // 1. Стартовый «Набор Экспедиции» + Пролог-связь с АСТРОЙ-7
 PlayerEvents.loggedIn(event => {
-  const cfg = global.AETHERFORGE_CONFIG
-  const player = event.player
-  const pdata = player.persistentData
+  let cfg = global.AETHERFORGE_CONFIG
+  let player = event.player
+  let pdata = player.persistentData
 
   if (cfg.enableStarterKit && !pdata.getBoolean('aetherforge_starter_kit')) {
     pdata.putBoolean('aetherforge_starter_kit', true)
@@ -59,7 +59,7 @@ PlayerEvents.loggedIn(event => {
         'd01_prologue_wakeup',
         'af_seen_d01',
         'АСТРА-7 (Эфирокузня)',
-        'Связь установлена... @i, ты меня слышишь? Нажми ПКМ по Эфирофону!'
+        `Связь установлена... ${player.username}, ты меня слышишь? Нажми ПКМ по Эфирофону!`
       )
     }
   }
@@ -67,81 +67,81 @@ PlayerEvents.loggedIn(event => {
 
 // 2. ПКМ по Эфирофону -> запуск ожидающего сюжетного диалога или Хаба связи!
 ItemEvents.rightClicked('kubejs:aetherphone', event => {
-  const player = event.player
+  let player = event.player
   if (!player || player.level.isClientSide()) return
 
-  const server = player.server
-  if (!server) return
+  let srv = player.server
+  if (!srv) return
 
-  const pdata = player.persistentData
-  const pending = pdata.getString('af_pending_dialog')
+  let pdata = player.persistentData
+  let pending = pdata.getString('af_pending_dialog')
 
   if (pending && pending.length > 0) {
     pdata.putString('af_pending_dialog', '')
-    server.runCommandSilent(`dialog ${player.username} show ${player.username} ${pending}`)
+    srv.runCommandSilent(`dialog ${player.username} show ${player.username} ${pending}`)
   } else {
-    server.runCommandSilent(`dialog ${player.username} show ${player.username} hub_aetherphone`)
+    srv.runCommandSilent(`dialog ${player.username} show ${player.username} hub_aetherphone`)
   }
 })
 
 // 3. Проверка входа в новые измерения (раз в 2 секунды, 0 нагрузки на TPS)
 PlayerEvents.tick(event => {
-  const cfg = global.AETHERFORGE_CONFIG
+  let cfg = global.AETHERFORGE_CONFIG
   if (!cfg.enableDialogTriggers) return
 
-  const player = event.player
+  let player = event.player
   if (player.level.isClientSide()) return
   if (player.age % 40 !== 0) return
 
-  const dim = String(player.level.dimension)
-  const pdata = player.persistentData
-  const lastDim = pdata.getString('af_last_dim')
+  let dim = String(player.level.dimension)
+  let pdata = player.persistentData
+  let lastDim = pdata.getString('af_last_dim')
   if (dim === lastDim) return
   pdata.putString('af_last_dim', dim)
 
-  const dInfo = cfg.dimensionDialogs[dim]
-  if (dInfo) {
-    queueDialogForPlayer(player, dInfo.dialog, dInfo.tag, dInfo.sender, dInfo.preview)
+  let dimDialog = cfg.dimensionDialogs[dim]
+  if (dimDialog) {
+    queueDialogForPlayer(player, dimDialog.dialog, dimDialog.tag, dimDialog.sender, dimDialog.preview)
   }
 })
 
 // 4. Сюжетные диалоги и серверные хроники при получении/крафте ключевых предметов
 PlayerEvents.inventoryChanged(event => {
-  const cfg = global.AETHERFORGE_CONFIG
-  const player = event.player
+  let cfg = global.AETHERFORGE_CONFIG
+  let player = event.player
   if (!player || player.level.isClientSide()) return
 
-  const server = player.server
-  if (!server) return
+  let srv = player.server
+  if (!srv) return
 
-  const itemId = String(event.item.id)
+  let itemId = String(event.item.id)
 
   // А) Диалог на Эфирофон для этого игрока (и всех тиммейтов онлайн!)
   if (cfg.enableDialogTriggers) {
-    const dInfo = cfg.itemDialogs[itemId]
-    if (dInfo) {
-      server.players.forEach(p => {
-        queueDialogForPlayer(p, dInfo.dialog, dInfo.tag, dInfo.sender, dInfo.preview)
+    let itemDialog = cfg.itemDialogs[itemId]
+    if (itemDialog) {
+      srv.players.forEach(p => {
+        queueDialogForPlayer(p, itemDialog.dialog, itemDialog.tag, itemDialog.sender, itemDialog.preview)
       })
     }
   }
 
   // Б) Серверная хроника Акта / Концовки (1 раз на мир)
   if (cfg.enableStoryChronicles) {
-    const chronicle = cfg.actChronicles[itemId]
+    let chronicle = cfg.actChronicles[itemId]
     if (chronicle) {
-      const sdata = server.persistentData
-      const flagKey = `aetherforge_${chronicle.key}`
+      let sdata = srv.persistentData
+      let flagKey = `aetherforge_${chronicle.key}`
       if (!sdata.getBoolean(flagKey)) {
         sdata.putBoolean(flagKey, true)
 
-        server.tell(Text.of('§8========================================================'))
-        server.tell(Text.of(chronicle.title))
-        chronicle.lines.forEach(line => server.tell(Text.of(line)))
-        server.tell(Text.of(`§7Первооткрыватель: §e${player.username}`))
-        server.tell(Text.of('§8========================================================'))
+        srv.tell(Text.of('§8========================================================'))
+        srv.tell(Text.of(chronicle.title))
+        chronicle.lines.forEach(line => srv.tell(Text.of(line)))
+        srv.tell(Text.of(`§7Первооткрыватель: §e${player.username}`))
+        srv.tell(Text.of('§8========================================================'))
 
-        server.players.forEach(p => {
+        srv.players.forEach(p => {
           p.potionEffects.add('minecraft:regeneration', 200, 1, false, true)
           p.potionEffects.add('minecraft:absorption', 600, 1, false, true)
           if (itemId === 'kubejs:aetherforge_heart' || itemId === 'kubejs:singularity_crown') {
@@ -158,10 +158,10 @@ PlayerEvents.inventoryChanged(event => {
 
 // 5. Небольшой боевой бафф победителю ключевых боссов
 EntityEvents.death(event => {
-  const killer = event.source.player
+  let killer = event.source.player
   if (!killer) return
 
-  const eid = String(event.entity.type)
+  let eid = String(event.entity.type)
   if (
     eid.startsWith('cataclysm:') ||
     eid.startsWith('bosses_of_mass_destruction:') ||
