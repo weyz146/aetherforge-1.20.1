@@ -1,4 +1,4 @@
-# Полный список модов — AETHERFORGE: RIFT LEGACY v1.0.0
+# Полный список модов — AETHERFORGE: RIFT LEGACY v1.0.1
 
 - **Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
@@ -18,7 +18,7 @@
 | **Create** (`create`) | `mc1.20.1-6.0.8` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/create) |
 | **Create Crafts & Additions** (`createaddition`) | `forge-1.20.1-1.3.3` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/createaddition) |
 | **Create: Enchantment Industry** (`create-enchantment-industry`) | `1.4.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/create-enchantment-industry) |
-| **Create: Steam 'n' Rails** (`create-steam-n-rails`) | `1.7.4-beta+forge-mc1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/create-steam-n-rails) |
+| **Create: Steam 'n' Rails** (`create-steam-n-rails`) | `1.7.4+forge-mc1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/create-steam-n-rails) |
 | **Immersive Aircraft** (`immersive-aircraft`) | `1.5.0+1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/immersive-aircraft) |
 | **Mekanism** (`mekanism`) | `10.4.16.80` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/mekanism) |
 | **Mekanism Generators** (`mekanism-generators`) | `10.4.16.80` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/mekanism-generators) |

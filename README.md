@@ -1,11 +1,11 @@
-# AETHERFORGE: RIFT LEGACY v1.0.0 — Сюжетная техномагическая сборка (Forge 1.20.1)
+# AETHERFORGE: RIFT LEGACY v1.0.1 — Сюжетная техномагическая сборка (Forge 1.20.1)
 
 Долгая кооперативная RPG-кампания на **80–150+ часов**, объединяющая **индустрию, магию, 6 измерений, 15+ боссов и полноценную книгу квестов на русском языке** — с комфортным стартом без душного хардкора на спавне.
 
 - **Версия Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
 - **Java:** **Java 17** (Eclipse Temurin / Adoptium 17)
-- **ОЗУ:** рекомендуется **6–8 ГБ** (минимум 5.5 ГБ благодаря `ModernFix dynamic_resources` + `FerriteCore` + `Embeddium`)
+- **ОЗУ:** на ПК с **16+ ГБ ОЗУ** выделяйте **6–8 ГБ** (`6144–8192 МБ`); на ПК с **8 ГБ ОЗУ** выделяйте **4.5–5 ГБ** (`4608–5120 МБ`) и закрывайте тяжёлые вкладки браузера (благодаря `ModernFix dynamic_resources` + `FerriteCore` + `Embeddium` сборка запускается и на 8 ГБ ПК!)
 - **Состав:** `166` модов на клиенте / `135` на сервере (полный каталог в [`MODLIST.md`](./MODLIST.md), подробный дизайн кампании и баланса в [`DESIGN.md`](./DESIGN.md))
 - **Книга квестов:** **Heracles** — **9 глав и 91 квест** (Пролог, 5 сюжетных Актов, Справочник Инженера, Гримуар Архимага, Уют/Кухня/Бестиарий)
 
@@ -13,19 +13,19 @@
 
 ## Быстрое скачивание (для друзей)
 
-Перейди в раздел **[Releases → v1.0.0](https://github.com/weyz146/aetherforge-1.20.1/releases/tag/v1.0.0)** и выбери нужный вариант:
+Перейди в раздел **[Releases → v1.0.1](https://github.com/weyz146/aetherforge-1.20.1/releases/tag/v1.0.1)** и выбери нужный вариант:
 
 | Твой лаунчер | Что скачать | Как установить |
 | :--- | :--- | :--- |
-| **Prism Launcher** *(рекомендуется)* | [`Aetherforge-Rift-Legacy-1.20.1-v1.0.mrpack`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v1.0.0/Aetherforge-Rift-Legacy-1.20.1-v1.0.mrpack) *(141 КБ)* | Импортируй файл в Prism Launcher — он сам поставит Forge `47.4.32`, скачает все 166 модов и применит конфиги, скрипты KubeJS и книгу квестов. |
-| **Любой лаунчер** *(TLauncher, Legacy, MultiMC, официальный и др.)* | [`Aetherforge-Rift-Legacy-1.20.1-v1.0.0-client.zip`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v1.0.0/Aetherforge-Rift-Legacy-1.20.1-v1.0.0-client.zip) *(~612 МБ)* | Установи профиль **Forge 1.20.1-47.4.32** на **Java 17**, очисти старую папку `mods/` и распакуй содержимое архива (`mods/`, `config/`, `kubejs/`) в папку игры. |
-| **Выделенный сервер / хостинг** | [`Aetherforge-Rift-Legacy-1.20.1-v1.0.0-server.zip`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v1.0.0/Aetherforge-Rift-Legacy-1.20.1-v1.0.0-server.zip) *(~532 МБ)* | Готовая серверная сборка на 135 модов без client-only, с `server.properties` (`online-mode=false`), флагами Aikar и скриптами запуска. |
+| **Prism Launcher** *(рекомендуется)* | [`Aetherforge-Rift-Legacy-1.20.1-v1.0.mrpack`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v1.0.1/Aetherforge-Rift-Legacy-1.20.1-v1.0.mrpack) *(141 КБ)* | Импортируй файл в Prism Launcher — он сам поставит Forge `47.4.32`, скачает все 166 модов и применит конфиги, скрипты KubeJS и книгу квестов. |
+| **Любой лаунчер** *(TLauncher, Legacy, MultiMC, официальный и др.)* | [`Aetherforge-Rift-Legacy-1.20.1-v1.0.1-client.zip`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v1.0.1/Aetherforge-Rift-Legacy-1.20.1-v1.0.1-client.zip) *(~612 МБ)* | Установи профиль **Forge 1.20.1-47.4.32** на **Java 17**, очисти старую папку `mods/` и распакуй содержимое архива (`mods/`, `config/`, `kubejs/`) в папку игры. |
+| **Выделенный сервер / хостинг** | [`Aetherforge-Rift-Legacy-1.20.1-v1.0.1-server.zip`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v1.0.1/Aetherforge-Rift-Legacy-1.20.1-v1.0.1-server.zip) *(~532 МБ)* | Готовая серверная сборка на 135 модов без client-only, с `server.properties` (`online-mode=false`), флагами Aikar и скриптами запуска. |
 
 > **Альтернатива (если клонируешь репозиторий):**
 > - На Windows (даже без Python): `powershell -ExecutionPolicy Bypass -File .\download_mods.ps1` *(или с `-Server`)*
 > - Через Python (Win / macOS / Linux): `python3 download_mods.py` *(или с `--server`)*
 >
-> **Важно:** выделите в настройках лаунчера **6144–8192 МБ** (6–8 ГБ) ОЗУ и выберите **Java 17**!
+> **Важно по ОЗУ:** на ПК с **16+ ГБ ОЗУ** ставь **6144–8192 МБ**, на ПК с **8 ГБ ОЗУ** — **4608–5120 МБ** (4.5–5 ГБ), и обязательно выбери **Java 17**!
 
 ---
 

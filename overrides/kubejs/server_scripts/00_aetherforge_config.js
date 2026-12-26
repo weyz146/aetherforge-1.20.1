@@ -5,7 +5,7 @@
 
 global.AETHERFORGE_CONFIG = {
   packName: 'AETHERFORGE: RIFT LEGACY',
-  packVersion: '1.0.0',
+  packVersion: '1.0.1',
 
   // Дружелюбный стартовый набор (книга квестов Heracles, рюкзак, базовая еда)
   enableStarterKit: true,
