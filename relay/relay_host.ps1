@@ -104,6 +104,7 @@ try {
     # Фоновый heartbeat каждые N секунд
     $hbJob = Start-Job -ScriptBlock {
         param($rcloneExe, $rcloneConf, $remoteName, $tmpFile, $lockTemplate, $intervalSec)
+        $ErrorActionPreference = "Continue"
         $utf8 = New-Object System.Text.UTF8Encoding($false)
         while ($true) {
             Start-Sleep -Seconds $intervalSec
@@ -111,7 +112,7 @@ try {
                 $lockTemplate.heartbeat_utc = (Get-Date).ToUniversalTime().ToString("o")
                 $json = $lockTemplate | ConvertTo-Json -Depth 4
                 [System.IO.File]::WriteAllText($tmpFile, $json, $utf8)
-                & $rcloneExe --config $rcloneConf copyto $tmpFile "${remoteName}:host.lock" --drive-skip-gdocs --retries 2 2>$null
+                & $rcloneExe --config $rcloneConf copyto $tmpFile "${remoteName}:host.lock" --drive-skip-gdocs --retries 2 *> $null
             } catch {}
         }
     } -ArgumentList $script:RcloneExe, $script:RcloneConfPath, $script:RemoteName, (Join-Path $script:LogsDir "host.lock.hb"), $myLock, ([int]$shared.heartbeat_seconds)
@@ -124,8 +125,11 @@ try {
         New-Item -ItemType Directory -Force -Path $worldDir | Out-Null
     }
 
+    $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
     $remoteWorldCheck = & $script:RcloneExe --config $script:RcloneConfPath lsf "$($script:RemoteName):world" --max-depth 1 --drive-skip-gdocs 2>$null
-    if ($LASTEXITCODE -eq 0 -and $remoteWorldCheck -and ($remoteWorldCheck | Measure-Object).Count -gt 0) {
+    $lsfCode = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($lsfCode -eq 0 -and $remoteWorldCheck -and ($remoteWorldCheck | Measure-Object).Count -gt 0) {
         $pullRc = Invoke-Rclone @(
             "copy", "$($script:RemoteName):world", $worldDir,
             "--drive-skip-gdocs", "--transfers", "4", "--checkers", "8", "--tpslimit", "8",

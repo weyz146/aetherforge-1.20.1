@@ -58,7 +58,7 @@ if (Test-PlayitSystemServiceRunning) {
 Write-Host "[Шаг 2/4] Подключение Google Диска (папка AetherforgeWorld)" -ForegroundColor Yellow
 $needAuth = $true
 if (Test-Path -LiteralPath $script:RcloneConfPath) {
-    $rc = Invoke-Rclone @("lsd", "$($script:RemoteName):") 2>$null
+    $rc = Invoke-Rclone -Arguments @("lsd", "$($script:RemoteName):") -Quiet
     if ($rc -eq 0) {
         Write-Host "  OK: Google Диск уже подключён и видит папку AetherforgeWorld!" -ForegroundColor Green
         $reauth = Read-Host "  Переавторизоваться под другим аккаунтом? [y/N]"
@@ -74,29 +74,22 @@ while ($needAuth) {
     Write-Host ""
     Read-Host "  Нажми Enter, чтобы открыть браузер для входа в Google"
 
-    $authOut = & $script:RcloneExe authorize "drive" 2>&1
-    $joined = ($authOut | Out-String)
-    $match = [regex]::Match($joined, '\{"access_token":[^\r\n]+\}')
-    if (-not $match.Success) {
-        Write-Host "  ОШИБКА: Не удалось получить токен Google. Вывод rclone:" -ForegroundColor Red
-        Write-Host $joined -ForegroundColor DarkGray
+    # Нативная команда rclone config create сама открывает браузер, печатает ссылку и пишет rclone.conf!
+    $authRc = Invoke-Rclone -Arguments @(
+        "config", "create", $script:RemoteName, "drive",
+        "scope=drive",
+        "root_folder_id=$($shared.gdrive_folder_id)",
+        "config_is_local=true"
+    )
+    if ($authRc -ne 0 -or -not (Test-Path -LiteralPath $script:RcloneConfPath)) {
+        Write-Host "  ОШИБКА: Авторизация Google не завершилась (код $authRc)." -ForegroundColor Red
         $retry = Read-Host "  Попробовать ещё раз? [Y/n]"
         if ($retry -match '^[nNнН]') { exit 1 }
         continue
     }
 
-    $tokenJson = $match.Value.Trim()
-    $confText = @(
-        "[$($script:RemoteName)]",
-        "type = drive",
-        "scope = drive",
-        "root_folder_id = $($shared.gdrive_folder_id)",
-        "token = $tokenJson"
-    ) -join "`r`n"
-    [System.IO.File]::WriteAllText($script:RcloneConfPath, $confText + "`r`n", $script:Utf8NoBom)
-
     Write-Host "  Проверка доступа к папке AetherforgeWorld..." -ForegroundColor Cyan
-    $testRc = Invoke-Rclone @("lsd", "$($script:RemoteName):")
+    $testRc = Invoke-Rclone -Arguments @("lsd", "$($script:RemoteName):") -Quiet
     if ($testRc -eq 0) {
         Write-Host "  OK: Доступ к папке AetherforgeWorld подтверждён!" -ForegroundColor Green
         $needAuth = $false
@@ -108,7 +101,7 @@ while ($needAuth) {
         Write-Host "    2) Открой Google Диск -> 'Доступные мне' -> ПКМ по AetherforgeWorld -> 'Упорядочить -> Добавить ярлык на Диск'." -ForegroundColor White
         Write-Host ""
         Read-Host "  Исправь и нажми Enter для повторной проверки"
-        $testRc2 = Invoke-Rclone @("lsd", "$($script:RemoteName):")
+        $testRc2 = Invoke-Rclone -Arguments @("lsd", "$($script:RemoteName):") -Quiet
         if ($testRc2 -eq 0) {
             Write-Host "  OK: Теперь доступ работает!" -ForegroundColor Green
             $needAuth = $false

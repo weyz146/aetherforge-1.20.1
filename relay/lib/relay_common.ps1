@@ -55,8 +55,11 @@ function Ensure-RelayBinaries($sharedCfg) {
     if (-not (Test-Path -LiteralPath $script:RcloneExe)) {
         Write-Host "[1/2] Скачивание портативного rclone.exe..." -ForegroundColor Cyan
         $tmpZip = Join-Path $script:LogsDir "rclone_dl.zip"
+        $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
         & curl.exe -fSL --retry 3 $sharedCfg.rclone_url -o $tmpZip
-        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $tmpZip)) {
+        $dlCode = $LASTEXITCODE
+        $ErrorActionPreference = $prevEap
+        if ($dlCode -ne 0 -or -not (Test-Path -LiteralPath $tmpZip)) {
             throw "Не удалось скачать rclone с $($sharedCfg.rclone_url)"
         }
         $zip = [System.IO.Compression.ZipFile]::OpenRead($tmpZip)
@@ -73,8 +76,11 @@ function Ensure-RelayBinaries($sharedCfg) {
 
     if (-not (Test-Path -LiteralPath $script:PlayitdExe)) {
         Write-Host "[2/2] Скачивание портативного playitd.exe..." -ForegroundColor Cyan
+        $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
         & curl.exe -fSL --retry 3 $sharedCfg.playitd_url -o $script:PlayitdExe
-        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $script:PlayitdExe)) {
+        $dlCode = $LASTEXITCODE
+        $ErrorActionPreference = $prevEap
+        if ($dlCode -ne 0 -or -not (Test-Path -LiteralPath $script:PlayitdExe)) {
             throw "Не удалось скачать playitd с $($sharedCfg.playitd_url)"
         }
         Write-Host "  OK: playitd.exe установлен в relay\bin\" -ForegroundColor Green
@@ -94,17 +100,30 @@ function Test-PlayitSystemServiceRunning {
 }
 
 function Invoke-Rclone {
-    param([string[]]$Arguments)
+    param(
+        [string[]]$Arguments,
+        [switch]$Quiet
+    )
     $allArgs = @("--config", $script:RcloneConfPath) + $Arguments
-    & $script:RcloneExe @allArgs
-    return $LASTEXITCODE
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        if ($Quiet) {
+            & $script:RcloneExe @allArgs *> $null
+        } else {
+            & $script:RcloneExe @allArgs
+        }
+        return $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
 }
 
 function Get-RemoteLock {
     $tmp = Join-Path $script:LogsDir "host.lock.read"
     if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force }
-    & $script:RcloneExe --config $script:RcloneConfPath copyto "$($script:RemoteName):host.lock" $tmp --drive-skip-gdocs --retries 2 2>$null
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $tmp)) {
+    $rc = Invoke-Rclone -Arguments @("copyto", "$($script:RemoteName):host.lock", $tmp, "--drive-skip-gdocs", "--retries", "2") -Quiet
+    if ($rc -ne 0 -or -not (Test-Path -LiteralPath $tmp)) {
         return $null
     }
     try {
@@ -120,8 +139,8 @@ function Set-RemoteLock($lockObj) {
     $tmp = Join-Path $script:LogsDir "host.lock.write"
     $json = $lockObj | ConvertTo-Json -Depth 4
     [System.IO.File]::WriteAllText($tmp, $json, $script:Utf8NoBom)
-    & $script:RcloneExe --config $script:RcloneConfPath copyto $tmp "$($script:RemoteName):host.lock" --drive-skip-gdocs --retries 3 2>$null
-    return ($LASTEXITCODE -eq 0)
+    $rc = Invoke-Rclone -Arguments @("copyto", $tmp, "$($script:RemoteName):host.lock", "--drive-skip-gdocs", "--retries", "3") -Quiet
+    return ($rc -eq 0)
 }
 
 function Send-DiscordWebhook {
@@ -293,7 +312,7 @@ function New-ProgressBackup {
     foreach ($f in $old) { Remove-Item -LiteralPath $f.FullName -Force -ErrorAction SilentlyContinue }
 
     # Upload backup to Google Drive backups/
-    & $script:RcloneExe --config $script:RcloneConfPath copy $zipPath "$($script:RemoteName):backups" --drive-skip-gdocs --retries 3 2>$null
+    [void](Invoke-Rclone -Arguments @("copy", $zipPath, "$($script:RemoteName):backups", "--drive-skip-gdocs", "--retries", "3") -Quiet)
     return $zipName
 }
 
