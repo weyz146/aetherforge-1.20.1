@@ -275,7 +275,7 @@ function New-ProgressBackup {
     $fs = [System.IO.File]::Open($zipPath, [System.IO.FileMode]::Create)
     $za = New-Object System.IO.Compression.ZipArchive($fs, [System.IO.Compression.ZipArchiveMode]::Create)
 
-    $singleFiles = @("level.dat", "level.dat_old", "mcwifipnp.json", "data\kubejs_persistent_data.nbt")
+    $singleFiles = @("level.dat", "level.dat_old", "mcwifipnp.json", "kubejs_persistent_data.nbt", "data\kubejs_persistent_data.nbt")
     foreach ($rel in $singleFiles) {
         $fp = Join-Path $WorldDir $rel
         if (Test-Path -LiteralPath $fp) {

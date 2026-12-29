@@ -132,9 +132,9 @@ try {
         }
         $pullRc = Invoke-Rclone @(
             "copy", "$($script:RemoteName):world", $worldDir,
-            "--drive-skip-gdocs", "--transfers", "4", "--checkers", "8", "--tpslimit", "8",
+            "--drive-skip-gdocs", "--fast-list", "--transfers", "8", "--checkers", "16",
             "--exclude", "session.lock", "--exclude", "*.tmp",
-            "--stats-one-line", "-P"
+            "--stats", "5s", "--stats-one-line", "-v"
         )
         if ($pullRc -ne 0) {
             throw "Ошибка скачивания мира с Google Диска (код $pullRc)."
@@ -289,9 +289,9 @@ try {
             Write-Host "  Выгрузка изменённых чанков на Google Диск (попытка $try/3)..." -ForegroundColor Cyan
             $pushRc = Invoke-Rclone @(
                 "copy", $worldDir, "$($script:RemoteName):world",
-                "--drive-skip-gdocs", "--transfers", "4", "--checkers", "8", "--tpslimit", "8",
+                "--drive-skip-gdocs", "--fast-list", "--transfers", "8", "--checkers", "16",
                 "--exclude", "session.lock", "--exclude", "*.tmp",
-                "--stats-one-line", "-P"
+                "--stats", "5s", "--stats-one-line", "-v"
             )
             if ($pushRc -eq 0) {
                 $uploaded = $true
