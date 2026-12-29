@@ -1,0 +1,323 @@
+﻿# AETHERFORGE: RIFT LEGACY v2.0 - Cloud Host Relay (1-Click Launcher)
+$ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "lib\relay_common.ps1")
+
+Clear-Host
+Write-Host "==================================================================" -ForegroundColor Magenta
+Write-Host "  AETHERFORGE: RIFT LEGACY v2.0 — Облачная Эстафета Хоста" -ForegroundColor White
+Write-Host "==================================================================" -ForegroundColor Magenta
+
+$shared = Get-SharedConfig
+$local  = Get-LocalConfig
+if (-not $local -or -not (Test-Path -LiteralPath $script:RcloneConfPath) -or -not (Test-Path -LiteralPath $script:PlayitTomlPath)) {
+    Write-Host ""
+    Write-Host "Сначала пройди 1-минутную первичную настройку через Setup-Relay.bat!" -ForegroundColor Yellow
+    Read-Host "Нажми Enter для выхода"
+    exit 1
+}
+
+Ensure-RelayBinaries $shared
+Load-NbtSwap
+
+$nick     = $local.nickname
+$mode     = $local.mode
+$gameDir  = $local.game_dir
+$webhook  = $local.discord_webhook
+$worldDir = if ($mode -eq "lan") { Join-Path $gameDir "saves\$($shared.world_name)" } else { Join-Path $gameDir "world" }
+
+Write-Host "  Хост:  $nick ($mode)" -ForegroundColor Cyan
+Write-Host "  Адрес: $($shared.game_address)" -ForegroundColor Cyan
+Write-Host "  Мир:   $worldDir" -ForegroundColor DarkGray
+Write-Host ""
+
+# ----------------------------------------------------------------------------
+# 1. Проверка замка host.lock в Google Drive
+# ----------------------------------------------------------------------------
+Write-Host "[1/5] Проверка статуса эстафеты на Google Диске..." -ForegroundColor Yellow
+$curLock = Get-RemoteLock
+$nowUtc = (Get-Date).ToUniversalTime()
+
+if ($curLock -and $curLock.status -eq "busy") {
+    $hbAgeMin = 999.0
+    try {
+        $hbTime = [DateTime]::Parse($curLock.heartbeat_utc).ToUniversalTime()
+        $hbAgeMin = ($nowUtc - $hbTime).TotalMinutes
+    } catch {}
+
+    if ($hbAgeMin -lt [double]$shared.stale_lock_minutes) {
+        Write-Host ""
+        Write-Host "==================================================================" -ForegroundColor Green
+        Write-Host "  СЕРВЕР УЖЕ ЗАПУЩЕН!" -ForegroundColor White
+        Write-Host "  Сейчас хостит: $($curLock.host) (режим: $($curLock.mode))" -ForegroundColor Cyan
+        Write-Host "  Последний сигнал: $([math]::Round($hbAgeMin * 60)) сек. назад" -ForegroundColor DarkGray
+        Write-Host ""
+        Write-Host "  Просто заходи в Minecraft -> Сетевая игра по адресу:" -ForegroundColor White
+        Write-Host "    $($shared.game_address)" -ForegroundColor Yellow
+        Write-Host "==================================================================" -ForegroundColor Green
+        try { Set-Clipboard -Value $shared.game_address; Write-Host "  (Адрес скопирован в буфер обмена!)" -ForegroundColor DarkGray } catch {}
+        Write-Host ""
+        Read-Host "Нажми Enter для выхода"
+        exit 0
+    } else {
+        Write-Host ""
+        Write-Host "  [ВНИМАНИЕ] Прошлый хост '$($curLock.host)' не обновлял сигнал $([math]::Round($hbAgeMin, 1)) мин." -ForegroundColor Yellow
+        Write-Host "  Вероятно, у него пропал свет или интернет без штатного закрытия." -ForegroundColor Yellow
+        $take = Read-Host "  Перехватить хост и загрузить последнее облачное сохранение? [y/N]"
+        if ($take -notmatch '^[yYдД]') { exit 0 }
+        Send-DiscordWebhook -WebhookUrl $webhook -Title "⚠️ Аварийный перехват хоста" -Description "Прошлый хост **$($curLock.host)** не выходил на связь $([math]::Round($hbAgeMin, 1)) мин. Эстафету перехватывает **$nick**." -Color 15105570
+    }
+}
+
+# ----------------------------------------------------------------------------
+# 2. Захват замка + защита от одновременного запуска (race check)
+# ----------------------------------------------------------------------------
+$sessionId = [guid]::NewGuid().ToString("N").Substring(0, 12)
+$myLock = [ordered]@{
+    status        = "busy"
+    host          = $nick
+    mode          = $mode
+    session_id    = $sessionId
+    address       = $shared.game_address
+    started_utc   = $nowUtc.ToString("o")
+    heartbeat_utc = $nowUtc.ToString("o")
+}
+
+Write-Host "[2/5] Бронирование слота хоста (host.lock)..." -ForegroundColor Yellow
+if (-not (Set-RemoteLock $myLock)) {
+    throw "Не удалось записать host.lock на Google Диск! Проверь права Редактора на папку AetherforgeWorld."
+}
+Start-Sleep -Seconds 2
+$verifyLock = Get-RemoteLock
+if (-not $verifyLock -or $verifyLock.session_id -ne $sessionId) {
+    Write-Host "  Другой игрок ($($verifyLock.host)) запустил сервер в ту же секунду! Заходи на $($shared.game_address)." -ForegroundColor Yellow
+    Read-Host "Нажми Enter для выхода"
+    exit 0
+}
+Write-Host "  OK: Замок получен (сессия $sessionId)!" -ForegroundColor Green
+
+$hbJob = $null
+$playitProc = $null
+$pulledOk = $false
+$lockHeld = $true
+
+try {
+    # Фоновый heartbeat каждые N секунд
+    $hbJob = Start-Job -ScriptBlock {
+        param($rcloneExe, $rcloneConf, $remoteName, $tmpFile, $lockTemplate, $intervalSec)
+        $utf8 = New-Object System.Text.UTF8Encoding($false)
+        while ($true) {
+            Start-Sleep -Seconds $intervalSec
+            try {
+                $lockTemplate.heartbeat_utc = (Get-Date).ToUniversalTime().ToString("o")
+                $json = $lockTemplate | ConvertTo-Json -Depth 4
+                [System.IO.File]::WriteAllText($tmpFile, $json, $utf8)
+                & $rcloneExe --config $rcloneConf copyto $tmpFile "${remoteName}:host.lock" --drive-skip-gdocs --retries 2 2>$null
+            } catch {}
+        }
+    } -ArgumentList $script:RcloneExe, $script:RcloneConfPath, $script:RemoteName, (Join-Path $script:LogsDir "host.lock.hb"), $myLock, ([int]$shared.heartbeat_seconds)
+
+    # ------------------------------------------------------------------------
+    # 3. Скачивание свежих чанков мира с Google Диска
+    # ------------------------------------------------------------------------
+    Write-Host "[3/5] Синхронизация мира с Google Диска (качаются только изменения)..." -ForegroundColor Yellow
+    if (-not (Test-Path -LiteralPath $worldDir)) {
+        New-Item -ItemType Directory -Force -Path $worldDir | Out-Null
+    }
+
+    $remoteWorldCheck = & $script:RcloneExe --config $script:RcloneConfPath lsf "$($script:RemoteName):world" --max-depth 1 --drive-skip-gdocs 2>$null
+    if ($LASTEXITCODE -eq 0 -and $remoteWorldCheck -and ($remoteWorldCheck | Measure-Object).Count -gt 0) {
+        $pullRc = Invoke-Rclone @(
+            "copy", "$($script:RemoteName):world", $worldDir,
+            "--drive-skip-gdocs", "--transfers", "4", "--checkers", "8", "--tpslimit", "8",
+            "--exclude", "session.lock", "--exclude", "*.tmp",
+            "--stats-one-line", "-P"
+        )
+        if ($pullRc -ne 0) {
+            throw "Ошибка скачивания мира с Google Диска (код $pullRc)."
+        }
+        Write-Host "  OK: Актуальный мир синхронизирован!" -ForegroundColor Green
+    } else {
+        Write-Host "  Облачная папка world/ пока пустая — стартуем новый чистый мир '$($shared.world_name)'!" -ForegroundColor Cyan
+    }
+    $pulledOk = $true
+
+    # Настройка Simple Voice Chat (UDP туннель Playit)
+    Ensure-VoiceChatProperties -GameDir $gameDir -VoicePort $shared.voice_port -VoiceHost $shared.voice_host
+
+    # ------------------------------------------------------------------------
+    # 4. Запуск Playit.gg (TCP 25565 + UDP 24454)
+    # ------------------------------------------------------------------------
+    Write-Host "[4/5] Запуск туннеля Playit.gg ($($shared.game_address))..." -ForegroundColor Yellow
+    if (Test-PlayitSystemServiceRunning) {
+        Write-Host "  [ИНФО] Используется уже запущенная на этом ПК Windows-служба playitd." -ForegroundColor DarkYellow
+        Write-Host "  (Не забудь отключить её после игры, чтобы друзья тоже могли хостить!)" -ForegroundColor DarkYellow
+    } else {
+        $playitLog = Join-Path $script:LogsDir "playitd.log"
+        $playitProc = Start-Process -FilePath $script:PlayitdExe `
+            -ArgumentList @("--secret-path", $script:PlayitTomlPath, "--log-path", $playitLog) `
+            -WindowStyle Hidden -PassThru
+        Start-Sleep -Seconds 2
+        if ($playitProc.HasExited) {
+            throw "playitd.exe завершился сразу после запуска! Проверь лог: $playitLog"
+        }
+        Write-Host "  OK: Туннель Playit.gg активен (PID $($playitProc.Id))!" -ForegroundColor Green
+    }
+
+    Send-DiscordWebhook -WebhookUrl $webhook `
+        -Title "🟢 AETHERFORGE: RIFT LEGACY — СЕРВЕР ОНЛАЙН!" `
+        -Description "**Хост:** ``$nick`` ($mode)`n**Адрес подключения:** ``$($shared.game_address)```n**Голосовой чат:** Simple Voice Chat активен (UDP)" `
+        -Color 3066993
+
+    try { Set-Clipboard -Value $shared.game_address } catch {}
+
+    # ------------------------------------------------------------------------
+    # 5. Запуск мира (LAN 8-12 ГБ или Dedicated 16+ ГБ)
+    # ------------------------------------------------------------------------
+    if ($mode -eq "lan") {
+        $hasLevel = Test-Path -LiteralPath (Join-Path $worldDir "level.dat")
+        if ($hasLevel) {
+            $prepRes = [AetherforgeRelay.NbtSwap]::PrepareLanWorld($worldDir, $nick)
+            Write-Host "  [NBT] Подготовка персонажа хоста: $prepRes" -ForegroundColor DarkGray
+            Ensure-McWifiPnPJson -WorldDir $worldDir -LanPort $shared.lan_port -PackName $shared.pack_name
+        }
+
+        Write-Host ""
+        Write-Host "==================================================================" -ForegroundColor Green
+        Write-Host "  ТУННЕЛЬ ГОТОВ! ИНСТРУКЦИЯ ДЛЯ LAN-ХОСТА:" -ForegroundColor White
+        Write-Host "==================================================================" -ForegroundColor Green
+        if ($hasLevel) {
+            Write-Host "  1. Открой Minecraft (Prism) -> Одиночная игра -> мир '$($shared.world_name)'." -ForegroundColor White
+        } else {
+            Write-Host "  1. Открой Minecraft (Prism) -> Одиночная игра -> СОЗДАТЬ НОВЫЙ МИР:" -ForegroundColor Yellow
+            Write-Host "     Точное название мира: $($shared.world_name)" -ForegroundColor Cyan
+            Write-Host "     Сложность: Обычная (Normal), Использование читов: ВКЛ (для /chunky)." -ForegroundColor White
+        }
+        Write-Host "  2. Внутри мира нажми Esc -> Открыть для сети (LAN World Plug-n-Play):" -ForegroundColor White
+        Write-Host "     • Порт: $($shared.lan_port)   • Проверка лицензии: Отключить (OFF)   • Полёты: Вкл" -ForegroundColor Cyan
+        Write-Host "  3. Друзья подключаются по адресу (уже в буфере обмена):" -ForegroundColor White
+        Write-Host "     $($shared.game_address)" -ForegroundColor Yellow
+        Write-Host ""
+        Write-Host "  [НЕ ЗАКРЫВАЙ ЭТО ОКНО ПОКА ИГРАЕШЬ!]" -ForegroundColor Magenta
+        Write-Host "  Когда закончишь — сначала выйди из мира в Главное меню Minecraft," -ForegroundColor White
+        Write-Host "  а потом вернись сюда и нажми ENTER для загрузки мира в облако." -ForegroundColor White
+        Write-Host "==================================================================" -ForegroundColor Green
+        Write-Host ""
+
+        while ($true) {
+            Read-Host "Нажми ENTER после того, как выйдешь из мира в главное меню"
+            if (Test-WorldLockedByMinecraft -WorldDir $worldDir) {
+                Write-Host "  [СТОП] Мир всё ещё открыт в Minecraft (занят session.lock)!" -ForegroundColor Yellow
+                Write-Host "  Выйди из мира в главное меню, подожди 2 секунды и снова нажми ENTER." -ForegroundColor Yellow
+                continue
+            }
+            break
+        }
+
+        if (Test-Path -LiteralPath (Join-Path $worldDir "level.dat")) {
+            Ensure-McWifiPnPJson -WorldDir $worldDir -LanPort $shared.lan_port -PackName $shared.pack_name
+            $extRes = [AetherforgeRelay.NbtSwap]::ExtractLanHost($worldDir, $nick)
+            Write-Host "  [NBT] Персонаж хоста перенесён в playerdata: $extRes" -ForegroundColor Green
+        } else {
+            Write-Host "  [ИНФО] Файл level.dat не найден в '$worldDir' (возможно, мир создан под другим именем?)." -ForegroundColor Yellow
+        }
+    } else {
+        # Dedicated server mode (16+ GB RAM)
+        $eulaPath = Join-Path $gameDir "eula.txt"
+        [System.IO.File]::WriteAllText($eulaPath, "eula=true`r`n", $script:Utf8NoBom)
+
+        $srvBat = $null
+        foreach ($cand in @("start.bat", "run.bat", "start_server.bat")) {
+            $p = Join-Path $gameDir $cand
+            if (Test-Path -LiteralPath $p) { $srvBat = $p; break }
+        }
+        if (-not $srvBat) {
+            throw "В папке сервера '$gameDir' не найден start.bat или run.bat! Распакуй туда server.zip."
+        }
+
+        Write-Host ""
+        Write-Host "==================================================================" -ForegroundColor Green
+        Write-Host "  ЗАПУСК ВЫДЕЛЕННОГО СЕРВЕРА! Адрес: $($shared.game_address)" -ForegroundColor Yellow
+        Write-Host "  Для корректного завершения и сохранения мира введи в консоль: stop" -ForegroundColor White
+        Write-Host "==================================================================" -ForegroundColor Green
+        Write-Host ""
+
+        Push-Location $gameDir
+        try {
+            & cmd.exe /c "`"$srvBat`""
+        } finally {
+            Pop-Location
+        }
+    }
+} finally {
+    Write-Host ""
+    Write-Host "[5/5] Завершение сессии, бэкап и выгрузка мира на Google Диск..." -ForegroundColor Yellow
+
+    if ($hbJob) {
+        Stop-Job $hbJob -ErrorAction SilentlyContinue | Out-Null
+        Remove-Job $hbJob -Force -ErrorAction SilentlyContinue | Out-Null
+    }
+    if ($playitProc -and -not $playitProc.HasExited) {
+        Stop-Process -Id $playitProc.Id -Force -ErrorAction SilentlyContinue
+        Write-Host "  OK: Туннель Playit.gg остановлен." -ForegroundColor DarkGray
+    }
+
+    if ($pulledOk -and (Test-Path -LiteralPath (Join-Path $worldDir "level.dat"))) {
+        Send-DiscordWebhook -WebhookUrl $webhook `
+            -Title "🔄 Сохранение мира в Google Диск..." `
+            -Description "Хост **$nick** завершил сессию. Идёт резервное копирование и выгрузка изменённых чанков..." `
+            -Color 3447003
+
+        try {
+            Write-Host "  Создание резервной копии прогресса (игроки, квесты, Кодекс)..." -ForegroundColor Cyan
+            $bkName = New-ProgressBackup -WorldDir $worldDir -HostNick $nick -MaxLocal ([int]$shared.max_local_backups)
+            if ($bkName) { Write-Host "  OK: Бэкап сохранён: $bkName" -ForegroundColor Green }
+        } catch {
+            Write-Host "  [WARN] Ошибка создания бэкапа (продолжаем выгрузку мира): $($_.Exception.Message)" -ForegroundColor Yellow
+        }
+
+        $uploaded = $false
+        for ($try = 1; $try -le 3; $try++) {
+            Write-Host "  Выгрузка изменённых чанков на Google Диск (попытка $try/3)..." -ForegroundColor Cyan
+            $pushRc = Invoke-Rclone @(
+                "copy", $worldDir, "$($script:RemoteName):world",
+                "--drive-skip-gdocs", "--transfers", "4", "--checkers", "8", "--tpslimit", "8",
+                "--exclude", "session.lock", "--exclude", "*.tmp",
+                "--stats-one-line", "-P"
+            )
+            if ($pushRc -eq 0) {
+                $uploaded = $true
+                break
+            }
+            Start-Sleep -Seconds 3
+        }
+
+        if ($uploaded) {
+            Write-Host "  OK: Мир успешно выгружен на Google Диск!" -ForegroundColor Green
+        } else {
+            Write-Host "  [ОШИБКА!] Не удалось выгрузить мир на Google Диск! Локальная копия цела в: $worldDir" -ForegroundColor Red
+        }
+    }
+
+    if ($lockHeld) {
+        $freeLock = [ordered]@{
+            status        = "free"
+            last_host     = $nick
+            last_mode     = $mode
+            freed_utc     = (Get-Date).ToUniversalTime().ToString("o")
+            address       = $shared.game_address
+        }
+        if (Set-RemoteLock $freeLock) {
+            Write-Host "  OK: Замок host.lock снят — любой друг может запускать сервер!" -ForegroundColor Green
+        } else {
+            Write-Host "  [WARN] Не удалось обновить host.lock (протухнет автоматически через $($shared.stale_lock_minutes) мин)." -ForegroundColor Yellow
+        }
+
+        Send-DiscordWebhook -WebhookUrl $webhook `
+            -Title "⚪ Сервер ОФФЛАЙН — мир сохранён" `
+            -Description "Последний хост: **$nick**. Свежие чанки и бэкап в Google Диске — любой может запустить ``Aetherforge-Host.bat`` и продолжить!" `
+            -Color 9807270
+    }
+}
+
+Write-Host ""
+Read-Host "Готово! Нажми Enter, чтобы закрыть окно"

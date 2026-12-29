@@ -13,3 +13,12 @@ world/
 libraries/
 eula.txt
 .vscode/
+
+# Cloud Relay secrets, runtime binaries & local host config (NEVER commit!)
+relay/secrets/
+relay/bin/
+relay/logs/
+relay/local_config.json
+relay/*.toml
+relay/*.conf
+relay/relay-secrets*.zip
