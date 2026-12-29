@@ -1,0 +1,59 @@
+{
+    "dependencies":  [
+                         "bs_11"
+                     ],
+    "tasks":  {
+                  "t":  {
+                            "type":  "heracles:item",
+                            "item":  "cataclysm_spellbooks:abyss_spell_book",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "r":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "irons_spellbooks:legendary_ink",
+                                           "count":  2
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Книги и заклинания боссов Cataclysm × Iron\u0027s Spells"
+                                 },
+                    "description":  [
+                                        "# Мост Cataclysm × Iron\u0027s Spells",
+                                        "Из трофеев великих боссов *L_Ender\u0027s Cataclysm* (Игниса, Левиафана, Предвестника, Маледиктуса) теперь создаются уникальные **гримуары, посохи и заклинания**!",
+                                        "- В связке с веткой **«Путь Арканы»** в Древе Талантов (клавиша **U**) маги выходят на божественный уровень урона."
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        272,
+                                                                                        184
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "type":  "heracles:item",
+                                 "item":  {
+                                              "id":  "cataclysm_spellbooks:abyss_spell_book",
+                                              "count":  1
+                                          }
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Магия Катаклизма"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

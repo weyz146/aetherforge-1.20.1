@@ -240,4 +240,13 @@ StartupEvents.registry('item', event => {
     .maxStackSize(1)
     .rarity('epic')
     .glow(true)
+
+  // Свиток сброса очков Древа Талантов (v2.1 Боевой Резонанс)
+  event
+    .create('talent_reset_scroll')
+    .displayName('§d✦ Свиток Перековки Талантов ✦')
+    .texture('kubejs:item/talent_reset_scroll')
+    .maxStackSize(16)
+    .rarity('rare')
+    .glow(true)
 })

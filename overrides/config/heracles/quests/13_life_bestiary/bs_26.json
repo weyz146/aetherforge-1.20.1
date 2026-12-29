@@ -1,0 +1,58 @@
+{
+    "dependencies":  [
+
+                     ],
+    "tasks":  {
+                  "t":  {
+                            "type":  "heracles:item",
+                            "item":  "naturescompass:naturescompass",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "r":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "waystones:warp_scroll",
+                                           "count":  2
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Поиск любого биома во всех измерениях"
+                                 },
+                    "description":  [
+                                        "# Навигатор по биомам",
+                                        "Скрафтите **Nature\u0027s Compass** — он мгновенно покажет направление и дистанцию до любого биома *Terralith*, *Twilight Forest*, *The Aether* и *Undergarden*."
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        68,
+                                                                                        184
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "type":  "heracles:item",
+                                 "item":  {
+                                              "id":  "naturescompass:naturescompass",
+                                              "count":  1
+                                          }
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Компас Природы"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

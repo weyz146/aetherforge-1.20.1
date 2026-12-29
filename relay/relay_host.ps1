@@ -31,6 +31,34 @@ Write-Host "  Мир:   $worldDir" -ForegroundColor DarkGray
 Write-Host ""
 
 # ----------------------------------------------------------------------------
+# 0. Автопроверка версии сборки на Google Диске (предлагает обновиться в 1 клик!)
+# ----------------------------------------------------------------------------
+if ($mode -eq "lan") {
+    $manCheckTmp = Join-Path $script:LogsDir "pack_manifest.check.json"
+    if (Test-Path -LiteralPath $manCheckTmp) { Remove-Item -LiteralPath $manCheckTmp -Force }
+    $rcMan = Invoke-Rclone -Arguments @("copyto", "$($script:RemoteName):modpack/pack_manifest.json", $manCheckTmp, "--drive-skip-gdocs", "--retries", "1") -Quiet
+    if ($rcMan -eq 0 -and (Test-Path -LiteralPath $manCheckTmp)) {
+        try {
+            $rm = [System.IO.File]::ReadAllText($manCheckTmp, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+            $vFile = Join-Path $gameDir "aetherforge_version.json"
+            $curV = ""
+            if (Test-Path -LiteralPath $vFile) {
+                $curV = ([System.IO.File]::ReadAllText($vFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json).version
+            }
+            if ($rm.version -and $curV -ne $rm.version) {
+                $curDisp = if ($curV) { "v$curV" } else { "v2.0.0" }
+                Write-Host "  [ОБНОВЛЕНИЕ!] Вышла новая версия сборки: v$($rm.version) (у вас $curDisp)!" -ForegroundColor Yellow
+                $updAns = Read-Host "  Обновить моды и конфиги автоматически перед запуском? [Y/n]"
+                if ($updAns -eq "" -or $updAns -match '^[yYдД]') {
+                    & (Join-Path $PSScriptRoot "update_modpack.ps1") -Auto -TargetDir $gameDir
+                }
+                Write-Host ""
+            }
+        } catch {}
+    }
+}
+
+# ----------------------------------------------------------------------------
 # 1. Проверка замка host.lock в Google Drive
 # ----------------------------------------------------------------------------
 Write-Host "[1/5] Проверка статуса эстафеты на Google Диске..." -ForegroundColor Yellow

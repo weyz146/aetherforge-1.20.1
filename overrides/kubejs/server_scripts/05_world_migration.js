@@ -9,8 +9,8 @@
 //   2. Добавить блок `if (prevVer < 210) { ... }` для выдачи новых предметов /
 //      синхронизации тегов / запуска новых сюжетных вех для тех, кто уже перерос Акт!
 
-let AF_SCHEMA_VERSION = 200
-let AF_SCHEMA_LABEL = 'v2.0.0 — Завет Разлома (Director\'s Cut)'
+let AF_SCHEMA_VERSION = 210
+let AF_SCHEMA_LABEL = 'v2.1.0 — Боевой Резонанс и Оптимизация'
 
 // Синхронизация тегов игрока из persistentData -> vanilla tags (чтобы visibility_command
 // в новых/обновлённых VNDialog-сценах всегда видел прошлый прогресс после обновления!)
@@ -47,7 +47,23 @@ PlayerEvents.loggedIn(event => {
     player.tell(Text.of('§8========================================================'))
     player.tell(Text.of(`§a✦ [ОБНОВЛЕНИЕ МИРА] §fСборка обновлена до §e${AF_SCHEMA_LABEL}`))
     player.tell(Text.of('§7• Весь прогресс квестов, постройки, инвентарь и сюжетные выборы §aсохранены§7!'))
-    player.tell(Text.of('§7• Новые сцены, «Привалы» Эфирофона и главы Кодекса уже активны.'))
+    if (prevVer < 210) {
+      player.tell(Text.of('§d• Новинки v2.1: §fПерекат (§eLeft Alt§f), Парирование щитом, §dДрево Талантов (§eU§d)§f, 3D-пинги (§eСКМ§f), Компас биомов/данжей, Трансмог, Манекен DPS и Cataclysm Spellbooks!'))
+      // Ретроактивно начисляем очки талантов за уже побеждённых боссов в мире!
+      let srvMig = player.server
+      if (srvMig) {
+        let rawBosses = srvMig.persistentData.getString('af_slain_bosses')
+        if (rawBosses && rawBosses.length > 0 && !pdata.getBoolean('af_v210_boss_points_synced')) {
+          let bossCount = rawBosses.split(',').length
+          let bonusPts = Math.min(bossCount, 20)
+          if (bonusPts > 0) {
+            srvMig.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:resonance ${bonusPts}`)
+            player.tell(Text.of(`§e★ [РЕЗОНАНС] §fНачислено §a+${bonusPts} очков талантов §fза уже побеждённых боссов мира! Откройте древо клавишей §eU§f.`))
+          }
+          pdata.putBoolean('af_v210_boss_points_synced', true)
+        }
+      }
+    }
     player.tell(Text.of('§8========================================================'))
   }
 

@@ -1,0 +1,894 @@
+{
+    "origin":  {
+                   "title":  "Искра Резонанса",
+                   "description":  "Сердце Древа Архитекторов (+1 сердце и +5% опыта талантов). Отсюда открываются 4 ветки: Клинок (верх), Аркана (право), Хранитель (низ), Инженер (лево).",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "kubejs:aetherphone"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "challenge"
+                                          }
+                             },
+                   "size":  1.35,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "minecraft:generic.max_health",
+                                                    "value":  2,
+                                                    "operation":  "addition"
+                                                }
+                                   },
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:experience",
+                                                    "value":  0.05,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "w_melee":  {
+                    "title":  "Клинок Архитектора (+4% урон)",
+                    "description":  "Увеличивает урон ближнего боя на 4% (работает со всеми клинками Simply Swords и Better Combat).",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:iron_sword"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:melee_damage",
+                                                     "value":  0.04,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "w_aspeed":  {
+                     "title":  "Вихрь Комбо (+4% скорость атаки)",
+                     "description":  "Ускоряет взмахи и серии комбо Better Combat на 4%.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "minecraft:golden_sword"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "task"
+                                            }
+                               },
+                     "size":  1,
+                     "cost":  1,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "minecraft:generic.attack_speed",
+                                                      "value":  0.04,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "w_shred":  {
+                    "title":  "Раскол Брони (+5% пробитие)",
+                    "description":  "Игнорирует 5% брони боссов и элитных врагов.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:netherite_axe"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:armor_shred",
+                                                     "value":  0.05,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "w_roll_cd":  {
+                      "title":  "Инстинкт Уклонения (+12% откат переката)",
+                      "description":  "Ускоряет восстановление заряда переката (Left Alt) на 12%.",
+                      "icon":  {
+                                   "type":  "item",
+                                   "data":  {
+                                                "item":  "minecraft:feather"
+                                            }
+                               },
+                      "frame":  {
+                                    "type":  "advancement",
+                                    "data":  {
+                                                 "frame":  "task"
+                                             }
+                                },
+                      "size":  1,
+                      "cost":  1,
+                      "rewards":  [
+                                      {
+                                          "type":  "puffish_skills:attribute",
+                                          "data":  {
+                                                       "attribute":  "combat_roll:recharge",
+                                                       "value":  0.12,
+                                                       "operation":  "multiply_base"
+                                                   }
+                                      }
+                                  ]
+                  },
+    "w_roll_dist":  {
+                        "title":  "Длинный Рывок (+0.5 дальность переката)",
+                        "description":  "Увеличивает дистанцию уклонения Combat Roll, помогая выходить из АОЕ боссов.",
+                        "icon":  {
+                                     "type":  "item",
+                                     "data":  {
+                                                  "item":  "minecraft:rabbit_foot"
+                                              }
+                                 },
+                        "frame":  {
+                                      "type":  "advancement",
+                                      "data":  {
+                                                   "frame":  "task"
+                                               }
+                                  },
+                        "size":  1,
+                        "cost":  1,
+                        "rewards":  [
+                                        {
+                                            "type":  "puffish_skills:attribute",
+                                            "data":  {
+                                                         "attribute":  "combat_roll:distance",
+                                                         "value":  0.5,
+                                                         "operation":  "addition"
+                                                     }
+                                        }
+                                    ]
+                    },
+    "w_lifesteal":  {
+                        "title":  "Жажда Клинка (+3% вампиризм)",
+                        "description":  "Восстанавливает здоровье в размере 3% от нанесённого урона.",
+                        "icon":  {
+                                     "type":  "item",
+                                     "data":  {
+                                                  "item":  "minecraft:redstone"
+                                              }
+                                 },
+                        "frame":  {
+                                      "type":  "advancement",
+                                      "data":  {
+                                                   "frame":  "task"
+                                               }
+                                  },
+                        "size":  1,
+                        "cost":  1,
+                        "rewards":  [
+                                        {
+                                            "type":  "puffish_skills:attribute",
+                                            "data":  {
+                                                         "attribute":  "puffish_attributes:life_steal",
+                                                         "value":  0.03,
+                                                         "operation":  "addition"
+                                                     }
+                                        }
+                                    ]
+                    },
+    "w_capstone":  {
+                       "title":  "★ Мастер Разлома (Вершина Воина)",
+                       "description":  "+1 доп. заряд переката (Combat Roll!), +10% урон ближнего боя и +4% вампиризма!",
+                       "icon":  {
+                                    "type":  "item",
+                                    "data":  {
+                                                 "item":  "minecraft:netherite_sword"
+                                             }
+                                },
+                       "frame":  {
+                                     "type":  "advancement",
+                                     "data":  {
+                                                  "frame":  "challenge"
+                                              }
+                                 },
+                       "size":  1.35,
+                       "cost":  2,
+                       "rewards":  [
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "combat_roll:count",
+                                                        "value":  1,
+                                                        "operation":  "addition"
+                                                    }
+                                       },
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "puffish_attributes:melee_damage",
+                                                        "value":  0.1,
+                                                        "operation":  "multiply_base"
+                                                    }
+                                       },
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "puffish_attributes:life_steal",
+                                                        "value":  0.04,
+                                                        "operation":  "addition"
+                                                    }
+                                       }
+                                   ]
+                   },
+    "m_mana":  {
+                   "title":  "Сосуд Эфира (+35 макс. маны)",
+                   "description":  "Увеличивает запас маны Iron\u0027s Spells на +35.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "irons_spellbooks:arcane_essence"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "irons_spellbooks:max_mana",
+                                                    "value":  35,
+                                                    "operation":  "addition"
+                                                }
+                                   }
+                               ]
+               },
+    "m_power":  {
+                    "title":  "Усиление Арканы (+6% сила заклинаний)",
+                    "description":  "Усиливает урон и эффекты всех заклинаний Iron\u0027s Spells и Cataclysm Spellbooks на 6%.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:blaze_powder"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:spell_power",
+                                                     "value":  0.06,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "m_regen":  {
+                    "title":  "Поток Маны (+8% реген маны)",
+                    "description":  "Ускоряет восстановление маны в бою на 8%.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:amethyst_shard"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:mana_regen",
+                                                     "value":  0.08,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "m_cdr":  {
+                  "title":  "Быстрое Плетение (+5% снижение КД)",
+                  "description":  "Уменьшает время перезарядки всех заклинаний на 5%.",
+                  "icon":  {
+                               "type":  "item",
+                               "data":  {
+                                            "item":  "minecraft:clock"
+                                        }
+                           },
+                  "frame":  {
+                                "type":  "advancement",
+                                "data":  {
+                                             "frame":  "task"
+                                         }
+                            },
+                  "size":  1,
+                  "cost":  1,
+                  "rewards":  [
+                                  {
+                                      "type":  "puffish_skills:attribute",
+                                      "data":  {
+                                                   "attribute":  "irons_spellbooks:cooldown_reduction",
+                                                   "value":  0.05,
+                                                   "operation":  "multiply_base"
+                                               }
+                                  }
+                              ]
+              },
+    "m_resist":  {
+                     "title":  "Эфирный Барьер (+6% сопр. магии)",
+                     "description":  "Снижает получаемый магический урон от боссов и заклинателей на 6%.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "minecraft:lapis_lazuli"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "task"
+                                            }
+                               },
+                     "size":  1,
+                     "cost":  1,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "irons_spellbooks:spell_resist",
+                                                      "value":  0.06,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "m_magic_dmg":  {
+                        "title":  "Пронзание Магией (+5% маг. урон)",
+                        "description":  "Увеличивает общий магический урон (Ars, Botania, Iron\u0027s) на 5%.",
+                        "icon":  {
+                                     "type":  "item",
+                                     "data":  {
+                                                  "item":  "minecraft:ender_pearl"
+                                              }
+                                 },
+                        "frame":  {
+                                      "type":  "advancement",
+                                      "data":  {
+                                                   "frame":  "task"
+                                               }
+                                  },
+                        "size":  1,
+                        "cost":  1,
+                        "rewards":  [
+                                        {
+                                            "type":  "puffish_skills:attribute",
+                                            "data":  {
+                                                         "attribute":  "puffish_attributes:magic_damage",
+                                                         "value":  0.05,
+                                                         "operation":  "multiply_base"
+                                                     }
+                                        }
+                                    ]
+                    },
+    "m_capstone":  {
+                       "title":  "★ Архимаг Завета (Вершина Мага)",
+                       "description":  "+120 макс. маны, +15% силы заклинаний и +10% снижения отката всех спеллов!",
+                       "icon":  {
+                                    "type":  "item",
+                                    "data":  {
+                                                 "item":  "irons_spellbooks:legendary_ink"
+                                             }
+                                },
+                       "frame":  {
+                                     "type":  "advancement",
+                                     "data":  {
+                                                  "frame":  "challenge"
+                                              }
+                                 },
+                       "size":  1.35,
+                       "cost":  2,
+                       "rewards":  [
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "irons_spellbooks:max_mana",
+                                                        "value":  120,
+                                                        "operation":  "addition"
+                                                    }
+                                       },
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "irons_spellbooks:spell_power",
+                                                        "value":  0.15,
+                                                        "operation":  "multiply_base"
+                                                    }
+                                       },
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "irons_spellbooks:cooldown_reduction",
+                                                        "value":  0.1,
+                                                        "operation":  "multiply_base"
+                                                    }
+                                       }
+                                   ]
+                   },
+    "g_hp":  {
+                 "title":  "Крепкое Сердце (+1 сердце)",
+                 "description":  "Постоянно добавляет +2 макс. здоровья (+1 сердце).",
+                 "icon":  {
+                              "type":  "item",
+                              "data":  {
+                                           "item":  "minecraft:golden_apple"
+                                       }
+                          },
+                 "frame":  {
+                               "type":  "advancement",
+                               "data":  {
+                                            "frame":  "task"
+                                        }
+                           },
+                 "size":  1,
+                 "cost":  1,
+                 "rewards":  [
+                                 {
+                                     "type":  "puffish_skills:attribute",
+                                     "data":  {
+                                                  "attribute":  "minecraft:generic.max_health",
+                                                  "value":  2,
+                                                  "operation":  "addition"
+                                              }
+                                 }
+                             ]
+             },
+    "g_armor":  {
+                    "title":  "Кованая Защита (+1.5 брони)",
+                    "description":  "Добавляет +1.5 базовой брони поверх любого комплекта.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:iron_chestplate"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.armor",
+                                                     "value":  1.5,
+                                                     "operation":  "addition"
+                                                 }
+                                    }
+                                ]
+                },
+    "g_res":  {
+                  "title":  "Стойкость Бастиона (+3% сопр. урону)",
+                  "description":  "Снижает любой входящий урон на 3%.",
+                  "icon":  {
+                               "type":  "item",
+                               "data":  {
+                                            "item":  "minecraft:shield"
+                                        }
+                           },
+                  "frame":  {
+                                "type":  "advancement",
+                                "data":  {
+                                             "frame":  "task"
+                                         }
+                            },
+                  "size":  1,
+                  "cost":  1,
+                  "rewards":  [
+                                  {
+                                      "type":  "puffish_skills:attribute",
+                                      "data":  {
+                                                   "attribute":  "puffish_attributes:resistance",
+                                                   "value":  0.03,
+                                                   "operation":  "multiply_base"
+                                               }
+                                  }
+                              ]
+              },
+    "g_heal":  {
+                   "title":  "Живительный Источник (+12% лечение)",
+                   "description":  "Усиливает лечение от еды, зелий, регенерации и заклинаний на 12%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:glistering_melon_slice"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:healing",
+                                                    "value":  0.12,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "g_regen":  {
+                    "title":  "Регенерация Стража (+12% ест. реген)",
+                    "description":  "Ускоряет естественное восстановление здоровья на 12%.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:honey_bottle"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:natural_regeneration",
+                                                     "value":  0.12,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "g_kb":  {
+                 "title":  "Непоколебимость (+10% анти-отброс)",
+                 "description":  "Снижает отбрасывание от тяжёлых ударов боссов Cataclysm и Големов.",
+                 "icon":  {
+                              "type":  "item",
+                              "data":  {
+                                           "item":  "minecraft:anvil"
+                                       }
+                          },
+                 "frame":  {
+                               "type":  "advancement",
+                               "data":  {
+                                            "frame":  "task"
+                                        }
+                           },
+                 "size":  1,
+                 "cost":  1,
+                 "rewards":  [
+                                 {
+                                     "type":  "puffish_skills:attribute",
+                                     "data":  {
+                                                  "attribute":  "minecraft:generic.knockback_resistance",
+                                                  "value":  0.1,
+                                                  "operation":  "addition"
+                                              }
+                                 }
+                             ]
+             },
+    "g_capstone":  {
+                       "title":  "★ Несокрушимый Оплот (Вершина Хранителя)",
+                       "description":  "+3 сердца (+6 HP), +6% сопротивления урону и +15% отражения урона атакующим!",
+                       "icon":  {
+                                    "type":  "item",
+                                    "data":  {
+                                                 "item":  "minecraft:totem_of_undying"
+                                             }
+                                },
+                       "frame":  {
+                                     "type":  "advancement",
+                                     "data":  {
+                                                  "frame":  "challenge"
+                                              }
+                                 },
+                       "size":  1.35,
+                       "cost":  2,
+                       "rewards":  [
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "minecraft:generic.max_health",
+                                                        "value":  6,
+                                                        "operation":  "addition"
+                                                    }
+                                       },
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "puffish_attributes:resistance",
+                                                        "value":  0.06,
+                                                        "operation":  "multiply_base"
+                                                    }
+                                       },
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "puffish_attributes:damage_reflection",
+                                                        "value":  0.15,
+                                                        "operation":  "addition"
+                                                    }
+                                       }
+                                   ]
+                   },
+    "e_mine":  {
+                   "title":  "Темп Инженера (+8% скорость копки)",
+                   "description":  "Ускоряет добычу блоков и прокладку шахт на 8%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:diamond_pickaxe"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:mining_speed",
+                                                    "value":  0.08,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "e_fortune":  {
+                      "title":  "Глаз Геолога (+0.25 удачи)",
+                      "description":  "Увеличивает шанс дополнительного дропа руд.",
+                      "icon":  {
+                                   "type":  "item",
+                                   "data":  {
+                                                "item":  "minecraft:diamond"
+                                            }
+                               },
+                      "frame":  {
+                                    "type":  "advancement",
+                                    "data":  {
+                                                 "frame":  "task"
+                                             }
+                                },
+                      "size":  1,
+                      "cost":  1,
+                      "rewards":  [
+                                      {
+                                          "type":  "puffish_skills:attribute",
+                                          "data":  {
+                                                       "attribute":  "puffish_attributes:fortune",
+                                                       "value":  0.25,
+                                                       "operation":  "addition"
+                                                   }
+                                      }
+                                  ]
+                  },
+    "e_reach":  {
+                    "title":  "Длинная Рука (+0.5 дальность блока)",
+                    "description":  "Позволяет ставить и ломать блоки/механизмы Create на 0.5 блока дальше.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "create:wrench"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "forge:block_reach",
+                                                     "value":  0.5,
+                                                     "operation":  "addition"
+                                                 }
+                                    }
+                                ]
+                },
+    "e_sprint":  {
+                     "title":  "Шаг Следопыта (+5% скорость бега)",
+                     "description":  "Увеличивает скорость спринта при исследовании миров и данжей.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "minecraft:leather_boots"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "task"
+                                            }
+                               },
+                     "size":  1,
+                     "cost":  1,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:sprinting_speed",
+                                                      "value":  0.05,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "e_fall":  {
+                   "title":  "Мягкая Посадка (+15% защита от падения)",
+                   "description":  "Снижает урон от падений в горах Aether и пещерах Alex\u0027s Caves.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:phantom_membrane"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:fall_reduction",
+                                                    "value":  0.15,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "e_ranged":  {
+                     "title":  "Меткий Стрелок (+6% дальний урон)",
+                     "description":  "Усиливает урон луков, арбалетов и снарядов на 6%.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "minecraft:bow"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "task"
+                                            }
+                               },
+                     "size":  1,
+                     "cost":  1,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:ranged_damage",
+                                                      "value":  0.06,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "e_capstone":  {
+                       "title":  "★ Мастер-Инженер Эфира (Вершина Инженера)",
+                       "description":  "+1.5 дальность блоков, +20% скорость копки, +1.0 удачи и +10% дальнего урона!",
+                       "icon":  {
+                                    "type":  "item",
+                                    "data":  {
+                                                 "item":  "create:precision_mechanism"
+                                             }
+                                },
+                       "frame":  {
+                                     "type":  "advancement",
+                                     "data":  {
+                                                  "frame":  "challenge"
+                                              }
+                                 },
+                       "size":  1.35,
+                       "cost":  2,
+                       "rewards":  [
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "forge:block_reach",
+                                                        "value":  1.5,
+                                                        "operation":  "addition"
+                                                    }
+                                       },
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "puffish_attributes:mining_speed",
+                                                        "value":  0.2,
+                                                        "operation":  "multiply_base"
+                                                    }
+                                       },
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "puffish_attributes:fortune",
+                                                        "value":  1,
+                                                        "operation":  "addition"
+                                                    }
+                                       },
+                                       {
+                                           "type":  "puffish_skills:attribute",
+                                           "data":  {
+                                                        "attribute":  "puffish_attributes:ranged_damage",
+                                                        "value":  0.1,
+                                                        "operation":  "multiply_base"
+                                                    }
+                                       }
+                                   ]
+                   }
+}

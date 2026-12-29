@@ -1,0 +1,248 @@
+{
+    "origin":  {
+                   "x":  0,
+                   "y":  0,
+                   "root":  true,
+                   "definition":  "origin"
+               },
+    "w1":  {
+               "x":  0,
+               "y":  -64,
+               "definition":  "w_melee"
+           },
+    "w2l":  {
+                "x":  -56,
+                "y":  -112,
+                "definition":  "w_aspeed"
+            },
+    "w2r":  {
+                "x":  56,
+                "y":  -112,
+                "definition":  "w_roll_cd"
+            },
+    "w3l":  {
+                "x":  -96,
+                "y":  -168,
+                "definition":  "w_shred"
+            },
+    "w3c":  {
+                "x":  0,
+                "y":  -152,
+                "definition":  "w_melee"
+            },
+    "w3r":  {
+                "x":  96,
+                "y":  -168,
+                "definition":  "w_roll_dist"
+            },
+    "w4l":  {
+                "x":  -64,
+                "y":  -224,
+                "definition":  "w_lifesteal"
+            },
+    "w4r":  {
+                "x":  64,
+                "y":  -224,
+                "definition":  "w_roll_cd"
+            },
+    "w5l":  {
+                "x":  -96,
+                "y":  -280,
+                "definition":  "w_shred"
+            },
+    "w5c":  {
+                "x":  0,
+                "y":  -264,
+                "definition":  "w_aspeed"
+            },
+    "w5r":  {
+                "x":  96,
+                "y":  -280,
+                "definition":  "w_lifesteal"
+            },
+    "w_cap":  {
+                  "x":  0,
+                  "y":  -344,
+                  "definition":  "w_capstone"
+              },
+    "m1":  {
+               "x":  64,
+               "y":  0,
+               "definition":  "m_mana"
+           },
+    "m2u":  {
+                "x":  112,
+                "y":  -56,
+                "definition":  "m_power"
+            },
+    "m2d":  {
+                "x":  112,
+                "y":  56,
+                "definition":  "m_regen"
+            },
+    "m3u":  {
+                "x":  168,
+                "y":  -96,
+                "definition":  "m_cdr"
+            },
+    "m3c":  {
+                "x":  152,
+                "y":  0,
+                "definition":  "m_mana"
+            },
+    "m3d":  {
+                "x":  168,
+                "y":  96,
+                "definition":  "m_resist"
+            },
+    "m4u":  {
+                "x":  224,
+                "y":  -64,
+                "definition":  "m_magic_dmg"
+            },
+    "m4d":  {
+                "x":  224,
+                "y":  64,
+                "definition":  "m_regen"
+            },
+    "m5u":  {
+                "x":  280,
+                "y":  -96,
+                "definition":  "m_power"
+            },
+    "m5c":  {
+                "x":  264,
+                "y":  0,
+                "definition":  "m_cdr"
+            },
+    "m5d":  {
+                "x":  280,
+                "y":  96,
+                "definition":  "m_resist"
+            },
+    "m_cap":  {
+                  "x":  344,
+                  "y":  0,
+                  "definition":  "m_capstone"
+              },
+    "g1":  {
+               "x":  0,
+               "y":  64,
+               "definition":  "g_hp"
+           },
+    "g2l":  {
+                "x":  -56,
+                "y":  112,
+                "definition":  "g_armor"
+            },
+    "g2r":  {
+                "x":  56,
+                "y":  112,
+                "definition":  "g_heal"
+            },
+    "g3l":  {
+                "x":  -96,
+                "y":  168,
+                "definition":  "g_res"
+            },
+    "g3c":  {
+                "x":  0,
+                "y":  152,
+                "definition":  "g_hp"
+            },
+    "g3r":  {
+                "x":  96,
+                "y":  168,
+                "definition":  "g_regen"
+            },
+    "g4l":  {
+                "x":  -64,
+                "y":  224,
+                "definition":  "g_kb"
+            },
+    "g4r":  {
+                "x":  64,
+                "y":  224,
+                "definition":  "g_heal"
+            },
+    "g5l":  {
+                "x":  -96,
+                "y":  280,
+                "definition":  "g_res"
+            },
+    "g5c":  {
+                "x":  0,
+                "y":  264,
+                "definition":  "g_armor"
+            },
+    "g5r":  {
+                "x":  96,
+                "y":  280,
+                "definition":  "g_regen"
+            },
+    "g_cap":  {
+                  "x":  0,
+                  "y":  344,
+                  "definition":  "g_capstone"
+              },
+    "e1":  {
+               "x":  -64,
+               "y":  0,
+               "definition":  "e_mine"
+           },
+    "e2u":  {
+                "x":  -112,
+                "y":  -56,
+                "definition":  "e_reach"
+            },
+    "e2d":  {
+                "x":  -112,
+                "y":  56,
+                "definition":  "e_sprint"
+            },
+    "e3u":  {
+                "x":  -168,
+                "y":  -96,
+                "definition":  "e_fortune"
+            },
+    "e3c":  {
+                "x":  -152,
+                "y":  0,
+                "definition":  "e_mine"
+            },
+    "e3d":  {
+                "x":  -168,
+                "y":  96,
+                "definition":  "e_fall"
+            },
+    "e4u":  {
+                "x":  -224,
+                "y":  -64,
+                "definition":  "e_reach"
+            },
+    "e4d":  {
+                "x":  -224,
+                "y":  64,
+                "definition":  "e_ranged"
+            },
+    "e5u":  {
+                "x":  -280,
+                "y":  -96,
+                "definition":  "e_fortune"
+            },
+    "e5c":  {
+                "x":  -264,
+                "y":  0,
+                "definition":  "e_sprint"
+            },
+    "e5d":  {
+                "x":  -280,
+                "y":  96,
+                "definition":  "e_ranged"
+            },
+    "e_cap":  {
+                  "x":  -344,
+                  "y":  0,
+                  "definition":  "e_capstone"
+              }
+}

@@ -1,9 +1,9 @@
-# Полный список модов — AETHERFORGE: RIFT LEGACY v2.0.0
+# Полный список модов — AETHERFORGE: RIFT LEGACY v2.1.0
 
 - **Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
-- **Всего модов на клиенте:** `168`
-- **Всего модов на сервере:** `137` (автоматически исключены `31` client-only/LAN модов)
+- **Всего модов на клиенте:** `201`
+- **Всего модов на сервере:** `162` (автоматически исключены `39` client-only/LAN модов)
 
 ## Индустрия, энергетика и автоматизация
 
@@ -37,6 +37,7 @@
 | :--- | :--- | :--- | :--- |
 | **Ars Nouveau** (`ars-nouveau`) | `4.12.7` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ars-nouveau) |
 | **Botania** (`botania`) | `1.20.1-457-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/botania) |
+| **Cataclysm: Spellbooks** (`cataclysm-spellbooks`) | `1.2.9-1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/cataclysm-spellbooks) |
 | **Forbidden and Arcanus ** (`forbidden-arcanus`) | `1.20.1-2.2.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/forbidden-arcanus) |
 | **Iron's Spells 'n Spellbooks** (`irons-spells-n-spellbooks`) | `1.20.1-3.16.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/irons-spells-n-spellbooks) |
 | **Patchouli** (`patchouli`) | `1.20.1-85-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/patchouli) |
@@ -50,10 +51,12 @@
 | **Bosses of Mass Destruction Forge** (`bosses-of-mass-destruction-forge`) | `1.1.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/bosses-of-mass-destruction-forge) |
 | **Deeper and Darker** (`deeperdarker`) | `1.3.3-forge+1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/deeperdarker) |
 | **Dungeons and Taverns** (`dungeons-and-taverns`) | `3.0.3.f+mod` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/dungeons-and-taverns) |
+| **Explorer's Compass** (`explorers-compass`) | `1.20.1-1.4.0-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/explorers-compass) |
 | **Explorify** (`explorify`) | `v1.6.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/explorify) |
 | **L_Ender's Cataclysm** (`l_enders-cataclysm`) | `3.31` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/l_enders-cataclysm) |
 | **Lootr** (`lootr`) | `0.7.35.94` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/lootr) |
 | **Mowzie's Mobs** (`mowzies-mobs`) | `1.8.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/mowzies-mobs) |
+| **Nature's Compass** (`natures-compass`) | `1.20.1-1.12.0-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/natures-compass) |
 | **Nullscape** (`nullscape`) | `1.2.8` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/nullscape) |
 | **Sparse Structures** (`sparsestructures`) | `3.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/sparsestructures) |
 | **Terralith** (`terralith`) | `2.5.4` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/terralith) |
@@ -82,25 +85,35 @@
 | **Artifacts** (`artifacts`) | `9.5.20` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/artifacts) |
 | **Better Combat** (`better-combat`) | `1.9.0+1.20.1-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/better-combat) |
 | **Carry On** (`carry-on`) | `2.1.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/carry-on) |
+| **Combat Roll** (`combat-roll`) | `1.3.3+1.20.1-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/combat-roll) |
 | **Comforts** (`comforts`) | `6.4.0+1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/comforts) |
 | **Corpse** (`corpse`) | `forge-1.20.1-1.0.23` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/corpse) |
 | **Corpse x Curios API Compat** (`corpse-x-curios-api-compat`) | `4.2.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/corpse-x-curios-api-compat) |
 | **Curios API** (`curios`) | `5.14.1+1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/curios) |
+| **Easy Anvils** (`easy-anvils`) | `v8.0.2-1.20.1-Forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/easy-anvils) |
 | **FallingTree** (`fallingtree`) | `1.20.1-4.3.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/fallingtree) |
 | **Farmer's Delight** (`farmers-delight`) | `1.20.1-1.3.4` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/farmers-delight) |
+| **Leaves Be Gone** (`leaves-be-gone`) | `v8.0.0-1.20.1-Forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/leaves-be-gone) |
 | **Macaw's Bridges** (`macaws-bridges`) | `3.1.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/macaws-bridges) |
 | **Macaw's Doors** (`macaws-doors`) | `1.1.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/macaws-doors) |
 | **Macaw's Fences and Walls** (`macaws-fences-and-walls`) | `1.2.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/macaws-fences-and-walls) |
 | **Macaw's Lights and Lamps** (`macaws-lights-and-lamps`) | `1.1.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/macaws-lights-and-lamps) |
 | **Macaw's Trapdoors** (`macaws-trapdoors`) | `1.1.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/macaws-trapdoors) |
 | **Macaw's Windows** (`macaws-windows`) | `2.4.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/macaws-windows) |
+| **MmmMmmMmmMmm** (`mmmmmmmmmmmm`) | `1.20-2.0.12-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
 | **Nether's Delight** (`nethers-delight`) | `1.20.1-4.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/nethers-delight) |
+| **Pufferfish's Skills** (`skills`) | `0.19.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/skills) |
 | **Relics** (`relics-mod`) | `0.8.0.13` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/relics-mod) |
+| **RightClickHarvest** (`rightclickharvest`) | `4.7.2+1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/rightclickharvest) |
+| **Shield Expansion** (`shield-expansion`) | `1.3.7` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/shield-expansion) |
 | **Simply Swords** (`simply-swords`) | `1.70.2-1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/simply-swords) |
 | **Spartan Shields** (`spartan-shields`) | `1.20.1-3.1.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/spartan-shields) |
 | **Spice of Life Onion** (`spice-of-life-onion`) | `1.4.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/spice-of-life-onion) |
 | **Supplementaries** (`supplementaries`) | `1.20-3.1.45-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/supplementaries) |
 | **TorchMaster** (`torchmaster`) | `20.1.9` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/torchmaster) |
+| **Transmog** (`transmog`) | `forge-1.3.0+1.20` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/transmog) |
+| **Visual Workbench** (`visual-workbench`) | `v8.0.1-1.20.1-Forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/visual-workbench) |
+| **YDM's Weapon Master** (`weaponmaster`) | `1.20.1+forge+4.2.3` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/weaponmaster) |
 
 ## Сюжет, квесты и скриптинг модпака
 
@@ -125,12 +138,17 @@
 | **Advancement Plaques** (`advancement-plaques`) | `1.6.9` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/advancement-plaques) |
 | **AmbientSounds** (`ambientsounds`) | `6.4.1` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/ambientsounds) |
 | **AppleSkin** (`appleskin`) | `2.5.1+mc1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/appleskin) |
+| **Better Advancements** (`better-advancements`) | `0.6.0.73` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/better-advancements) |
 | **Chat Heads** (`chat-heads`) | `0.15.7` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/chat-heads) |
 | **Controlling** (`controlling`) | `12.0.2` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/controlling) |
 | **Crafting Tweaks** (`crafting-tweaks`) | `18.2.9+forge-1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/crafting-tweaks) |
 | **e4mc** (`e4mc`) | `6.2.3-forge` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/e4mc) |
 | **Enchantment Descriptions** (`enchantment-descriptions`) | `17.1.21` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/enchantment-descriptions) |
+| **Equipment Compare** (`equipment-compare`) | `1.3.7` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/equipment-compare) |
+| **Inventory Profiles Next** (`inventory-profiles-next`) | `forge-1.20.1-1.10.20` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/inventory-profiles-next) |
+| **Jade Addons (Neo/Forge)** (`jade-addons-forge`) | `5.5.1+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jade-addons-forge) |
 | **Jade** (`jade`) | `11.13.4+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jade) |
+| **Just Enough Effect Descriptions (JEED)** (`just-enough-effect-descriptions-jeed`) | `1.20-2.2.6` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/just-enough-effect-descriptions-jeed) |
 | **Just Enough Items (JEI)** (`jei`) | `15.75.0.244` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jei) |
 | **Just Enough Resources (JER)** (`just-enough-resources-jer`) | `1.4.0.247` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/just-enough-resources-jer) |
 | **LAN World Plug-n-Play (mcwifipnp)** (`mcwifipnp`) | `1.7.6` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/mcwifipnp) |
@@ -139,9 +157,12 @@
 | **No Chat Reports** (`no-chat-reports`) | `Forge-MC1.20.1-v2.2.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/no-chat-reports) |
 | **Not Enough Animations** (`not-enough-animations`) | `1.12.8` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/not-enough-animations) |
 | **Open Parties and Claims** (`open-parties-and-claims`) | `forge-1.20.1-0.34.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/open-parties-and-claims) |
+| **Pick Up Notifier** (`pick-up-notifier`) | `v8.0.0-1.20.1-Forge` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/pick-up-notifier) |
+| **Ping Wheel** (`ping-wheel`) | `1.13.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ping-wheel) |
 | **PlayerRevive** (`playerrevive`) | `2.0.31` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/playerrevive) |
 | **Polymorph** (`polymorph`) | `0.49.11+1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/polymorph) |
 | **Presence Footsteps [FORGE]** (`presence-footsteps-forge`) | `1.0.0` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/presence-footsteps-forge) |
+| **Shulker Box Tooltip** (`shulkerboxtooltip`) | `4.0.4+1.20.1-forge` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/shulkerboxtooltip) |
 | **Simple Voice Chat** (`simple-voice-chat`) | `forge-1.20.1-2.6.22` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
 | **Sound Physics Remastered** (`sound-physics-remastered`) | `forge-1.20.1-1.5.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/sound-physics-remastered) |
 | **Toast Control** (`toast-control`) | `8.0.3` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/toast-control) |
@@ -163,9 +184,14 @@
 | **Embeddium** (`embeddium`) | `0.3.31+mc1.20.1` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/embeddium) |
 | **Embeddium (Rubidium) Extra** (`rubidium-extra`) | `0.5.4.4+mc1.20.1-build.131` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/rubidium-extra) |
 | **Entity Culling** (`entityculling`) | `1.12.3` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/entityculling) |
+| **FastSuite** (`fastsuite`) | `5.1.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/fastsuite) |
 | **FerriteCore** (`ferrite-core`) | `6.0.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ferrite-core) |
+| **Get It Together, Drops!** (`get-it-together-drops`) | `v1.3` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/get-it-together-drops) |
+| **ImmediatelyFast** (`immediatelyfast`) | `1.2.4+1.20.1` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/immediatelyfast) |
+| **Let Me Despawn** (`lmd`) | `1.26.11.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/lmd) |
 | **Memory Leak Fix** (`memoryleakfix`) | `v1.1.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/memoryleakfix) |
 | **ModernFix** (`modernfix`) | `5.29.1+mc1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/modernfix) |
+| **Noisium** (`noisium`) | `2.3.0+mc1.20-1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/noisium) |
 | **Oculus** (`oculus`) | `1.20.1-1.8.0` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/oculus) |
 | **Packet Fixer** (`packet-fixer`) | `3.3.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/packet-fixer) |
 | **Radium** (`radium`) | `0.12.4` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/radium) |
@@ -177,8 +203,10 @@
 
 | Мод | Версия | Сторона | Источник |
 | :--- | :--- | :--- | :--- |
+| **Almanac** (`almanac`) | `1.26.11.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/almanac) |
 | **Apothic Attributes** (`apothic-attributes`) | `1.3.7` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/apothic-attributes) |
 | **Architectury API** (`architectury-api`) | `9.2.14+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/architectury-api) |
+| **AzureLib** (`azurelib`) | `3.2.18` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/azurelib) |
 | **BaguetteLib** (`baguettelib`) | `2.0.9` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/baguettelib) |
 | **Balm** (`balm`) | `7.3.44+forge-1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/balm) |
 | **Bookshelf** (`bookshelf-lib`) | `20.2.15` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/bookshelf-lib) |
@@ -188,13 +216,16 @@
 | **CoFH Core** (`cofh-core`) | `11.0.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/cofh-core) |
 | **CreativeCore** (`creativecore`) | `2.12.44` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/creativecore) |
 | **Cristel Lib** (`cristel-lib`) | `1.1.6-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/cristel-lib) |
+| **Dungeon Config** (`dungeonconfig`) | `1.26.12.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/dungeonconfig) |
 | **Fzzy Config** (`fzzy-config`) | `0.7.7+1.20.1+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/fzzy-config) |
 | **Geckolib** (`geckolib`) | `4.8.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/geckolib) |
 | **GuideME** (`guideme`) | `20.1.15` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/guideme) |
 | **Iceberg** (`iceberg`) | `1.1.25` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/iceberg) |
 | **Incendium Legacy** (`incendium-legacy`) | `uUqarp2H` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/incendium-legacy) |
 | **Iron's Lib** (`irons-lib`) | `1.20.1-2.5.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/irons-lib) |
+| **JamLib** (`jamlib`) | `1.3.6+1.20.1-patch.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jamlib) |
 | **Kotlin for Forge** (`kotlin-for-forge`) | `4.13.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/kotlin-for-forge) |
+| **libIPN** (`libipn`) | `forge-1.20-4.0.2` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/libipn) |
 | **Lionfish-API** (`lionfish-api`) | `3.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/lionfish-api) |
 | **MezzConfig** (`mezzconfig`) | `0.7.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/mezzconfig) |
 | **Moonlight Lib** (`moonlight`) | `1.20-2.16.41-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/moonlight) |
@@ -202,6 +233,8 @@
 | **Placebo** (`placebo`) | `8.6.3` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/placebo) |
 | **playerAnimator** (`playeranimator`) | `1.0.2-rc1+1.20-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/playeranimator) |
 | **Prism** (`prism-lib`) | `1.0.5` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/prism-lib) |
+| **Pufferfish's Attributes** (`attributes`) | `0.8.4` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/attributes) |
+| **Puzzles Lib** (`puzzles-lib`) | `8.1.36` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/puzzles-lib) |
 | **Resourceful Lib** (`resourceful-lib`) | `2.1.29` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/resourceful-lib) |
 | **Rhino** (`rhino`) | `2001.2.3-build.10+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/rhino) |
 | **Searchables** (`searchables`) | `1.0.3` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/searchables) |

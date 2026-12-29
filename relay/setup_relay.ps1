@@ -235,8 +235,10 @@ if ($packAns -match '^[yYдД]') {
     foreach ($relFile in @(
         "ПРОЧИТАЙ_МЕНЯ.txt",
         "Aetherforge-Host.bat",
+        "Aetherforge-Update.bat",
         "Setup-Relay.bat",
         "relay_host.ps1",
+        "update_modpack.ps1",
         "setup_relay.ps1",
         "relay_shared.json",
         "README.md",

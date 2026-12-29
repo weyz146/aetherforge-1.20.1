@@ -1,0 +1,60 @@
+{
+    "dependencies":  [
+
+                     ],
+    "tasks":  {
+                  "t":  {
+                            "type":  "heracles:item",
+                            "item":  "dummmmmmy:target_dummy",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "r":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "kubejs:talent_reset_scroll",
+                                           "count":  2
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Тестируем билды Simply Swords, Iron\u0027s Spells и талантов"
+                                 },
+                    "description":  [
+                                        "# Полигон на базе",
+                                        "Скрафтите или поставьте **Тренировочный манекен (Target Dummy)** на базе.",
+                                        "- На него можно надеть броню, чтобы проверить пробитие брони и урон заклинаний **Iron\u0027s Spells** и клинков **Simply Swords**.",
+                                        "- Показывает точный **DPS** — идеально перед походом на боссов Cataclysm!"
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        0,
+                                                                                        184
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "type":  "heracles:item",
+                                 "item":  {
+                                              "id":  "dummmmmmy:target_dummy",
+                                              "count":  1
+                                          }
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Полигон: Манекен DPS"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

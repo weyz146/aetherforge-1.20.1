@@ -23,3 +23,8 @@ key_key.mekanism.head_mode:key.keyboard.unknown
 key_key.mekanism.chest_mode:key.keyboard.unknown
 key_key.mekanism.legs_mode:key.keyboard.unknown
 key_key.mekanism.feet_mode:key.keyboard.unknown
+key_keybinds.combatroll.roll:key.keyboard.left.alt
+key_key.puffish_skills.open:key.keyboard.u
+key_key.pingwheel.ping_location:key.mouse.middle
+key_key.pingwheel.open_settings:key.keyboard.unknown
+key_key.weaponmaster_ydm.opengui:key.keyboard.y

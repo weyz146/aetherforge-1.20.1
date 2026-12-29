@@ -746,4 +746,34 @@ ServerEvents.recipes(event => {
       H: end.item
     }).keepIngredient(end.item).id(`aetherforge:post_creative_source_cell_${end.id}`)
   })
+
+  // ==========================================================================
+  // 8. ИНТЕГРАЦИЯ v2.1 — БОЕВОЙ РЕЗОНАНС И НАВИГАЦИЯ (Save-Safe!)
+  // ==========================================================================
+
+  // Свиток Перековки Талантов (доступен с Акта I — свободный сброс Древа Резонанса!)
+  event.shaped('kubejs:talent_reset_scroll', [
+    'ALA',
+    'PEP',
+    'ALA'
+  ], {
+    A: 'minecraft:amethyst_shard',
+    L: 'minecraft:lapis_lazuli',
+    P: 'minecraft:paper',
+    E: 'irons_spellbooks:arcane_essence'
+  }).id('aetherforge:talent_reset_scroll')
+
+  // Explorer's Compass (Акт II — открывается Печатью I поверх Nature's Compass, Печать НЕ тратится!)
+  event.remove({ output: 'explorerscompass:explorerscompass' })
+  event.shaped('explorerscompass:explorerscompass', [
+    'BEB',
+    'RNR',
+    'BCB'
+  ], {
+    B: 'create:brass_ingot',
+    E: 'minecraft:ender_eye',
+    R: 'kubejs:seal_resonance',
+    N: 'naturescompass:naturescompass',
+    C: 'minecraft:cobweb'
+  }).keepIngredient('kubejs:seal_resonance').id('aetherforge:gated_explorers_compass')
 })

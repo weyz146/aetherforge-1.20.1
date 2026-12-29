@@ -1,0 +1,11 @@
+{
+    "unlocked_by_default":  true,
+    "title":  "Древо Резонанса Архитекторов",
+    "icon":  {
+                 "type":  "item",
+                 "data":  {
+                              "item":  "kubejs:aetherphone"
+                          }
+             },
+    "background":  "textures/gui/advancements/backgrounds/stone.png"
+}

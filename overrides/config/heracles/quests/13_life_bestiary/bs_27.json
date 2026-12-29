@@ -1,0 +1,59 @@
+{
+    "dependencies":  [
+                         "bs_26"
+                     ],
+    "tasks":  {
+                  "t":  {
+                            "type":  "heracles:item",
+                            "item":  "explorerscompass:explorerscompass",
+                            "amount":  1,
+                            "collection":  "AUTOMATIC"
+                        }
+              },
+    "rewards":  {
+                    "r":  {
+                              "type":  "heracles:item",
+                              "item":  {
+                                           "id":  "minecraft:ender_pearl",
+                                           "count":  2
+                                       }
+                          }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Поиск данжей и арен боссов (Печать I не тратится)"
+                                 },
+                    "description":  [
+                                        "# Навигатор по данжам и боссам",
+                                        "Открывается с **Печатью I: Резонатор Маны** (не тратится при крафте!) поверх Компаса Природы.",
+                                        "- Незаменим для поиска арен *L_Ender\u0027s Cataclysm*, *Mowzie\u0027s Mobs*, *When Dungeons Arise* и *YUNG\u0027s* без часов пустых блужданий."
+                                    ],
+                    "groups":  {
+                                   "Бестиарий, Кухня и Реликвии":  {
+                                                                       "position":  [
+                                                                                        136,
+                                                                                        184
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "type":  "heracles:item",
+                                 "item":  {
+                                              "id":  "explorerscompass:explorerscompass",
+                                              "count":  1
+                                          }
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Компас Первооткрывателя (Акт II)"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

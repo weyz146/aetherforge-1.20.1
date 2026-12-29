@@ -43,7 +43,7 @@ function ensureWindowTitle() {
   try {
     let win = Client.getWindow()
     if (win) {
-      win.setTitle('AETHERFORGE: RIFT LEGACY v2.0 — Завет Разлома (Forge 1.20.1)')
+      win.setTitle('AETHERFORGE: RIFT LEGACY v2.1 — Завет Разлома (Forge 1.20.1)')
       afTitleSetDone = true
     }
   } catch (e) {
@@ -67,7 +67,7 @@ global.renderVNDialogItemFrames = function (event) {
       let g = event.getGuiGraphics()
       let font = Client.font
       let sw = screen.width
-      let badgeStr = '§d✦ §fAETHERFORGE: RIFT LEGACY §7v2.0 §8| §d16 глав · 330 квестов · 52 сцены §d✦'
+      let badgeStr = '§d✦ §fAETHERFORGE: RIFT LEGACY §7v2.1 §8| §d16 глав · Древо Талантов · 52 сцены §d✦'
       let tw = font.width(badgeStr)
       let bx1 = Math.floor((sw - tw) / 2) - 10
       let bx2 = bx1 + tw + 20
@@ -81,7 +81,7 @@ global.renderVNDialogItemFrames = function (event) {
       g.fill(bx2 - 2, by1, bx2, by1 + 2, 0xFFE2E8F4 | 0)
       g.fill(bx1, by2 - 2, bx1 + 2, by2, 0xFFE2E8F4 | 0)
       g.fill(bx2 - 2, by2 - 2, bx2, by2, 0xFFE2E8F4 | 0)
-      g.drawString(font, badgeStr, (bx1 + 10) | 0, (by1 + 4) | 0, 0xFFFFFF | 0)
+      g.drawString(font, Text.of(badgeStr), (bx1 + 10) | 0, (by1 + 4) | 0, 0xFFFFFF | 0)
       return
     }
 
