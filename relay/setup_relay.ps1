@@ -72,15 +72,53 @@ while ($needAuth) {
     Write-Host "  в Редакторы папки AetherforgeWorld) и нажми Разрешить." -ForegroundColor White
     Write-Host "  Важно: скрипт привяжется ТОЛЬКО к папке AetherforgeWorld (ID: $($shared.gdrive_folder_id))." -ForegroundColor DarkGray
     Write-Host ""
+    # Проверяем наличие собственного Google OAuth Client ID (избавляет от Error 403 rate_limit_exceeded)
+    $oauthPath = Join-Path $script:SecretsDir "gdrive_oauth.json"
+    $clientId = ""
+    $clientSecret = ""
+    if (Test-Path -LiteralPath $oauthPath) {
+        try {
+            $oa = [System.IO.File]::ReadAllText($oauthPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+            if ($oa.client_id -and $oa.client_secret) {
+                $clientId = $oa.client_id.Trim()
+                $clientSecret = $oa.client_secret.Trim()
+                Write-Host "  OK: Используется ваш личный Google OAuth Client ID (из relay\secrets\gdrive_oauth.json)" -ForegroundColor Green
+            }
+        } catch {}
+    }
+
+    if (-not $clientId) {
+        Write-Host ""
+        Write-Host "  [Рекомендуется] Введи свой Google OAuth Client ID и Client Secret" -ForegroundColor Cyan
+        Write-Host "  (убирает ошибку 'Error 403: rate_limit_exceeded' и ускоряет Google Диск в 10x)." -ForegroundColor DarkGray
+        Write-Host "  Можно нажать Enter, чтобы попробовать общий ключ rclone." -ForegroundColor DarkGray
+        $inId = Read-Host "  Google Client ID (или Enter)"
+        if (-not [string]::IsNullOrWhiteSpace($inId)) {
+            $inSec = Read-Host "  Google Client Secret"
+            if (-not [string]::IsNullOrWhiteSpace($inSec)) {
+                $clientId = $inId.Trim()
+                $clientSecret = $inSec.Trim()
+                $oaJson = ([ordered]@{ client_id = $clientId; client_secret = $clientSecret } | ConvertTo-Json)
+                [System.IO.File]::WriteAllText($oauthPath, $oaJson, $script:Utf8NoBom)
+                Write-Host "  OK: Сохранено в relay\secrets\gdrive_oauth.json" -ForegroundColor Green
+            }
+        }
+    }
+
     Read-Host "  Нажми Enter, чтобы открыть браузер для входа в Google"
 
     # Нативная команда rclone config create сама открывает браузер, печатает ссылку и пишет rclone.conf!
-    $authRc = Invoke-Rclone -Arguments @(
+    $createArgs = @(
         "config", "create", $script:RemoteName, "drive",
         "scope=drive",
         "root_folder_id=$($shared.gdrive_folder_id)",
         "config_is_local=true"
     )
+    if ($clientId -and $clientSecret) {
+        $createArgs += "client_id=$clientId"
+        $createArgs += "client_secret=$clientSecret"
+    }
+    $authRc = Invoke-Rclone -Arguments $createArgs
     if ($authRc -ne 0 -or -not (Test-Path -LiteralPath $script:RcloneConfPath)) {
         Write-Host "  ОШИБКА: Авторизация Google не завершилась (код $authRc)." -ForegroundColor Red
         $retry = Read-Host "  Попробовать ещё раз? [Y/n]"
@@ -196,6 +234,12 @@ if ($packAns -match '^[yYдД]') {
 
     $e1 = $za.CreateEntry("secrets/playit.toml")
     $s1 = $e1.Open(); $f1 = [System.IO.File]::OpenRead($script:PlayitTomlPath); $f1.CopyTo($s1); $f1.Close(); $s1.Close()
+
+    $oauthPathPack = Join-Path $script:SecretsDir "gdrive_oauth.json"
+    if (Test-Path -LiteralPath $oauthPathPack) {
+        $eOa = $za.CreateEntry("secrets/gdrive_oauth.json")
+        $sOa = $eOa.Open(); $fOa = [System.IO.File]::OpenRead($oauthPathPack); $fOa.CopyTo($sOa); $fOa.Close(); $sOa.Close()
+    }
 
     if (-not [string]::IsNullOrWhiteSpace($webhook)) {
         $e2 = $za.CreateEntry("secrets/discord_webhook.txt")
