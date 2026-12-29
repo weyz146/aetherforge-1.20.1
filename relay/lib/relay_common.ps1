@@ -111,9 +111,9 @@ function Invoke-Rclone {
         if ($Quiet) {
             & $script:RcloneExe @allArgs *> $null
         } else {
-            & $script:RcloneExe @allArgs
+            & $script:RcloneExe @allArgs | Out-Host
         }
-        return $LASTEXITCODE
+        return [int]$LASTEXITCODE
     } finally {
         $ErrorActionPreference = $prevEap
     }
