@@ -121,15 +121,15 @@ try {
     # 3. Скачивание свежих чанков мира с Google Диска
     # ------------------------------------------------------------------------
     Write-Host "[3/5] Синхронизация мира с Google Диска (качаются только изменения)..." -ForegroundColor Yellow
-    if (-not (Test-Path -LiteralPath $worldDir)) {
-        New-Item -ItemType Directory -Force -Path $worldDir | Out-Null
-    }
 
     $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
     $remoteWorldCheck = & $script:RcloneExe --config $script:RcloneConfPath lsf "$($script:RemoteName):world" --max-depth 1 --drive-skip-gdocs 2>$null
     $lsfCode = $LASTEXITCODE
     $ErrorActionPreference = $prevEap
     if ($lsfCode -eq 0 -and $remoteWorldCheck -and ($remoteWorldCheck | Measure-Object).Count -gt 0) {
+        if (-not (Test-Path -LiteralPath $worldDir)) {
+            New-Item -ItemType Directory -Force -Path $worldDir | Out-Null
+        }
         $pullRc = Invoke-Rclone @(
             "copy", "$($script:RemoteName):world", $worldDir,
             "--drive-skip-gdocs", "--transfers", "4", "--checkers", "8", "--tpslimit", "8",
@@ -141,6 +141,11 @@ try {
         }
         Write-Host "  OK: Актуальный мир синхронизирован!" -ForegroundColor Green
     } else {
+        # Не создаём пустую папку заранее, иначе Minecraft при создании мира назовёт её 'Aetherforge_Shared (1)'!
+        if ((Test-Path -LiteralPath $worldDir) -and -not (Test-Path -LiteralPath (Join-Path $worldDir "level.dat"))) {
+            $items = @(Get-ChildItem -LiteralPath $worldDir -Force -ErrorAction SilentlyContinue)
+            if ($items.Count -eq 0) { Remove-Item -LiteralPath $worldDir -Force -ErrorAction SilentlyContinue }
+        }
         Write-Host "  Облачная папка world/ пока пустая — стартуем новый чистый мир '$($shared.world_name)'!" -ForegroundColor Cyan
     }
     $pulledOk = $true
