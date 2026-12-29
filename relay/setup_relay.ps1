@@ -223,33 +223,51 @@ if (Test-Path -LiteralPath $gameDir) {
 }
 
 Write-Host ""
-$packAns = Read-Host "  Собрать мини-архив relay-secrets-for-friends.zip (ТОЛЬКО playit.toml + webhook, БЕЗ твоего Google)? [y/N]"
+$packAns = Read-Host "  Собрать готовый все-в-одном архив relay-secrets-for-friends.zip для друзей (скрипты + гайд + playit.toml + OAuth, БЕЗ твоего Google)? [y/N]"
 if ($packAns -match '^[yYдД]') {
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $fZip = Join-Path $script:RelayRoot "relay-secrets-for-friends.zip"
     if (Test-Path -LiteralPath $fZip) { Remove-Item -LiteralPath $fZip -Force }
     $fs = [System.IO.File]::Open($fZip, [System.IO.FileMode]::Create)
-    $za = New-Object System.IO.Compression.ZipArchive($fs, [System.IO.Compression.ZipArchiveMode]::Create)
+    $za = New-Object System.IO.Compression.ZipArchive($fs, [System.IO.Compression.ZipArchiveMode]::Create, $false, [System.Text.Encoding]::UTF8)
 
-    $e1 = $za.CreateEntry("secrets/playit.toml")
+    foreach ($relFile in @(
+        "ПРОЧИТАЙ_МЕНЯ.txt",
+        "Aetherforge-Host.bat",
+        "Setup-Relay.bat",
+        "relay_host.ps1",
+        "setup_relay.ps1",
+        "relay_shared.json",
+        "README.md",
+        "lib\NbtSwap.cs",
+        "lib\relay_common.ps1"
+    )) {
+        $srcF = Join-Path $script:RelayRoot $relFile
+        if (Test-Path -LiteralPath $srcF) {
+            $eF = $za.CreateEntry("Aetherforge-Relay/" + $relFile.Replace("\", "/"), [System.IO.Compression.CompressionLevel]::Optimal)
+            $sF = $eF.Open(); $inF = [System.IO.File]::OpenRead($srcF); $inF.CopyTo($sF); $inF.Close(); $sF.Close()
+        }
+    }
+
+    $e1 = $za.CreateEntry("Aetherforge-Relay/secrets/playit.toml")
     $s1 = $e1.Open(); $f1 = [System.IO.File]::OpenRead($script:PlayitTomlPath); $f1.CopyTo($s1); $f1.Close(); $s1.Close()
 
     $oauthPathPack = Join-Path $script:SecretsDir "gdrive_oauth.json"
     if (Test-Path -LiteralPath $oauthPathPack) {
-        $eOa = $za.CreateEntry("secrets/gdrive_oauth.json")
+        $eOa = $za.CreateEntry("Aetherforge-Relay/secrets/gdrive_oauth.json")
         $sOa = $eOa.Open(); $fOa = [System.IO.File]::OpenRead($oauthPathPack); $fOa.CopyTo($sOa); $fOa.Close(); $sOa.Close()
     }
 
     if (-not [string]::IsNullOrWhiteSpace($webhook)) {
-        $e2 = $za.CreateEntry("secrets/discord_webhook.txt")
+        $e2 = $za.CreateEntry("Aetherforge-Relay/secrets/discord_webhook.txt")
         $sw = New-Object System.IO.StreamWriter($e2.Open(), $script:Utf8NoBom)
         $sw.Write($webhook)
         $sw.Close()
     }
     $za.Dispose(); $fs.Dispose()
-    Write-Host "  OK: Создан $fZip" -ForegroundColor Green
-    Write-Host "  Скинь этот файлик друзьям-хостам в закрытый чат (они распакуют его в папку relay\)." -ForegroundColor Cyan
+    Write-Host "  OK: Создан готовый архив $fZip" -ForegroundColor Green
+    Write-Host "  Скинь его друзьям-хостам в закрытый чат — внутри уже есть скрипты, ключи и подробный гайд ПРОЧИТАЙ_МЕНЯ.txt!" -ForegroundColor Cyan
 }
 
 Write-Host ""
