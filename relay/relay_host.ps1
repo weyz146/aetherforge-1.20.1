@@ -98,6 +98,7 @@ Write-Host "  OK: Замок получен (сессия $sessionId)!" -Foregro
 $hbJob = $null
 $playitProc = $null
 $pulledOk = $false
+$sessionStarted = $false
 $lockHeld = $true
 
 try {
@@ -162,15 +163,24 @@ try {
         Write-Host "  (Не забудь отключить её после игры, чтобы друзья тоже могли хостить!)" -ForegroundColor DarkYellow
     } else {
         $playitLog = Join-Path $script:LogsDir "playitd.log"
+        $playitErr = Join-Path $script:LogsDir "playitd_stderr.log"
+        # Обязательно явные кавычки: PowerShell 5.1 Start-Process не экранирует пробелы в массиве ArgumentList!
+        $playitArgStr = "--secret-path `"$($script:PlayitTomlPath)`" --log-path `"$playitLog`""
         $playitProc = Start-Process -FilePath $script:PlayitdExe `
-            -ArgumentList @("--secret-path", $script:PlayitTomlPath, "--log-path", $playitLog) `
+            -ArgumentList $playitArgStr `
+            -RedirectStandardError $playitErr `
             -WindowStyle Hidden -PassThru
         Start-Sleep -Seconds 2
         if ($playitProc.HasExited) {
-            throw "playitd.exe завершился сразу после запуска! Проверь лог: $playitLog"
+            $errDetails = ""
+            if (Test-Path -LiteralPath $playitErr) { $errDetails = [System.IO.File]::ReadAllText($playitErr, [System.Text.Encoding]::UTF8).Trim() }
+            if (-not $errDetails -and (Test-Path -LiteralPath $playitLog)) { $errDetails = [System.IO.File]::ReadAllText($playitLog, [System.Text.Encoding]::UTF8).Trim() }
+            throw "playitd.exe завершился сразу после запуска (код $($playitProc.ExitCode))! Детали: $errDetails"
         }
         Write-Host "  OK: Туннель Playit.gg активен (PID $($playitProc.Id))!" -ForegroundColor Green
     }
+
+    $sessionStarted = $true
 
     Send-DiscordWebhook -WebhookUrl $webhook `
         -Title "🟢 AETHERFORGE: RIFT LEGACY — СЕРВЕР ОНЛАЙН!" `
@@ -270,7 +280,7 @@ try {
         Write-Host "  OK: Туннель Playit.gg остановлен." -ForegroundColor DarkGray
     }
 
-    if ($pulledOk -and (Test-Path -LiteralPath (Join-Path $worldDir "level.dat"))) {
+    if ($pulledOk -and $sessionStarted -and (Test-Path -LiteralPath (Join-Path $worldDir "level.dat"))) {
         Send-DiscordWebhook -WebhookUrl $webhook `
             -Title "🔄 Сохранение мира в Google Диск..." `
             -Description "Хост **$nick** завершил сессию. Идёт резервное копирование и выгрузка изменённых чанков..." `
