@@ -1,7 +1,7 @@
 {
     "version":  "2.2.1",
     "relay_version":  "2.2.2",
-    "published_utc":  "2026-12-30T00:33:33.0141467Z",
+    "published_utc":  "2026-12-30T00:38:35.5951795Z",
     "overrides_sha1":  "c69e1c63f1daf6fd67b9b4507ec47b274d90d038",
     "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Rift-Legacy-1.20.1-v2.2.1-patch.zip",
     "cleanup_files":  [
@@ -815,12 +815,12 @@
                      "server":  "unsupported"
                  },
                  {
-                     "filename":  "ImmediatelyFast-1.2.4+1.20.1.jar",
+                     "filename":  "ImmediatelyFast-Forge-1.5.7+1.20.4.jar",
                      "slug":  "immediatelyfast",
-                     "version":  "1.2.4+1.20.1",
-                     "sha1":  "fc2327b3e67c012949b0febac6effe3604bf894e",
-                     "size":  625873,
-                     "url":  "https://cdn.modrinth.com/data/5ZwdcRci/versions/NJ17fqEK/ImmediatelyFast-1.2.4%2B1.20.1.jar",
+                     "version":  "1.5.7+1.20.4-forge",
+                     "sha1":  "bbf42d444ad862885e86adbe7369043faf24a5a1",
+                     "size":  530940,
+                     "url":  "https://cdn.modrinth.com/data/5ZwdcRci/versions/DUaCWd0j/ImmediatelyFast-Forge-1.5.7%2B1.20.4.jar",
                      "server":  "unsupported"
                  },
                  {

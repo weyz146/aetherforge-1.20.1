@@ -188,7 +188,7 @@
 | **FastSuite** (`fastsuite`) | `5.1.2` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/fastsuite) |
 | **FerriteCore** (`ferrite-core`) | `6.0.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ferrite-core) |
 | **Get It Together, Drops!** (`get-it-together-drops`) | `v1.3` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/get-it-together-drops) |
-| **ImmediatelyFast** (`immediatelyfast`) | `1.2.4+1.20.1` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/immediatelyfast) |
+| **ImmediatelyFast** (`immediatelyfast`) | `1.5.7+1.20.4-forge` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/immediatelyfast) |
 | **Let Me Despawn** (`lmd`) | `1.26.11.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/lmd) |
 | **Memory Leak Fix** (`memoryleakfix`) | `v1.1.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/memoryleakfix) |
 | **ModernFix** (`modernfix`) | `5.29.1+mc1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/modernfix) |
