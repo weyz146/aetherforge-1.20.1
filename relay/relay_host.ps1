@@ -54,9 +54,13 @@ if ($rcMan -eq 0 -and (Test-Path -LiteralPath $manCheckTmp)) {
                 $rp = [string]$rf.path
                 if (-not $rp -or $rp -match "^secrets[\\/]" -or $rp -ieq "local_config.json") { continue }
                 $lp = Join-Path $script:RelayRoot ($rp.Replace("/", "\"))
-                if (-not (Test-Path -LiteralPath $lp) -or ((Get-FileHash -LiteralPath $lp -Algorithm SHA1).Hash.ToLower() -ne $rf.sha1.ToLower())) {
-                    $relayNeedsUpd = $true
-                    break
+                if (-not (Test-Path -LiteralPath $lp)) {
+                    $relayNeedsUpd = $true; break
+                }
+                $lSha = (Get-FileHash -LiteralPath $lp -Algorithm SHA1).Hash.ToLower()
+                $okSha = ($lSha -eq $rf.sha1.ToLower()) -or ($rf.PSObject.Properties["sha1_lf"] -and $rf.sha1_lf -and $lSha -eq $rf.sha1_lf.ToLower())
+                if (-not $okSha) {
+                    $relayNeedsUpd = $true; break
                 }
             }
         }

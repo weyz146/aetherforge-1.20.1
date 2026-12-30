@@ -1,6 +1,6 @@
 {
     "version":  "2.2.0",
-    "published_utc":  "2026-12-30T00:19:37.2005862Z",
+    "published_utc":  "2026-12-30T00:21:35.8015955Z",
     "overrides_sha1":  "a8f79498efe9770a8b4476d0e39678d9c07e4d1d",
     "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.0/Aetherforge-Rift-Legacy-1.20.1-v2.2.0-patch.zip",
     "cleanup_files":  [
@@ -17,66 +17,77 @@
                         {
                             "path":  "Aetherforge-Host.bat",
                             "sha1":  "11dca960f7f941b922d7f918e6116d46521ca986",
+                            "sha1_lf":  "11dca960f7f941b922d7f918e6116d46521ca986",
                             "size":  260,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/Aetherforge-Host.bat"
                         },
                         {
                             "path":  "Aetherforge-Update.bat",
-                            "sha1":  "b3f0163bec35a93e5667b10e3730cb784e2a600c",
-                            "size":  2372,
+                            "sha1":  "f1fcce4dc1367994765064382eebe19e13f7032f",
+                            "sha1_lf":  "2617a40a5f6d0eb49be98d7b322f16d33e22aeec",
+                            "size":  2386,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/Aetherforge-Update.bat"
                         },
                         {
                             "path":  "Setup-Relay.bat",
                             "sha1":  "7e6a1acc751db2a074c9345aab80b3cc8568e2e6",
+                            "sha1_lf":  "7e6a1acc751db2a074c9345aab80b3cc8568e2e6",
                             "size":  253,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/Setup-Relay.bat"
                         },
                         {
                             "path":  "relay_host.ps1",
-                            "sha1":  "597dfada2e43a796b3e4a4fb10bfa8f9c64ef895",
-                            "size":  23986,
+                            "sha1":  "850313e46d92e4a1be6644071d9aa666cd3c652b",
+                            "sha1_lf":  "850313e46d92e4a1be6644071d9aa666cd3c652b",
+                            "size":  24216,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/relay_host.ps1"
                         },
                         {
                             "path":  "update_modpack.ps1",
-                            "sha1":  "49aa83ce335985209b7d281b2a404853e7e9fe4b",
-                            "size":  32414,
+                            "sha1":  "e6808849b6fd69c80152a08639da4848b69e5d57",
+                            "sha1_lf":  "e6808849b6fd69c80152a08639da4848b69e5d57",
+                            "size":  32328,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/update_modpack.ps1"
                         },
                         {
                             "path":  "setup_relay.ps1",
                             "sha1":  "f790a794243ecb22ce890dd544a3fede4b04c67a",
+                            "sha1_lf":  "f790a794243ecb22ce890dd544a3fede4b04c67a",
                             "size":  16760,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/setup_relay.ps1"
                         },
                         {
                             "path":  "relay_shared.json",
                             "sha1":  "18f75e6eecea621ee7ac5b722f78e3c1159aaef4",
+                            "sha1_lf":  "18f75e6eecea621ee7ac5b722f78e3c1159aaef4",
                             "size":  580,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/relay_shared.json"
                         },
                         {
                             "path":  "README.md",
                             "sha1":  "74abe4f005defd55f8553d071d96df1be9983a96",
+                            "sha1_lf":  "74abe4f005defd55f8553d071d96df1be9983a96",
                             "size":  5228,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/README.md"
                         },
                         {
                             "path":  "ПРОЧИТАЙ_МЕНЯ.txt",
                             "sha1":  "dd1904b01b251391ece87d07cce21c0f884021d2",
+                            "sha1_lf":  "fa1a76385495aee5773f4dd87bce85d7910c6a6e",
                             "size":  12425,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/%D0%9F%D0%A0%D0%9E%D0%A7%D0%98%D0%A2%D0%90%D0%99_%D0%9C%D0%95%D0%9D%D0%AF.txt"
                         },
                         {
                             "path":  "lib/NbtSwap.cs",
                             "sha1":  "725e3348cd62d7b4d84c84bbfe40d00f63218d12",
+                            "sha1_lf":  "725e3348cd62d7b4d84c84bbfe40d00f63218d12",
                             "size":  14480,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/lib/NbtSwap.cs"
                         },
                         {
                             "path":  "lib/relay_common.ps1",
                             "sha1":  "b13db166eaa9bcd7f9ecd61a0fd66382b7577a37",
+                            "sha1_lf":  "b13db166eaa9bcd7f9ecd61a0fd66382b7577a37",
                             "size":  13519,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/lib/relay_common.ps1"
                         }

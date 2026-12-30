@@ -76,6 +76,14 @@ function Write-StepBanner([string]$stepNum, [string]$title) {
     Write-Host (" " + ("─" * $rem)) -ForegroundColor DarkGray
 }
 
+function Test-RelayHashMatch([string]$filePath, $rfObj) {
+    if (-not (Test-Path -LiteralPath $filePath)) { return $false }
+    $curSha = (Get-FileHash -LiteralPath $filePath -Algorithm SHA1).Hash.ToLower()
+    if ($rfObj.sha1 -and $curSha -eq $rfObj.sha1.ToLower()) { return $true }
+    if ($rfObj.PSObject.Properties["sha1_lf"] -and $rfObj.sha1_lf -and $curSha -eq $rfObj.sha1_lf.ToLower()) { return $true }
+    return $false
+}
+
 function Get-OutdatedRelayFiles($manifestObj) {
     $out = @()
     if (-not $manifestObj.relay_files) { return $out }
@@ -87,12 +95,9 @@ function Get-OutdatedRelayFiles($manifestObj) {
             continue
         }
         $localPath = Join-Path $script:RelayRoot ($rp.Replace("/", "\"))
-        $need = $true
-        if (Test-Path -LiteralPath $localPath) {
-            $curSha = (Get-FileHash -LiteralPath $localPath -Algorithm SHA1).Hash.ToLower()
-            if ($curSha -eq $rf.sha1.ToLower()) { $need = $false }
+        if (-not (Test-RelayHashMatch $localPath $rf)) {
+            $out += $rf
         }
-        if ($need) { $out += $rf }
     }
     return $out
 }
@@ -314,10 +319,8 @@ if ($doRelay) {
 
                 if ($useGDrive -and $manifestSource -like "Google*") {
                     $rcRf = Invoke-Rclone -Arguments @("copyto", "$($script:RemoteName):modpack/relay/$rp", $tmpRf, "--drive-skip-gdocs", "--retries", "2") -Quiet
-                    if ($rcRf -eq 0 -and (Test-Path -LiteralPath $tmpRf)) {
-                        if ((Get-FileHash -LiteralPath $tmpRf -Algorithm SHA1).Hash.ToLower() -eq $rf.sha1.ToLower()) {
-                            $gotRf = $true
-                        }
+                    if ($rcRf -eq 0 -and (Test-RelayHashMatch $tmpRf $rf)) {
+                        $gotRf = $true
                     }
                 }
                 if (-not $gotRf -and $rf.url) {
@@ -325,10 +328,8 @@ if ($doRelay) {
                     & curl.exe -fSL --retry 2 -A "AetherforgeUpdater/2.2" $rf.url -o $tmpRf 2>$null
                     $cRf = $LASTEXITCODE
                     $ErrorActionPreference = $prevEap
-                    if ($cRf -eq 0 -and (Test-Path -LiteralPath $tmpRf)) {
-                        if ((Get-FileHash -LiteralPath $tmpRf -Algorithm SHA1).Hash.ToLower() -eq $rf.sha1.ToLower()) {
-                            $gotRf = $true
-                        }
+                    if ($cRf -eq 0 -and (Test-RelayHashMatch $tmpRf $rf)) {
+                        $gotRf = $true
                     }
                 }
 
@@ -371,7 +372,7 @@ if ($doRelay) {
         Write-BoxKV "Результат:" $rSummary "Green" "Green"
         Write-BoxKV "Сохранность:" "secrets/ и local_config.json не затронуты" "Cyan" "Green"
         if (-not (Test-Path -LiteralPath $script:PlayitTomlPath)) {
-            Write-BoxKV "Для хостинга:" "Докинь secrets/ из архива в чате (для игры не нужно!)" "Yellow" "Green"
+            Write-BoxKV "Для хостинга:" "Нужен secrets/ из чата (для игры не нужен)" "Yellow" "Green"
         }
         Write-BoxBottom "Green"
         if (-not $Auto) { Read-Host "`n  Нажми Enter, чтобы закрыть окно" }
@@ -626,7 +627,7 @@ if ($doRelay) {
     $rMsg = if ($relayUpdatedFiles.Count -gt 0) { "Обновлено $($relayUpdatedFiles.Count) файлов" } else { "Актуален" }
     Write-BoxKV "Aetherforge-Relay:" $rMsg "Magenta" "Green"
     if (-not (Test-Path -LiteralPath $script:PlayitTomlPath)) {
-        Write-BoxKV "Для хостинга:" "Нужен secrets/ из архива в чате (для игры не нужно!)" "Yellow" "Green"
+        Write-BoxKV "Для хостинга:" "Нужен secrets/ из чата (для игры не нужен)" "Yellow" "Green"
     }
 }
 Write-BoxKV "Сохранено:" "Миры (saves/), карта (Xaero), графика и secrets/" "White" "Green"

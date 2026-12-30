@@ -92,6 +92,7 @@ if (Test-Path -LiteralPath $relayStage) { Remove-Item -LiteralPath $relayStage -
 New-Item -ItemType Directory -Force -Path $relayStage | Out-Null
 
 $manifestRelayFiles = @()
+$sha1Alg = [System.Security.Cryptography.SHA1]::Create()
 foreach ($relPath in $publicRelayPaths) {
     $srcFile = Join-Path $script:RelayRoot ($relPath.Replace("/", "\"))
     if (-not (Test-Path -LiteralPath $srcFile)) {
@@ -99,18 +100,28 @@ foreach ($relPath in $publicRelayPaths) {
         continue
     }
     $fi = Get-Item -LiteralPath $srcFile
-    $sha1 = (Get-FileHash -LiteralPath $srcFile -Algorithm SHA1).Hash.ToLower()
+    $rawBytes = [System.IO.File]::ReadAllBytes($srcFile)
+    $sha1 = ([System.BitConverter]::ToString($sha1Alg.ComputeHash($rawBytes)) -replace "-", "").ToLower()
+    # Также считаем SHA-1 после нормализации CRLF -> LF (GitHub Raw отдаёт LF, а Google Диск — CRLF!)
+    $lfList = New-Object System.Collections.Generic.List[byte] ($rawBytes.Length)
+    for ($bi = 0; $bi -lt $rawBytes.Length; $bi++) {
+        if ($rawBytes[$bi] -eq 13 -and ($bi + 1) -lt $rawBytes.Length -and $rawBytes[$bi + 1] -eq 10) { continue }
+        $lfList.Add($rawBytes[$bi])
+    }
+    $sha1Lf = ([System.BitConverter]::ToString($sha1Alg.ComputeHash($lfList.ToArray())) -replace "-", "").ToLower()
     $encodedRel = (($relPath -split "/") | ForEach-Object { [System.Uri]::EscapeDataString($_) }) -join "/"
     $manifestRelayFiles += [ordered]@{
-        path = $relPath
-        sha1 = $sha1
-        size = [int64]$fi.Length
-        url  = "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/$encodedRel"
+        path    = $relPath
+        sha1    = $sha1
+        sha1_lf = $sha1Lf
+        size    = [int64]$fi.Length
+        url     = "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/$encodedRel"
     }
     $dstStage = Join-Path $relayStage ($relPath.Replace("/", "\"))
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dstStage) | Out-Null
     Copy-Item -LiteralPath $srcFile -Destination $dstStage -Force
 }
+$sha1Alg.Dispose()
 
 $patchSha1 = (Get-FileHash -LiteralPath $PatchZipPath -Algorithm SHA1).Hash.ToLower()
 $manifestObj = [ordered]@{
