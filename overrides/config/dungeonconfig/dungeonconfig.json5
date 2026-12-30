@@ -1,0 +1,11 @@
+// AETHERFORGE: RIFT LEGACY — Dungeon Config settings
+// Button hidden from TitleScreen to keep main menu clean (still accessible anytime via Ctrl + K).
+{
+  "titleScreenButton": false,
+  "menuBackground": "",
+  "menuBackgroundBlurPercent": 0,
+  "menuBackgroundDimPercent": 55,
+  "menuBackgroundFps": 30,
+  "menuMusic": "",
+  "menuMusicVolumePercent": 30
+}

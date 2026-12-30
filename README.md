@@ -14,7 +14,7 @@
 
 *«Когда Эфирная Кузница раскололась, мир распался на измерения. Шестерни машин остановились, древние руны уснули, а в глубинах Разлома проснулся тот, кто помнит первую искру...»*
 
-[**⬇ Скачать v2.3.0**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest) · [**📜 История версий**](./CHANGELOG.md) · [**📦 Все 201 мод**](./MODLIST.md) · [**☁ Облачная Эстафета**](./relay/README.md) · [**🧩 Мод-движок**](./mod-src/aetherforge-checker/)
+[**⬇ Скачать v2.3.1**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest) · [**📜 История версий**](./CHANGELOG.md) · [**📦 Все 201 мод**](./MODLIST.md) · [**☁ Облачная Эстафета**](./relay/README.md) · [**🧩 Мод-движок**](./mod-src/aetherforge-checker/)
 
 </div>
 
@@ -27,8 +27,8 @@
 | Для кого | Что скачать | Как установить |
 | :--- | :--- | :--- |
 | **Обновиться / TLauncher / Legacy / любой лаунчер** *(рекомендуется)* | [**`Aetherforge-Update.bat`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Update.bat) (`2.3 КБ`) | Положи в пустую папку и кликни дважды. В красивом меню выбери **`[2]` Только сборка** (для игры) или **`[1]` Relay + Сборка** (если хостишь). |
-| **Prism Launcher** *(чистая установка)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.3.0.mrpack`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.3.0.mrpack) | Перетащи `.mrpack` в Prism Launcher — он сам поставит **Forge `47.4.32`**, скачает все **201 мод** и применит весь визуал, перевод и квесты. |
-| **Лёгкий ручной патч** *(только конфиги / UI / сюжет)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.3.0-patch.zip`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.3.0-patch.zip) | Только `overrides/` (~19 МБ) поверх установленной сборки `v2.2.x` / `v2.3.x`. |
+| **Prism Launcher** *(чистая установка)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.3.1.mrpack`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.3.1.mrpack) | Перетащи `.mrpack` в Prism Launcher — он сам поставит **Forge `47.4.32`**, скачает все **201 мод** и применит весь визуал, перевод и квесты. |
+| **Лёгкий ручной патч** *(только конфиги / UI / сюжет)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.3.1-patch.zip`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.3.1-patch.zip) | Только `overrides/` (~19 МБ) поверх установленной сборки `v2.2.x` / `v2.3.x`. |
 
 <details>
 <summary><b>🛠 Системные требования, Java 17 и настройка ОЗУ (нажми, чтобы раскрыть)</b></summary>
@@ -154,7 +154,7 @@ flowchart LR
 
 - **Авторский Forge-мод [`aetherforge_checker` v1.1.0](./mod-src/aetherforge-checker/):**
   - **Кинематография и анимации:** анимированные баннеры Актов и открытых измерений с леттербоксом (в духе *Hollow Knight / Dark Souls*), алая виньетка + дрожание камеры на Фазе Ярости боссов (45% HP) и барьерах Разлома, живая звёздная пыльца в Главном меню и команда предпросмотра **`/afdemo`**.
-  - Проверяет GitHub Releases API в фоне (0 мс лагов) и показывает статус прямо в Главном меню (`✓ v2.3.0` или пульсирующий баннер обновления).
+  - Проверяет GitHub Releases API в фоне (0 мс лагов) и показывает статус прямо в Главном меню (`✓ v2.3.1` или пульсирующий баннер обновления).
   - Команда **`/afversion`** или клик по кнопке открывает **Центр Версии** со списком изменений и кнопкой **«Обновить и выйти»** (автозапуск `Aetherforge-Update.bat`).
   - Двусторонне сверяет версии клиента и сервера при подключении.
 - **Облачная Эстафета Хоста ([`relay/`](./relay/README.md)):**

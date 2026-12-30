@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="aetherforge_checker"
-version="1.1.0"
+version="1.1.1"
 displayName="Aetherforge Core & Cinematics"
 logoFile="aetherforge_checker_logo.png"
 authors="weyz & Aetherforge Team"

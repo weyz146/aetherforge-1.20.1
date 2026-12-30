@@ -10,7 +10,7 @@ $PrismLibs = "C:\Users\weyz\AppData\Roaming\PrismLauncher\libraries"
 
 $BuildDir = Join-Path $ModRoot "build"
 $ClassesDir = Join-Path $BuildDir "classes"
-$OutJar = Join-Path $BuildDir "aetherforge_checker-1.1.0.jar"
+$OutJar = Join-Path $BuildDir "aetherforge_checker-1.1.1.jar"
 
 if (Test-Path $BuildDir) { Remove-Item $BuildDir -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $ClassesDir | Out-Null
@@ -58,7 +58,7 @@ Specification-Title: aetherforge_checker
 Specification-Vendor: Aetherforge Team
 Specification-Version: 1
 Implementation-Title: Aetherforge Core & Cinematics
-Implementation-Version: 1.1.0
+Implementation-Version: 1.1.1
 Implementation-Vendor: Aetherforge Team
 
 "@

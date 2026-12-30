@@ -1,4 +1,4 @@
-# Полный список модов — AETHERFORGE: RIFT LEGACY v2.3.0
+# Полный список модов — AETHERFORGE: RIFT LEGACY v2.3.1
 
 - **Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
@@ -118,7 +118,7 @@
 
 | Мод | Версия | Сторона | Источник |
 | :--- | :--- | :--- | :--- |
-| **Aetherforge Core & Cinematics** (`aetherforge-checker`) | `1.1.0` | Клиент + Сервер | [GitHub (Custom Mod)](https://github.com/weyz146/aetherforge-1.20.1/tree/main/mod-src/aetherforge-checker) |
+| **Aetherforge Core & Cinematics** (`aetherforge-checker`) | `1.1.1` | Клиент + Сервер | [GitHub (Custom Mod)](https://github.com/weyz146/aetherforge-1.20.1/tree/main/mod-src/aetherforge-checker) |
 | **AttributeFix** (`attributefix`) | `21.0.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/attributefix) |
 | **Default Options** (`default-options`) | `18.0.5+forge-1.20.1` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/default-options) |
 | **Forge Config Screens** (`forge-config-screens`) | `v8.0.2-1.20.1-Forge` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/forge-config-screens) |

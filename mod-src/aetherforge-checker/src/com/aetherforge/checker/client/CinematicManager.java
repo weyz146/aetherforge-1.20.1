@@ -1,5 +1,6 @@
 package com.aetherforge.checker.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -172,7 +173,32 @@ public final class CinematicManager {
         if (mc == null || mc.f_91080_ != null) return; // Don't draw over open menus/VNDialog
 
         long now = System.currentTimeMillis();
+        boolean hasVignette = vignetteDurationMs > 0L && (now - vignetteStartMs) >= 0L && (now - vignetteStartMs) < vignetteDurationMs;
+        boolean hasBanner = bannerDurationMs > 0L && (now - bannerStartMs) >= 0L && (now - bannerStartMs) < bannerDurationMs;
+        if (!hasVignette && !hasBanner) {
+            if (vignetteDurationMs > 0L && (now - vignetteStartMs) >= vignetteDurationMs) vignetteDurationMs = 0L;
+            if (bannerDurationMs > 0L && (now - bannerStartMs) >= bannerDurationMs) bannerDurationMs = 0L;
+            return;
+        }
 
+        // Flush previous HUD layers (including 3D hotbar items at Z=150..300) and render cleanly ON TOP of everything!
+        g.m_280262_();
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
+        PoseStack rootPose = g.m_280168_();
+        rootPose.m_85836_();
+        rootPose.m_252880_(0.0f, 0.0f, 800.0f);
+        try {
+            renderHudCinematicInner(g, mc, width, height, now);
+            g.m_280262_();
+        } finally {
+            rootPose.m_85849_();
+            RenderSystem.depthMask(true);
+            RenderSystem.enableDepthTest();
+        }
+    }
+
+    private static void renderHudCinematicInner(GuiGraphics g, Minecraft mc, int width, int height, long now) {
         // 1. Edge Vignette Pulse
         if (vignetteDurationMs > 0L) {
             long ve = now - vignetteStartMs;
@@ -223,13 +249,13 @@ public final class CinematicManager {
         int accentRgb = pal[1];
         int glowRgb = pal[2];
 
-        // 2A. Cinema Letterbox Bars (top & bottom)
+        // 2A. Cinema Letterbox Bars (top & bottom — cleanly covers hotbar, hearts, XP & minimap!)
         if (activeLetterbox) {
-            int maxBar = Math.max(18, Math.min(32, height / 10));
+            int maxBar = Math.max(38, Math.min(54, height / 6));
             int barH = Math.round(maxBar * alpha);
             if (barH > 0) {
-                int barBg = (clampByte((int) (235 * alpha)) << 24) | 0x07060D;
-                int trim = (clampByte((int) (180 * alpha)) << 24) | accentRgb;
+                int barBg = (clampByte((int) (246 * alpha)) << 24) | 0x06050B;
+                int trim = (clampByte((int) (195 * alpha)) << 24) | accentRgb;
                 g.m_280509_(0, 0, width, barH, barBg);
                 g.m_280509_(0, barH, width, barH + 1, trim);
                 g.m_280509_(0, height - barH, width, height, barBg);
