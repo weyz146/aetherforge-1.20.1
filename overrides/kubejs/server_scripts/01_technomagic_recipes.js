@@ -975,4 +975,34 @@ ServerEvents.recipes(event => {
     .keepIngredient('irons_spellbooks:dragonskin_spell_book')
     .keepIngredient('botania:dice')
     .id('aetherforge:alt_hephaestus_emblem_archmage')
+
+  // ==========================================================================
+  // 11. КОМАНДНЫЙ ЗАЛ ТРОФЕЕВ («МУЗЕЙ ПРОГРЕССА», v3.3.0 — 8 3D-Монументов!)
+  //     Первую копию отряд получает автоматически, а дополнительные копии
+  //     крафтятся строго по своему Акту (Печать/Артефакт НЕ тратится!).
+  // ==========================================================================
+  let monumentKeys = [
+    { out: 'kubejs:monument_act1', key: 'kubejs:seal_resonance',   id: 'aetherforge:monument_act1' },
+    { out: 'kubejs:monument_act2', key: 'kubejs:seal_solar',       id: 'aetherforge:monument_act2' },
+    { out: 'kubejs:monument_act3', key: 'kubejs:seal_abyssal',     id: 'aetherforge:monument_act3' },
+    { out: 'kubejs:monument_act4', key: 'kubejs:seal_rift',        id: 'aetherforge:monument_act4' },
+    { out: 'kubejs:monument_act5', key: 'kubejs:sphere_ancients',  id: 'aetherforge:monument_act5_anc' },
+    { out: 'kubejs:monument_act5', key: 'kubejs:sphere_atom',      id: 'aetherforge:monument_act5_atom' },
+    { out: 'kubejs:monument_act6', key: 'kubejs:aetherforge_heart', id: 'aetherforge:monument_act6_heart' },
+    { out: 'kubejs:monument_act6', key: 'kubejs:singularity_crown', id: 'aetherforge:monument_act6_crown' },
+    { out: 'kubejs:monument_act7', key: 'kubejs:omega_codex_key',  id: 'aetherforge:monument_act7' },
+    { out: 'kubejs:monument_act8', key: 'kubejs:eternal_monolith', id: 'aetherforge:monument_act8' }
+  ]
+  monumentKeys.forEach(mk => {
+    event.shaped(mk.out, [
+      ' A ',
+      'GKG',
+      'SSS'
+    ], {
+      A: 'minecraft:amethyst_shard',
+      G: 'minecraft:gold_ingot',
+      K: mk.key,
+      S: 'minecraft:stone_bricks'
+    }).keepIngredient(mk.key).id(mk.id)
+  })
 })

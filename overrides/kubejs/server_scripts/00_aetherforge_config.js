@@ -5,7 +5,7 @@
 
 global.AETHERFORGE_CONFIG = {
   packName: 'AETHERFORGE: RIFT LEGACY',
-  packVersion: '3.2.0',
+  packVersion: '3.3.0',
 
   enableStarterKit: true,
   enableStoryChronicles: true,

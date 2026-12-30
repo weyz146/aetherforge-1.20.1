@@ -126,6 +126,7 @@ function showAfHelp(player) {
   player.tell(Text.of('§6✦ §eAETHERFORGE: RIFT LEGACY §7— Команды экспедиции'))
   player.tell(Text.of('§b/af status §7— текущий Акт, Барьеры, боссы (X/30) и хроники'))
   player.tell(Text.of('§b/af bosses §7— подробный список всех 30 боссов Зала Трофеев'))
+  player.tell(Text.of('§b/af trophies §7— забрать открытые командой 3D-Монументы для Музея на базе'))
   player.tell(Text.of('§b/af tp <ник> §7— телепорт к другу (§d1 Аметист §7или §31 Жемчуг Края§7, КД 60с)'))
   player.tell(Text.of('§b/af codex §7— восстановить утерянный Кодекс Архитекторов (Patchouli)'))
   player.tell(Text.of('§8========================================================'))
@@ -321,6 +322,51 @@ ServerEvents.commandRegistry(event => {
         if (!p) return 0
         p.give(Item.of('patchouli:guide_book', '{"patchouli:book":"patchouli:architect_codex"}'))
         p.tell(Text.of('§b✦ [КОДЕКС] §fВам выдан §dКодекс Архитекторов §7(новые записи открываются по мере сюжета!).'))
+        return 1
+      }))
+      .then(Commands.literal('trophies').executes(ctx => {
+        let p = ctx.source.player
+        if (!p || !p.server) return 0
+        let sdata = p.server.persistentData
+        let pdata = p.persistentData
+        let checks = [
+          { flag: 'aetherforge_act1_complete',                item: 'kubejs:monument_act1', label: 'Акт I' },
+          { flag: 'aetherforge_act2_complete',                item: 'kubejs:monument_act2', label: 'Акт II' },
+          { flag: 'aetherforge_act3_complete',                item: 'kubejs:monument_act3', label: 'Акт III' },
+          { flag: 'aetherforge_act4_complete',                item: 'kubejs:monument_act4', label: 'Акт IV' },
+          { flag: 'aetherforge_ending_harmony_complete',      item: 'kubejs:monument_act5', label: 'Акт V' },
+          { flag: 'aetherforge_ending_singularity_complete',  item: 'kubejs:monument_act5', label: 'Акт V' },
+          { flag: 'aetherforge_ending_harmony_complete',      item: 'kubejs:monument_act6', label: 'Акт VI' },
+          { flag: 'aetherforge_ending_singularity_complete',  item: 'kubejs:monument_act6', label: 'Акт VI' },
+          { flag: 'aetherforge_act7_iteration_zero_unlocked', item: 'kubejs:monument_act7', label: 'Акт VII' },
+          { flag: 'aetherforge_act8_eternal_monolith_complete', item: 'kubejs:monument_act8', label: 'Акт VIII' }
+        ]
+        let unlocked = {}
+        let givenCount = 0
+        for (let i = 0; i < checks.length; i++) {
+          let c = checks[i]
+          if (sdata.getBoolean(c.flag)) {
+            unlocked[c.item] = c.label
+            let mk = 'af_claimed_' + c.item.replace(':', '_')
+            if (!pdata.getBoolean(mk)) {
+              pdata.putBoolean(mk, true)
+              p.give(Item.of(c.item, 1))
+              givenCount++
+            }
+          }
+        }
+        let uCount = Object.keys(unlocked).length
+        p.tell(Text.of('§8========================================================'))
+        p.tell(Text.of(`§6🏛 [МУЗЕЙ ПРОГРЕССА БАЗЫ] §fОткрыто отрядом: §e${uCount} / 8 §7Монументов Актов`))
+        if (givenCount > 0) {
+          p.tell(Text.of(`§a✦ Выдано новых 3D-Монументов: §e${givenCount} §7(поставьте их в Зале Трофеев на базе и нажмите ПКМ для баффа!)`))
+          p.server.runCommandSilent(`playsound aetherforge:secret_discovery player ${p.username} ${p.x} ${p.y} ${p.z} 0.85 1.0`)
+        } else if (uCount === 0) {
+          p.tell(Text.of('§7Завершите §aАкт I (Печать I: Резонатор Маны)§7, чтобы получить ваш первый светящийся 3D-Монумент!'))
+        } else {
+          p.tell(Text.of('§7Все открытые Монументы уже выданы! Дополнительные копии можно скрафтить в JEI с помощью Печатей (они не тратятся).'))
+        }
+        p.tell(Text.of('§8========================================================'))
         return 1
       }))
       .then(Commands.literal('tp')

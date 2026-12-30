@@ -74,8 +74,8 @@ PlayerEvents.loggedIn(event => {
 
     player.tell(Text.of('§8========================================================'))
     player.tell(Text.of(`§d✦ ${cfg.packName} §7v${cfg.packVersion} §8— §fВечные Архитекторы`))
-    player.tell(Text.of('§7• Вам выданы §bЭфирофон§7, §eКнига квестов§7 (18 глав, 377 квестов) и §dКодекс Архитекторов§7!'))
-    player.tell(Text.of('§7• Клавиша §eU §7— §d5 Сфер Развития (140 талантов)§7. Команды: §b/af status§7, §b/af bosses§7, §b/af tp <ник>§7.'))
+    player.tell(Text.of('§7• Вам выданы §bЭфирофон§7, §eКнига квестов§7 (18 глав, 378 квестов) и §dКодекс Архитекторов§7!'))
+    player.tell(Text.of('§7• Клавиша §eU §7— §d5 Сфер Развития (140 талантов)§7. Команды: §b/af status§7, §b/af bosses§7, §b/af trophies§7, §b/af tp <ник>§7.'))
     player.tell(Text.of('§8========================================================'))
 
     if (player.server) {
@@ -295,10 +295,33 @@ PlayerEvents.inventoryChanged(event => {
           'kubejs:eternal_monolith':    'gold 150 2.6 true ★★★ ВЕЧНЫЕ АРХИТЕКТОРЫ ★★★|Монолит Вечности воздвигнут — легенда Итерации #7!'
         }
         let actCin = actCinematics[itemId]
+        let actMonumentRewards = {
+          'kubejs:seal_resonance':    'kubejs:monument_act1',
+          'kubejs:seal_solar':        'kubejs:monument_act2',
+          'kubejs:seal_abyssal':      'kubejs:monument_act3',
+          'kubejs:seal_rift':         'kubejs:monument_act4',
+          'kubejs:aetherforge_heart': 'kubejs:monument_act6',
+          'kubejs:singularity_crown': 'kubejs:monument_act6',
+          'kubejs:omega_codex_key':   'kubejs:monument_act7',
+          'kubejs:eternal_monolith':  'kubejs:monument_act8'
+        }
+        let monReward = actMonumentRewards[itemId]
 
         srv.players.forEach(p => {
           p.potionEffects.add('minecraft:regeneration', 200, 1, false, true)
           p.potionEffects.add('minecraft:absorption', 600, 1, false, true)
+          if (monReward) {
+            let mKey = 'af_claimed_' + monReward.replace(':', '_')
+            if (!p.persistentData.getBoolean(mKey)) {
+              p.persistentData.putBoolean(mKey, true)
+              p.give(Item.of(monReward, 1))
+              p.tell(Text.of('§6🏛 [МУЗЕЙ ПРОГРЕССА] §fВам выдан светящийся 3D-Монумент Акта! Поставьте его в командном Зале Трофеев на базе!'))
+            }
+            if ((itemId === 'kubejs:aetherforge_heart' || itemId === 'kubejs:singularity_crown') && !p.persistentData.getBoolean('af_claimed_kubejs_monument_act5')) {
+              p.persistentData.putBoolean('af_claimed_kubejs_monument_act5', true)
+              p.give(Item.of('kubejs:monument_act5', 1))
+            }
+          }
           if (actCin) {
             let isFinale = (itemId === 'kubejs:eternal_monolith' || itemId === 'kubejs:aetherforge_heart' || itemId === 'kubejs:singularity_crown')
             let cue = isFinale ? 'aetherforge:cinematic_victory' : 'aetherforge:cinematic_act'
@@ -352,4 +375,50 @@ EntityEvents.death(event => {
     killer.potionEffects.add('minecraft:regeneration', 160, 1, false, true)
     killer.potionEffects.add('minecraft:resistance', 200, 0, false, true)
   }
+})
+
+// 7. Интерактивный ПКМ по 3D-Монументам Актов I–VIII в командном Зале Трофеев!
+let AF_MONUMENT_PLAQUES = {
+  'kubejs:monument_act1': { title: '§e✦ МОНУМЕНТ АКТА I: ЛАТУННЫЙ ЗАВЕТ ✦',      lore: '«Здесь закрутились первые шестерни Create и пал Сумеречный Лич.»',       eff: [['minecraft:haste', 6000, 0]], buffLabel: 'Спешка I (5 мин)', sound: 'aetherforge:aetherphone_ring' },
+  'kubejs:monument_act2': { title: '§6✦ МОНУМЕНТ АКТА II: СЛОМАННЫЕ КРЫЛЬЯ ✦',  lore: '«Небесный барьер Эфира рухнул, а Пломба Ордена раскрыла первую ложь.»', eff: [['minecraft:speed', 6000, 0]], buffLabel: 'Скорость I (5 мин)', sound: 'aetherforge:aetherphone_ring' },
+  'kubejs:monument_act3': { title: '§b✦ МОНУМЕНТ АКТА III: АРХИВЫ ПОДЗЕМЕЛИЙ ✦', lore: '«Квантовая сеть AE2, атом Mekanism и встреча с Каем в Подсаде.»',        eff: [['minecraft:night_vision', 6000, 0]], buffLabel: 'Ночное зрение (5 мин)', sound: 'aetherforge:aetherphone_ring' },
+  'kubejs:monument_act4': { title: '§5✦ МОНУМЕНТ АКТА IV: ПРОЕКТ СЕМЯ ✦',        lore: '«Изнанка покорена, а Рей (HARBINGER-0) наконец обрёл покой.»',          eff: [['minecraft:fire_resistance', 6000, 0]], buffLabel: 'Огнестойкость (5 мин)', sound: 'aetherforge:aetherphone_ring' },
+  'kubejs:monument_act5': { title: '§d✦ МОНУМЕНТ АКТА V: РАСКОЛ АРХИТЕКТОРОВ ✦', lore: '«Шесть Сфер Синтеза соединили магию и сталь в единый поток.»',           eff: [['minecraft:regeneration', 2400, 0]], buffLabel: 'Регенерация I (2 мин)', sound: 'aetherforge:aetherphone_ring' },
+  'kubejs:monument_act6': { title: '§d✦ МОНУМЕНТ АКТА VI: ЗАВЕТ РАЗЛОМА ✦',     lore: '«Лира-00 услышала своё имя, и Сердце Эфирокузни вновь забилось.»',      eff: [['minecraft:absorption', 4800, 1]], buffLabel: 'Поглощение II (4 мин)', sound: 'aetherforge:cinematic_act' },
+  'kubejs:monument_act7': { title: '§c✦ МОНУМЕНТ АКТА VII: ПРОТОКОЛ ОМЕГА ✦',   lore: '«Ключ #0 открыл архив Аврелия, Первого Архитектора Ночи Разлома.»',      eff: [['minecraft:strength', 4800, 0]], buffLabel: 'Сила I (4 мин)', sound: 'aetherforge:cinematic_act' },
+  'kubejs:monument_act8': { title: '§6★★★ МОНУМЕНТ АКТА VIII: ВЕЧНЫЕ АРХИТЕКТОРЫ ★★★', lore: '«Монолит Вечности воздвигнут. Итерация #7 вошла в легенды навсегда!»', eff: [['minecraft:haste', 6000, 1], ['minecraft:speed', 6000, 1], ['minecraft:hero_of_the_village', 6000, 0]], buffLabel: 'Спешка II + Скорость II + Герой Деревни (5 мин)', sound: 'aetherforge:cinematic_victory' }
+}
+
+BlockEvents.rightClicked(event => {
+  if (event.level.isClientSide()) return
+  if (String(event.hand) !== 'MAIN_HAND') return
+  let bid = String(event.block.id)
+  let info = AF_MONUMENT_PLAQUES[bid]
+  if (!info) return
+
+  let p = event.player
+  if (!p) return
+  let pdata = p.persistentData
+  let nowSec = Math.floor(Date.now() / 1000)
+  let cdKey = 'af_mon_cd_' + bid.replace(':', '_')
+  let cdUntil = Number(pdata.getLong(cdKey))
+
+  p.tell(Text.of('§8--------------------------------------------------------'))
+  p.tell(Text.of(info.title))
+  p.tell(Text.of(`§7${info.lore}`))
+  if (nowSec >= cdUntil || p.isCreative()) {
+    pdata.putLong(cdKey, nowSec + 60)
+    for (let i = 0; i < info.eff.length; i++) {
+      let ef = info.eff[i]
+      p.potionEffects.add(ef[0], ef[1], ef[2], false, true)
+    }
+    p.tell(Text.of(`§a✦ Благословение Музея: §e${info.buffLabel}`))
+    if (p.server) {
+      p.server.runCommandSilent(`playsound ${info.sound} player ${p.username} ${p.x} ${p.y} ${p.z} 0.75 1.0`)
+    }
+  } else {
+    let left = cdUntil - nowSec
+    p.tell(Text.of(`§8(Благословение этого монумента восстановится через ${left} сек.)`))
+  }
+  p.tell(Text.of('§8--------------------------------------------------------'))
 })
