@@ -1,6 +1,6 @@
 {
     "version":  "2.2.0",
-    "published_utc":  "2026-12-30T00:08:16.2362383Z",
+    "published_utc":  "2026-12-30T00:14:15.0744153Z",
     "overrides_sha1":  "a8f79498efe9770a8b4476d0e39678d9c07e4d1d",
     "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.0/Aetherforge-Rift-Legacy-1.20.1-v2.2.0-patch.zip",
     "cleanup_files":  [
@@ -22,8 +22,8 @@
                         },
                         {
                             "path":  "Aetherforge-Update.bat",
-                            "sha1":  "154bad5047d6a8dbff0dc050a68b9ee8edf615a5",
-                            "size":  265,
+                            "sha1":  "7cc981b9b87e6f84a9b4bee63b6e31dc275dbe2a",
+                            "size":  342,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/Aetherforge-Update.bat"
                         },
                         {
@@ -34,14 +34,14 @@
                         },
                         {
                             "path":  "relay_host.ps1",
-                            "sha1":  "4797eb9706eb3b8533b062e19c0a7c70dea509d2",
-                            "size":  23832,
+                            "sha1":  "597dfada2e43a796b3e4a4fb10bfa8f9c64ef895",
+                            "size":  23986,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/relay_host.ps1"
                         },
                         {
                             "path":  "update_modpack.ps1",
-                            "sha1":  "e5a6ddb76bb907fd5df322059be2ea72a3f3b61b",
-                            "size":  21317,
+                            "sha1":  "823b9048bf6e3c35a71d5400f54d68ed93e72ebd",
+                            "size":  31826,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/update_modpack.ps1"
                         },
                         {
@@ -64,8 +64,8 @@
                         },
                         {
                             "path":  "ПРОЧИТАЙ_МЕНЯ.txt",
-                            "sha1":  "f68aeda3b8b9c85c746871327142bf1abfd0f448",
-                            "size":  12449,
+                            "sha1":  "dd1904b01b251391ece87d07cce21c0f884021d2",
+                            "size":  12425,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/%D0%9F%D0%A0%D0%9E%D0%A7%D0%98%D0%A2%D0%90%D0%99_%D0%9C%D0%95%D0%9D%D0%AF.txt"
                         },
                         {

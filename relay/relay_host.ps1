@@ -71,7 +71,8 @@ if ($rcMan -eq 0 -and (Test-Path -LiteralPath $manCheckTmp)) {
             $updAns = Read-Host "  Обновить сборку и эстафету автоматически перед запуском? [Y/n]"
             if ($updAns -eq "" -or $updAns -match '^[yYдД]') {
                 $hostShaBefore = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA1).Hash.ToLower()
-                & (Join-Path $PSScriptRoot "update_modpack.ps1") -Auto -TargetDir $gameDir
+                $updMode = if ($packNeedsUpd -and $relayNeedsUpd) { "All" } elseif ($relayNeedsUpd) { "RelayOnly" } else { "ModpackOnly" }
+                & (Join-Path $PSScriptRoot "update_modpack.ps1") -Auto -Mode $updMode -TargetDir $gameDir
                 $hostShaAfter = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA1).Hash.ToLower()
                 if ($hostShaBefore -ne $hostShaAfter) {
                     Write-Host "  [ИНФО] Скрипт эстафеты обновился — запускаю обновлённую версию..." -ForegroundColor Cyan
