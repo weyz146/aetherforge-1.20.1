@@ -1,0 +1,10 @@
+{
+  "text.e4mc_minecraft.domainAssigned": "Локальная игра открыта по адресу [%s]",
+  "text.e4mc_minecraft.closeServer": "Локальная игра больше не доступна публично",
+  "text.e4mc_minecraft.serverAlreadyClosed": "Локальная игра не открыта для публичного доступа",
+  "text.e4mc_minecraft.clickToStop": " (Нажмите здесь, чтобы остановить)",
+  "text.e4mc_minecraft.error": "Произошла ошибка в e4mc",
+  "text.e4mc_minecraft.doctor.start": "Сбор диагностической информации. Пожалуйста, подождите.",
+  "text.e4mc_minecraft.poisonpill.badurl": "e4mc был загружен из неизвестного источника. Эта копия e4mc может быть устаревшей или изменённой.",
+  "text.e4mc_minecraft.hiddenDomain": "скрыто, нажмите для копирования"
+}

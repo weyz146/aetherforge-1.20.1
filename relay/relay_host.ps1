@@ -1,10 +1,10 @@
-﻿# AETHERFORGE: RIFT LEGACY v2.0 - Cloud Host Relay (1-Click Launcher)
+﻿# AETHERFORGE: RIFT LEGACY v2.2 - Cloud Host Relay (1-Click Launcher)
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "lib\relay_common.ps1")
 
 Clear-Host
 Write-Host "==================================================================" -ForegroundColor Magenta
-Write-Host "  AETHERFORGE: RIFT LEGACY v2.0 — Облачная Эстафета Хоста" -ForegroundColor White
+Write-Host "  AETHERFORGE: RIFT LEGACY v2.2 — Облачная Эстафета Хоста" -ForegroundColor White
 Write-Host "==================================================================" -ForegroundColor Magenta
 
 $shared = Get-SharedConfig
@@ -31,31 +31,57 @@ Write-Host "  Мир:   $worldDir" -ForegroundColor DarkGray
 Write-Host ""
 
 # ----------------------------------------------------------------------------
-# 0. Автопроверка версии сборки на Google Диске (предлагает обновиться в 1 клик!)
+# 0. Автопроверка версии сборки И файлов Aetherforge-Relay на Google Диске!
 # ----------------------------------------------------------------------------
-if ($mode -eq "lan") {
-    $manCheckTmp = Join-Path $script:LogsDir "pack_manifest.check.json"
-    if (Test-Path -LiteralPath $manCheckTmp) { Remove-Item -LiteralPath $manCheckTmp -Force }
-    $rcMan = Invoke-Rclone -Arguments @("copyto", "$($script:RemoteName):modpack/pack_manifest.json", $manCheckTmp, "--drive-skip-gdocs", "--retries", "1") -Quiet
-    if ($rcMan -eq 0 -and (Test-Path -LiteralPath $manCheckTmp)) {
-        try {
-            $rm = [System.IO.File]::ReadAllText($manCheckTmp, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+$manCheckTmp = Join-Path $script:LogsDir "pack_manifest.check.json"
+if (Test-Path -LiteralPath $manCheckTmp) { Remove-Item -LiteralPath $manCheckTmp -Force }
+$rcMan = Invoke-Rclone -Arguments @("copyto", "$($script:RemoteName):modpack/pack_manifest.json", $manCheckTmp, "--drive-skip-gdocs", "--retries", "1") -Quiet
+if ($rcMan -eq 0 -and (Test-Path -LiteralPath $manCheckTmp)) {
+    try {
+        $rm = [System.IO.File]::ReadAllText($manCheckTmp, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+        $packNeedsUpd = $false
+        $curV = ""
+        if ($mode -eq "lan") {
             $vFile = Join-Path $gameDir "aetherforge_version.json"
-            $curV = ""
             if (Test-Path -LiteralPath $vFile) {
                 $curV = ([System.IO.File]::ReadAllText($vFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json).version
             }
-            if ($rm.version -and $curV -ne $rm.version) {
-                $curDisp = if ($curV) { "v$curV" } else { "v2.0.0" }
-                Write-Host "  [ОБНОВЛЕНИЕ!] Вышла новая версия сборки: v$($rm.version) (у вас $curDisp)!" -ForegroundColor Yellow
-                $updAns = Read-Host "  Обновить моды и конфиги автоматически перед запуском? [Y/n]"
-                if ($updAns -eq "" -or $updAns -match '^[yYдД]') {
-                    & (Join-Path $PSScriptRoot "update_modpack.ps1") -Auto -TargetDir $gameDir
+            if ($rm.version -and $curV -ne $rm.version) { $packNeedsUpd = $true }
+        }
+        $relayNeedsUpd = $false
+        if ($rm.relay_files) {
+            foreach ($rf in $rm.relay_files) {
+                $rp = [string]$rf.path
+                if (-not $rp -or $rp -match "^secrets[\\/]" -or $rp -ieq "local_config.json") { continue }
+                $lp = Join-Path $script:RelayRoot ($rp.Replace("/", "\"))
+                if (-not (Test-Path -LiteralPath $lp) -or ((Get-FileHash -LiteralPath $lp -Algorithm SHA1).Hash.ToLower() -ne $rf.sha1.ToLower())) {
+                    $relayNeedsUpd = $true
+                    break
                 }
-                Write-Host ""
             }
-        } catch {}
-    }
+        }
+        if ($packNeedsUpd -or $relayNeedsUpd) {
+            $curDisp = if ($curV) { "v$curV" } else { "устаревшая" }
+            if ($packNeedsUpd) {
+                Write-Host "  [ОБНОВЛЕНИЕ!] Вышла новая версия сборки: v$($rm.version) (у вас $curDisp)!" -ForegroundColor Yellow
+            }
+            if ($relayNeedsUpd) {
+                Write-Host "  [ОБНОВЛЕНИЕ!] Доступна свежая версия скриптов Aetherforge-Relay!" -ForegroundColor Yellow
+            }
+            $updAns = Read-Host "  Обновить сборку и эстафету автоматически перед запуском? [Y/n]"
+            if ($updAns -eq "" -or $updAns -match '^[yYдД]') {
+                $hostShaBefore = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA1).Hash.ToLower()
+                & (Join-Path $PSScriptRoot "update_modpack.ps1") -Auto -TargetDir $gameDir
+                $hostShaAfter = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA1).Hash.ToLower()
+                if ($hostShaBefore -ne $hostShaAfter) {
+                    Write-Host "  [ИНФО] Скрипт эстафеты обновился — запускаю обновлённую версию..." -ForegroundColor Cyan
+                    & powershell.exe -ExecutionPolicy Bypass -File $PSCommandPath
+                    exit $LASTEXITCODE
+                }
+            }
+            Write-Host ""
+        }
+    } catch {}
 }
 
 # ----------------------------------------------------------------------------

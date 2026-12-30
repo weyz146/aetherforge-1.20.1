@@ -1,0 +1,370 @@
+{
+    "m_root":  {
+                   "title":  "Искра Эфира",
+                   "description":  "Пробуждение арканного канала: +15 маны и +2% силы заклинаний.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:amethyst_shard"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "goal"
+                                          }
+                             },
+                   "size":  1.25,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "irons_spellbooks:max_mana",
+                                                    "value":  15,
+                                                    "operation":  "addition"
+                                                }
+                                   },
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "irons_spellbooks:spell_power",
+                                                    "value":  0.02,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "m_spow":  {
+                   "title":  "Мощь Заклинаний",
+                   "description":  "Усиливает силу всех заклинаний Iron\u0027s Spellbooks на +3%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "irons_spellbooks:arcane_essence"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "irons_spellbooks:spell_power",
+                                                    "value":  0.03,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "m_mdmg":  {
+                   "title":  "Резонанс Арканы",
+                   "description":  "Усиливает весь магический урон (Ars, Botania, чары) на +3%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:amethyst_cluster"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:magic_damage",
+                                                    "value":  0.03,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "m_cap_a":  {
+                    "title":  "Печать Архимага",
+                    "description":  "Вершина мощи: +5% силы заклинаний и +10% пробития маг. сопротивления.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "irons_spellbooks:netherite_spell_book"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:spell_power",
+                                                     "value":  0.05,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:magic_resistance_shred",
+                                                     "value":  0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "m_mana":  {
+                   "title":  "Сосуд Маны",
+                   "description":  "Увеличивает запас маны на +20 ед.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:lapis_lazuli"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "irons_spellbooks:max_mana",
+                                                    "value":  20,
+                                                    "operation":  "addition"
+                                                }
+                                   }
+                               ]
+               },
+    "m_regen":  {
+                    "title":  "Поток Эфира",
+                    "description":  "Ускоряет восстановление маны на +6%.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:glowstone_dust"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:mana_regen",
+                                                     "value":  0.06,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "m_cast":  {
+                   "title":  "Беглое Чтение",
+                   "description":  "Сокращает время сотворения заклинаний на +5%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:writable_book"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "irons_spellbooks:cast_time_reduction",
+                                                    "value":  0.05,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "m_cap_b":  {
+                    "title":  "Темп Вечности",
+                    "description":  "Вершина потока: +10% к сокращению перезарядки и +5% к скорости каста.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:clock"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:cooldown_reduction",
+                                                     "value":  0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:cast_time_reduction",
+                                                     "value":  0.05,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "m_sres":  {
+                   "title":  "Эгида Арканы",
+                   "description":  "Увеличивает сопротивление заклинаниям на +4%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:ender_pearl"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "irons_spellbooks:spell_resist",
+                                                    "value":  0.04,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "m_mres":  {
+                   "title":  "Антимагический Покров",
+                   "description":  "Снижает входящий магический урон на +3%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:crying_obsidian"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:magic_resistance",
+                                                    "value":  0.03,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "m_sum":  {
+                  "title":  "Зов Призывателя",
+                  "description":  "Усиливает урон призванных существ на +6%.",
+                  "icon":  {
+                               "type":  "item",
+                               "data":  {
+                                            "item":  "minecraft:soul_lantern"
+                                        }
+                           },
+                  "frame":  {
+                                "type":  "advancement",
+                                "data":  {
+                                             "frame":  "task"
+                                         }
+                            },
+                  "size":  1,
+                  "cost":  1,
+                  "rewards":  [
+                                  {
+                                      "type":  "puffish_skills:attribute",
+                                      "data":  {
+                                                   "attribute":  "irons_spellbooks:summon_damage",
+                                                   "value":  0.06,
+                                                   "operation":  "multiply_base"
+                                               }
+                                  }
+                              ]
+              },
+    "m_cap_c":  {
+                    "title":  "Повелитель Разлома",
+                    "description":  "Вершина защиты и призыва: +10% к урону призыва и +25 макс. маны.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:nether_star"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:summon_damage",
+                                                     "value":  0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:max_mana",
+                                                     "value":  25,
+                                                     "operation":  "addition"
+                                                 }
+                                    }
+                                ]
+                }
+}

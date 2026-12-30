@@ -1,4 +1,4 @@
-# Полный список модов — AETHERFORGE: RIFT LEGACY v2.1.0
+# Полный список модов — AETHERFORGE: RIFT LEGACY v2.2.0
 
 - **Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
@@ -13,7 +13,7 @@
 | **Applied Energistics 2** (`ae2`) | `15.4.12` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ae2) |
 | **Applied Energistics 2 Wireless Terminals** (`applied-energistics-2-wireless-terminals`) | `15.3.3-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/applied-energistics-2-wireless-terminals) |
 | **Applied Mekanistics** (`applied-mekanistics`) | `1.4.3` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/applied-mekanistics) |
-| **Ars Énergistique** (`ars-energistique`) | `1.2.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ars-energistique) |
+| **Ars Ãnergistique** (`ars-energistique`) | `1.2.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ars-energistique) |
 | **Ars Creo** (`ars-creo`) | `4.3.0` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ars-creo) |
 | **Create** (`create`) | `mc1.20.1-6.0.8` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/create) |
 | **Create Crafts & Additions** (`createaddition`) | `forge-1.20.1-1.3.3` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/createaddition) |
@@ -147,7 +147,7 @@
 | **Equipment Compare** (`equipment-compare`) | `1.3.7` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/equipment-compare) |
 | **Inventory Profiles Next** (`inventory-profiles-next`) | `forge-1.20.1-1.10.20` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/inventory-profiles-next) |
 | **Jade Addons (Neo/Forge)** (`jade-addons-forge`) | `5.5.1+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jade-addons-forge) |
-| **Jade** (`jade`) | `11.13.4+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jade) |
+| **Jade ð** (`jade`) | `11.13.4+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jade) |
 | **Just Enough Effect Descriptions (JEED)** (`just-enough-effect-descriptions-jeed`) | `1.20-2.2.6` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/just-enough-effect-descriptions-jeed) |
 | **Just Enough Items (JEI)** (`jei`) | `15.75.0.244` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/jei) |
 | **Just Enough Resources (JER)** (`just-enough-resources-jer`) | `1.4.0.247` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/just-enough-resources-jer) |

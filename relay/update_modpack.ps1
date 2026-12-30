@@ -1,19 +1,21 @@
-﻿# AETHERFORGE: RIFT LEGACY - Automatic Modpack Updater (Google Drive + GitHub Fallback)
-# Проверяет SHA-1 каждого мода в mods/, докачивает ТОЛЬКО новые/обновлённые моды,
-# переносит лишние в бэкап, чистит старые файлы Ashfall и обновляет config/kubejs/patchouli_books
-# НЕ ТРОГАЯ saves/, xaero/, options.txt и настройки войсчата!
+﻿# AETHERFORGE: RIFT LEGACY - Self-Updating Relay & Modpack Updater (Google Drive + GitHub Fallback)
+# 1) Самопроверяет и обновляет скрипты самого Aetherforge-Relay (не трогая secrets/ и local_config.json!)
+# 2) Проверяет SHA-1 каждого мода в mods/, докачивает ТОЛЬКО новые/обновлённые моды
+# 3) Переносит лишние моды в бэкап, чистит устаревшие файлы и обновляет config/kubejs/patchouli_books
+#    НЕ ТРОГАЯ saves/, xaero/, options.txt и настройки войсчата!
 param(
     [switch]$Auto,
     [switch]$ForceOverrides,
+    [switch]$SkipSelfUpdate,
     [string]$TargetDir = ""
 )
 
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "lib\relay_common.ps1")
 
-if (-not $Auto) { Clear-Host }
+if (-not $Auto -and -not $SkipSelfUpdate) { Clear-Host }
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "  AETHERFORGE: RIFT LEGACY — Авто-Обновление Сборки (SHA-1 Sync)" -ForegroundColor White
+Write-Host "  AETHERFORGE: RIFT LEGACY — Авто-Обновление Сборки и Эстафеты" -ForegroundColor White
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -27,42 +29,8 @@ if (-not $useGDrive -and (Test-Path -LiteralPath $script:RcloneConfPath)) {
     $useGDrive = (Test-Path -LiteralPath $script:RcloneExe)
 }
 
-# 1. Определение папки игры (поддерживает Prism, TLauncher, Legacy и любой лаунчер!)
-$gameDir = $TargetDir
-if ([string]::IsNullOrWhiteSpace($gameDir)) {
-    if ($local -and $local.mode -eq "lan" -and $local.game_dir -and (Test-Path -LiteralPath $local.game_dir)) {
-        $gameDir = $local.game_dir
-    } else {
-        $detected = Find-DefaultMinecraftDir
-        if ($Auto) {
-            $gameDir = $detected
-        } else {
-            Write-Host "Укажи папку Minecraft (где лежат папки mods/, config/, saves/):" -ForegroundColor White
-            $inDir = Read-Host "  Путь [$detected]"
-            $gameDir = if ([string]::IsNullOrWhiteSpace($inDir)) { $detected } else { $inDir.Trim('"').Trim() }
-        }
-    }
-}
-if (-not (Test-Path -LiteralPath $gameDir)) {
-    New-Item -ItemType Directory -Force -Path $gameDir | Out-Null
-}
-$modsDir = Join-Path $gameDir "mods"
-if (-not (Test-Path -LiteralPath $modsDir)) {
-    New-Item -ItemType Directory -Force -Path $modsDir | Out-Null
-}
-
-# Предупреждение, если игра сейчас запущена
-$javaRunning = Get-Process -Name "javaw" -ErrorAction SilentlyContinue
-if ($javaRunning) {
-    Write-Host "  [ВНИМАНИЕ] Обнаружен запущенный Minecraft (javaw.exe)!" -ForegroundColor Yellow
-    Write-Host "  Обязательно ЗАКРОЙ игру перед обновлением модов, иначе файлы будут заняты." -ForegroundColor Yellow
-    if (-not $Auto) { Read-Host "  Закрой Minecraft и нажми Enter для продолжения" }
-}
-
-Write-Host "  Папка игры: $gameDir" -ForegroundColor DarkGray
-
-# 2. Загрузка pack_manifest.json (сначала Google Диск, если настроен rclone; иначе GitHub!)
-Write-Host "[1/4] Проверка актуальной версии сборки..." -ForegroundColor Yellow
+# 1. Загрузка pack_manifest.json (сначала Google Диск, если настроен rclone; иначе GitHub!)
+Write-Host "[1/5] Проверка актуальной версии сборки и эстафеты..." -ForegroundColor Yellow
 $manifestTmp = Join-Path $script:LogsDir "pack_manifest.latest.json"
 if (Test-Path -LiteralPath $manifestTmp) { Remove-Item -LiteralPath $manifestTmp -Force }
 
@@ -91,8 +59,127 @@ $manifest = [System.IO.File]::ReadAllText($manifestTmp, [System.Text.Encoding]::
 Write-Host "  Источник: $manifestSource" -ForegroundColor DarkGray
 Write-Host "  Актуальная версия сборки: v$($manifest.version) ($($manifest.mods.Count) модов)" -ForegroundColor Green
 
+# 2. Самообновление файлов самого Aetherforge-Relay (не трогаем secrets/ и local_config.json!)
+$relayUpdatedCount = 0
+$selfUpdated = $false
+if (-not $SkipSelfUpdate -and $manifest.relay_files -and $manifest.relay_files.Count -gt 0) {
+    Write-Host ""
+    Write-Host "[2/5] Проверка файлов самого Aetherforge-Relay (скрипты и гайд)..." -ForegroundColor Yellow
+    $relayOutdated = @()
+    foreach ($rf in $manifest.relay_files) {
+        $rp = [string]$rf.path
+        if ([string]::IsNullOrWhiteSpace($rp)) { continue }
+        # Жёсткий барьер безопасности: никогда не перезаписываем секреты/конфиги и пути с '..'
+        if ($rp -match "(^|[\\/])\.\.([\\/]|$)" -or $rp -match "^secrets[\\/]" -or $rp -ieq "local_config.json") {
+            continue
+        }
+        $localPath = Join-Path $script:RelayRoot ($rp.Replace("/", "\"))
+        $needRf = $true
+        if (Test-Path -LiteralPath $localPath) {
+            $curRfSha = (Get-FileHash -LiteralPath $localPath -Algorithm SHA1).Hash.ToLower()
+            if ($curRfSha -eq $rf.sha1.ToLower()) {
+                $needRf = $false
+            }
+        }
+        if ($needRf) { $relayOutdated += $rf }
+    }
+
+    if ($relayOutdated.Count -gt 0) {
+        Write-Host "  Найдено обновлений файлов Aetherforge-Relay: $($relayOutdated.Count) шт. — обновляю..." -ForegroundColor Cyan
+        foreach ($rf in $relayOutdated) {
+            $rp = [string]$rf.path
+            $localPath = Join-Path $script:RelayRoot ($rp.Replace("/", "\"))
+            $tmpRf = Join-Path $script:LogsDir ("relay_upd_" + [guid]::NewGuid().ToString("N").Substring(0, 8) + ".tmp")
+            $gotRf = $false
+
+            if ($useGDrive -and $manifestSource -like "Google*") {
+                $rcRf = Invoke-Rclone -Arguments @("copyto", "$($script:RemoteName):modpack/relay/$rp", $tmpRf, "--drive-skip-gdocs", "--retries", "2") -Quiet
+                if ($rcRf -eq 0 -and (Test-Path -LiteralPath $tmpRf)) {
+                    $hRf = (Get-FileHash -LiteralPath $tmpRf -Algorithm SHA1).Hash.ToLower()
+                    if ($hRf -eq $rf.sha1.ToLower()) { $gotRf = $true }
+                }
+            }
+            if (-not $gotRf -and $rf.url) {
+                $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+                & curl.exe -fSL --retry 2 -A "AetherforgeUpdater/2.2" $rf.url -o $tmpRf 2>$null
+                $cRf = $LASTEXITCODE
+                $ErrorActionPreference = $prevEap
+                if ($cRf -eq 0 -and (Test-Path -LiteralPath $tmpRf)) {
+                    $hRf = (Get-FileHash -LiteralPath $tmpRf -Algorithm SHA1).Hash.ToLower()
+                    if ($hRf -eq $rf.sha1.ToLower()) { $gotRf = $true }
+                }
+            }
+
+            if ($gotRf) {
+                $parentDir = Split-Path -Parent $localPath
+                if (-not (Test-Path -LiteralPath $parentDir)) {
+                    New-Item -ItemType Directory -Force -Path $parentDir | Out-Null
+                }
+                Move-Item -LiteralPath $tmpRf -Destination $localPath -Force
+                $relayUpdatedCount++
+                Write-Host "    [OK] Обновлён файл эстафеты: $rp" -ForegroundColor Green
+                if ($rp -ieq "update_modpack.ps1" -or $rp -ieq "lib/relay_common.ps1") {
+                    $selfUpdated = $true
+                }
+            } else {
+                if (Test-Path -LiteralPath $tmpRf) { Remove-Item -LiteralPath $tmpRf -Force -ErrorAction SilentlyContinue }
+                Write-Host "    [WARN] Не удалось обновить файл эстафеты: $rp (пропускаем)" -ForegroundColor Yellow
+            }
+        }
+        if ($selfUpdated) {
+            Write-Host ""
+            Write-Host "  [ОБНОВЛЕНИЕ] Скрипт авто-обновления обновился! Перезапускаю новую версию..." -ForegroundColor Cyan
+            $reArgs = @("-ExecutionPolicy", "Bypass", "-File", $PSCommandPath, "-SkipSelfUpdate")
+            if ($Auto) { $reArgs += "-Auto" }
+            if ($ForceOverrides) { $reArgs += "-ForceOverrides" }
+            if (-not [string]::IsNullOrWhiteSpace($TargetDir)) { $reArgs += @("-TargetDir", $TargetDir) }
+            & powershell.exe @reArgs
+            exit $LASTEXITCODE
+        }
+    } else {
+        Write-Host "  [OK] Все файлы Aetherforge-Relay актуальны!" -ForegroundColor Green
+    }
+} else {
+    Write-Host "[2/5] Файлы Aetherforge-Relay уже проверены и актуальны." -ForegroundColor Green
+}
+
+# 3. Определение папки игры (поддерживает Prism, TLauncher, Legacy и любой лаунчер!)
+$gameDir = $TargetDir
+if ([string]::IsNullOrWhiteSpace($gameDir)) {
+    if ($local -and $local.mode -eq "lan" -and $local.game_dir -and (Test-Path -LiteralPath $local.game_dir)) {
+        $gameDir = $local.game_dir
+    } else {
+        $detected = Find-DefaultMinecraftDir
+        if ($Auto) {
+            $gameDir = $detected
+        } else {
+            Write-Host ""
+            Write-Host "Укажи папку Minecraft (где лежат папки mods/, config/, saves/):" -ForegroundColor White
+            $inDir = Read-Host "  Путь [$detected]"
+            $gameDir = if ([string]::IsNullOrWhiteSpace($inDir)) { $detected } else { $inDir.Trim('"').Trim() }
+        }
+    }
+}
+if (-not (Test-Path -LiteralPath $gameDir)) {
+    New-Item -ItemType Directory -Force -Path $gameDir | Out-Null
+}
+$modsDir = Join-Path $gameDir "mods"
+if (-not (Test-Path -LiteralPath $modsDir)) {
+    New-Item -ItemType Directory -Force -Path $modsDir | Out-Null
+}
+
+# Предупреждение, если игра сейчас запущена
+$javaRunning = Get-Process -Name "javaw" -ErrorAction SilentlyContinue
+if ($javaRunning) {
+    Write-Host "  [ВНИМАНИЕ] Обнаружен запущенный Minecraft (javaw.exe)!" -ForegroundColor Yellow
+    Write-Host "  Обязательно ЗАКРОЙ игру перед обновлением модов, иначе файлы будут заняты." -ForegroundColor Yellow
+    if (-not $Auto) { Read-Host "  Закрой Minecraft и нажми Enter для продолжения" }
+}
+
+Write-Host "  Папка игры: $gameDir" -ForegroundColor DarkGray
+
 $verFile = Join-Path $gameDir "aetherforge_version.json"
-$installedVer = "неизвестно (<=2.0.0)"
+$installedVer = "неизвестно (чистая установка / <=2.0.0)"
 $installedOvSha = ""
 if (Test-Path -LiteralPath $verFile) {
     try {
@@ -103,9 +190,9 @@ if (Test-Path -LiteralPath $verFile) {
 }
 Write-Host "  Установлено на этом ПК:   $installedVer" -ForegroundColor Cyan
 
-# 3. Сверка всех модов в mods/ по SHA-1!
+# 4. Сверка всех модов в mods/ по SHA-1!
 Write-Host ""
-Write-Host "[2/4] Сверка файлов в mods/ по SHA-1 хешам..." -ForegroundColor Yellow
+Write-Host "[3/5] Сверка файлов в mods/ по SHA-1 хешам..." -ForegroundColor Yellow
 
 $expectedByName = @{}
 foreach ($m in $manifest.mods) {
@@ -149,12 +236,12 @@ $dlSizeMB = [math]::Round((($toDownload | Measure-Object -Property size -Sum).Su
 Write-Host "  [OK]  Уже актуальных модов:           $($upToDate.Count)" -ForegroundColor Green
 Write-Host "  [+]   Скачать / обновить модов:       $($toDownload.Count) ($dlSizeMB МБ)" -ForegroundColor Yellow
 Write-Host "  [-]   Лишних / устаревших (в бэкап):  $($toRemove.Count)" -ForegroundColor Magenta
-Write-Host "  [*]   Обновить конфиги/скрипты/квесты: $(if ($needOverrides) { 'ДА (~10 МБ)' } else { 'Уже актуальны' })" -ForegroundColor Cyan
+Write-Host "  [*]   Обновить конфиги/UI/перевод/квесты: $(if ($needOverrides) { 'ДА (~15 МБ)' } else { 'Уже актуальны' })" -ForegroundColor Cyan
 
 if ($toDownload.Count -eq 0 -and $toRemove.Count -eq 0 -and -not $needOverrides) {
     Write-Host ""
     Write-Host "==================================================================" -ForegroundColor Green
-    Write-Host "  СБОРКА УЖЕ ПОЛНОСТЬЮ АКТУАЛЬНА (v$($manifest.version))!" -ForegroundColor White
+    Write-Host "  СБОРКА И ЭСТАФЕТА ПОЛНОСТЬЮ АКТУАЛЬНЫ (v$($manifest.version))!" -ForegroundColor White
     Write-Host "==================================================================" -ForegroundColor Green
     if (-not $Auto) { Read-Host "`nНажми Enter, чтобы закрыть окно" }
     exit 0
@@ -172,7 +259,7 @@ if (-not $Auto) {
     if ($go -match '^[nNнН]') { exit 0 }
 }
 
-# 4. Перенос лишних/устаревших .jar в резервную папку
+# 5. Перенос лишних/устаревших .jar в резервную папку
 if ($toRemove.Count -gt 0) {
     $bkDir = Join-Path $gameDir ("_old_mods_backup_" + (Get-Date).ToString("yyyyMMdd_HHmmss"))
     New-Item -ItemType Directory -Force -Path $bkDir | Out-Null
@@ -182,24 +269,22 @@ if ($toRemove.Count -gt 0) {
     Write-Host "  OK: Перенесено $($toRemove.Count) устаревших модов в $(Split-Path -Leaf $bkDir)" -ForegroundColor Green
 }
 
-# 5. Скачивание ТОЛЬКО недостающих / обновлённых .jar
+# 6. Скачивание ТОЛЬКО недостающих / обновлённых .jar
 if ($toDownload.Count -gt 0) {
     Write-Host ""
-    Write-Host "[3/4] Загрузка $($toDownload.Count) модов ($dlSizeMB МБ)..." -ForegroundColor Yellow
-    $gdriveOk = $false
+    Write-Host "[4/5] Загрузка $($toDownload.Count) модов ($dlSizeMB МБ)..." -ForegroundColor Yellow
 
     if ($useGDrive -and $manifestSource -like "Google*") {
         $filesFrom = Join-Path $script:LogsDir "updater_files_from.txt"
         $names = @($toDownload | ForEach-Object { $_.filename })
         [System.IO.File]::WriteAllLines($filesFrom, $names, $script:Utf8NoBom)
         Write-Host "  Скачивание с вашего Google Диска (rclone)..." -ForegroundColor Cyan
-        $rc = Invoke-Rclone -Arguments @(
+        $null = Invoke-Rclone -Arguments @(
             "copy", "$($script:RemoteName):modpack/mods", $modsDir,
             "--files-from", $filesFrom,
             "--drive-skip-gdocs", "--transfers", "8", "--checkers", "16",
             "--stats", "5s", "--stats-one-line", "-v"
         )
-        if ($rc -eq 0) { $gdriveOk = $true }
     }
 
     # Докачиваем всё, что не доехало (или если друг без Google Диска -> прямо с Modrinth/ModMaven!)
@@ -220,7 +305,7 @@ if ($toDownload.Count -gt 0) {
             $ok = $false
             for ($try = 1; $try -le 3; $try++) {
                 $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
-                & curl.exe -fSL --retry 2 -A "AetherforgeUpdater/2.1" $m.url -o $part 2>$null
+                & curl.exe -fSL --retry 2 -A "AetherforgeUpdater/2.2" $m.url -o $part 2>$null
                 $c = $LASTEXITCODE
                 $ErrorActionPreference = $prevEap
                 if ($c -eq 0 -and (Test-Path -LiteralPath $part)) {
@@ -240,14 +325,13 @@ if ($toDownload.Count -gt 0) {
     }
     Write-Host "  OK: Все моды проверены по SHA-1 и готовы!" -ForegroundColor Green
 } else {
-    Write-Host "[3/4] Все моды уже совпадают по SHA-1!" -ForegroundColor Green
+    Write-Host "[4/5] Все моды уже совпадают по SHA-1!" -ForegroundColor Green
 }
 
-# 6. Обновление config/, kubejs/, patchouli_books/ + очистка старого мусора (Ashfall и т.д.)
+# 7. Обновление config/, kubejs/, patchouli_books/ + очистка старого мусора
 Write-Host ""
-Write-Host "[4/4] Обновление конфигов, KubeJS, Кодекса, квестов и Древа Талантов..." -ForegroundColor Yellow
+Write-Host "[5/5] Обновление конфигов, UI, русской локализации, квестов и 5 Сфер Развития..." -ForegroundColor Yellow
 
-# Очистка старых конфликтующих файлов (например, от Ashfall: Outbreak!)
 if ($manifest.cleanup_files) {
     foreach ($relClean in $manifest.cleanup_files) {
         $cp = Join-Path $gameDir ($relClean.Replace("/", "\"))
@@ -270,7 +354,7 @@ if ($needOverrides) {
     }
     if (-not $patchOk -and $manifest.overrides_patch_url) {
         $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
-        & curl.exe -fSL --retry 3 -A "AetherforgeUpdater/2.1" $manifest.overrides_patch_url -o $patchTmp 2>$null
+        & curl.exe -fSL --retry 3 -A "AetherforgeUpdater/2.2" $manifest.overrides_patch_url -o $patchTmp 2>$null
         $c = $LASTEXITCODE
         $ErrorActionPreference = $prevEap
         if ($c -eq 0 -and (Test-Path -LiteralPath $patchTmp)) { $patchOk = $true }
@@ -303,7 +387,7 @@ if ($needOverrides) {
         $extractedCount++
     }
     $z.Dispose()
-    Write-Host "  OK: Обновлено $extractedCount файлов (config, kubejs, Кодекс, Древо Талантов, квесты)!" -ForegroundColor Green
+    Write-Host "  OK: Обновлено $extractedCount файлов (UI, шрифт, локализация, 5 Сфер, квесты, KubeJS)!" -ForegroundColor Green
 }
 
 # Гарантируем актуальный адрес Simple Voice Chat для нашей эстафеты

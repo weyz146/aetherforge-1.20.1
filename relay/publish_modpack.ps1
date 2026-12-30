@@ -1,8 +1,8 @@
-﻿# AETHERFORGE: RIFT LEGACY - Publish Modpack Manifest & Mods to Google Drive (Owner Tool)
-# Синхронизирует все моды и overrides_patch.zip в AetherforgeWorld/modpack/ на Google Диске,
-# чтобы все друзья обновлялись в 1 клик через Aetherforge-Update.bat!
+﻿# AETHERFORGE: RIFT LEGACY - Publish Modpack Manifest, Relay Scripts & Mods to Google Drive (Owner Tool)
+# Синхронизирует все моды, overrides_patch.zip, файлы самого Aetherforge-Relay и pack_manifest.json
+# в AetherforgeWorld/modpack/ на Google Диске, чтобы все друзья обновлялись в 1 клик через Aetherforge-Update.bat!
 param(
-    [string]$Version = "2.1.0",
+    [string]$Version = "2.2.0",
     [string]$ModsSourceDir = "",
     [string]$PatchZipPath = ""
 )
@@ -41,7 +41,7 @@ if (-not $PatchZipPath -or -not (Test-Path -LiteralPath $PatchZipPath)) {
 
 Write-Host "=== PUBLISHING AETHERFORGE v$Version TO GOOGLE DRIVE ===" -ForegroundColor Cyan
 
-# Build pack_manifest.json from resolved_mods.json (or ModsSourceDir)
+# 1. Build mods list from resolved_mods.json (or ModsSourceDir)
 $resPath = Join-Path $Scratch "resolve\resolved_mods.json"
 $manifestMods = @()
 if (Test-Path -LiteralPath $resPath) {
@@ -71,6 +71,47 @@ if (Test-Path -LiteralPath $resPath) {
     }
 }
 
+# 2. Build public relay_files list for automatic self-updating of Aetherforge-Relay!
+#    (NEVER includes secrets/, local_config.json, bin/, logs/, backups/, or *.zip!)
+$publicRelayPaths = @(
+    "Aetherforge-Host.bat",
+    "Aetherforge-Update.bat",
+    "Setup-Relay.bat",
+    "relay_host.ps1",
+    "update_modpack.ps1",
+    "setup_relay.ps1",
+    "relay_shared.json",
+    "README.md",
+    "ПРОЧИТАЙ_МЕНЯ.txt",
+    "lib/NbtSwap.cs",
+    "lib/relay_common.ps1"
+)
+
+$relayStage = Join-Path $script:LogsDir "relay_publish_stage"
+if (Test-Path -LiteralPath $relayStage) { Remove-Item -LiteralPath $relayStage -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $relayStage | Out-Null
+
+$manifestRelayFiles = @()
+foreach ($relPath in $publicRelayPaths) {
+    $srcFile = Join-Path $script:RelayRoot ($relPath.Replace("/", "\"))
+    if (-not (Test-Path -LiteralPath $srcFile)) {
+        Write-Warning "Skipping missing relay file: $relPath"
+        continue
+    }
+    $fi = Get-Item -LiteralPath $srcFile
+    $sha1 = (Get-FileHash -LiteralPath $srcFile -Algorithm SHA1).Hash.ToLower()
+    $encodedRel = (($relPath -split "/") | ForEach-Object { [System.Uri]::EscapeDataString($_) }) -join "/"
+    $manifestRelayFiles += [ordered]@{
+        path = $relPath
+        sha1 = $sha1
+        size = [int64]$fi.Length
+        url  = "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/$encodedRel"
+    }
+    $dstStage = Join-Path $relayStage ($relPath.Replace("/", "\"))
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dstStage) | Out-Null
+    Copy-Item -LiteralPath $srcFile -Destination $dstStage -Force
+}
+
 $patchSha1 = (Get-FileHash -LiteralPath $PatchZipPath -Algorithm SHA1).Hash.ToLower()
 $manifestObj = [ordered]@{
     version             = $Version
@@ -84,17 +125,19 @@ $manifestObj = [ordered]@{
         "kubejs/server_scripts/01_recipes_balance.js",
         "kubejs/server_scripts/02_loot_overhaul.js",
         "kubejs/server_scripts/03_hardcore_events.js",
-        "config/paxi/datapacks/ashfall_protocol"
+        "config/paxi/datapacks/ashfall_protocol",
+        "config/paxi/datapacks/aetherforge_chronicles/data/aetherforge/puffish_skills/categories/resonance"
     )
+    relay_files         = $manifestRelayFiles
     mods                = $manifestMods
 }
 
 $manifestPath = Join-Path $script:RelayRoot "pack_manifest.json"
 [System.IO.File]::WriteAllText($manifestPath, ($manifestObj | ConvertTo-Json -Depth 6), $script:Utf8NoBom)
-Write-Host "  Wrote $manifestPath ($($manifestMods.Count) mods, patch sha1=$($patchSha1.Substring(0,12)))" -ForegroundColor Green
+Write-Host "  Wrote $manifestPath ($($manifestMods.Count) mods, $($manifestRelayFiles.Count) relay files, patch sha1=$($patchSha1.Substring(0,12)))" -ForegroundColor Green
 
-# Sync mods/ + overrides_patch.zip + pack_manifest.json to Google Drive AetherforgeWorld/modpack/
-Write-Host "  [1/3] Syncing mods/*.jar to Google Drive (only new/changed files)..." -ForegroundColor Yellow
+# 3. Sync mods/ + relay/ + overrides_patch.zip + pack_manifest.json to Google Drive AetherforgeWorld/modpack/
+Write-Host "  [1/4] Syncing mods/*.jar to Google Drive (only new/changed files)..." -ForegroundColor Yellow
 $rc1 = Invoke-Rclone -Arguments @(
     "sync", $ModsSourceDir, "$($script:RemoteName):modpack/mods",
     "--include", "*.jar",
@@ -103,12 +146,21 @@ $rc1 = Invoke-Rclone -Arguments @(
 )
 if ($rc1 -ne 0) { throw "rclone sync mods failed ($rc1)" }
 
-Write-Host "  [2/3] Uploading overrides_patch.zip to Google Drive..." -ForegroundColor Yellow
+Write-Host "  [2/4] Syncing public Aetherforge-Relay files to Google Drive (modpack/relay/)..." -ForegroundColor Yellow
+$rcRelay = Invoke-Rclone -Arguments @(
+    "sync", $relayStage, "$($script:RemoteName):modpack/relay",
+    "--drive-skip-gdocs", "--fast-list", "--transfers", "8", "--checkers", "16",
+    "--stats", "5s", "--stats-one-line", "-v"
+)
+if ($rcRelay -ne 0) { throw "rclone sync relay files failed ($rcRelay)" }
+Remove-Item -LiteralPath $relayStage -Recurse -Force -ErrorAction SilentlyContinue
+
+Write-Host "  [3/4] Uploading overrides_patch.zip to Google Drive..." -ForegroundColor Yellow
 $rc2 = Invoke-Rclone -Arguments @("copyto", $PatchZipPath, "$($script:RemoteName):modpack/overrides_patch.zip", "--drive-skip-gdocs", "--retries", "3")
 if ($rc2 -ne 0) { throw "rclone copyto overrides_patch.zip failed ($rc2)" }
 
-Write-Host "  [3/3] Uploading pack_manifest.json to Google Drive..." -ForegroundColor Yellow
+Write-Host "  [4/4] Uploading pack_manifest.json to Google Drive..." -ForegroundColor Yellow
 $rc3 = Invoke-Rclone -Arguments @("copyto", $manifestPath, "$($script:RemoteName):modpack/pack_manifest.json", "--drive-skip-gdocs", "--retries", "3")
 if ($rc3 -ne 0) { throw "rclone copyto pack_manifest.json failed ($rc3)" }
 
-Write-Host "OK: Aetherforge v$Version published to Google Drive AetherforgeWorld/modpack/!" -ForegroundColor Green
+Write-Host "OK: Aetherforge v$Version (mods + overrides + relay_files) published to Google Drive!" -ForegroundColor Green

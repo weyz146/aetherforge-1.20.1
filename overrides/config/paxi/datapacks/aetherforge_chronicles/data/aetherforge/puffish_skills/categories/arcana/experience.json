@@ -1,0 +1,25 @@
+{
+    "experience_per_level":  {
+                                 "type":  "expression",
+                                 "data":  {
+                                              "expression":  "min(round(25 + level * 18 + level ^ 1.5), 550)"
+                                          }
+                             },
+    "sources":  [
+                    {
+                        "type":  "puffish_skills:enchant_item",
+                        "data":  {
+                                     "variables":  {
+                                                       "levels":  {
+                                                                      "operations":  [
+                                                                                         {
+                                                                                             "type":  "get_levels"
+                                                                                         }
+                                                                                     ]
+                                                                  }
+                                                   },
+                                     "experience":  "levels * 7"
+                                 }
+                    }
+                ]
+}

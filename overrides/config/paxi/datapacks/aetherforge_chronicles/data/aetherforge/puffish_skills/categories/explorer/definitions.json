@@ -1,0 +1,342 @@
+{
+    "x_root":  {
+                   "title":  "Зов Горизонта",
+                   "description":  "Дух первооткрывателя измерений: +3% к скорости бега и +4% к получаемому опыту.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:compass"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "goal"
+                                          }
+                             },
+                   "size":  1.25,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:sprinting_speed",
+                                                    "value":  0.03,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   },
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:experience",
+                                                    "value":  0.04,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "x_sprint":  {
+                     "title":  "Быстрый Шаг",
+                     "description":  "Увеличивает скорость спринта на +4%.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "minecraft:leather_boots"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "task"
+                                            }
+                               },
+                     "size":  1,
+                     "cost":  1,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:sprinting_speed",
+                                                      "value":  0.04,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "x_jump":  {
+                   "title":  "Лёгкость Ног",
+                   "description":  "Увеличивает высоту прыжка на +5%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:slime_ball"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:jump",
+                                                    "value":  0.05,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "x_mount":  {
+                    "title":  "Наездник Разломов",
+                    "description":  "Ускоряет скакунов на +8%.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:saddle"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:mount_speed",
+                                                     "value":  0.08,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "x_cap_a":  {
+                    "title":  "Крылья Странника",
+                    "description":  "Вершина мобильности: -25% к урону от падения и +8% к скорости скакунов.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:phantom_membrane"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:fall_reduction",
+                                                     "value":  0.25,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:mount_speed",
+                                                     "value":  0.08,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "x_fall":  {
+                   "title":  "Мягкое Приземление",
+                   "description":  "Снижает урон от падений на -10%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:hay_block"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:fall_reduction",
+                                                    "value":  0.1,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "x_stlth":  {
+                    "title":  "Шаг в Тени",
+                    "description":  "Снижает дальность обнаружения монстрами на +8%.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:tinted_glass"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:stealth",
+                                                     "value":  0.08,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "x_cap_b":  {
+                    "title":  "Тень Подземелий",
+                    "description":  "Вершина скрытности: +15% скрытности и +6% к общей скорости передвижения.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:spyglass"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:stealth",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.movement_speed",
+                                                     "value":  0.06,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "x_luck":  {
+                   "title":  "Чутьё Искателя",
+                   "description":  "Повышает Удачу (лут из сундуков данжей и рыбалки) на +0.5.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:emerald"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "minecraft:generic.luck",
+                                                    "value":  0.5,
+                                                    "operation":  "addition"
+                                                }
+                                   }
+                               ]
+               },
+    "x_xp":  {
+                 "title":  "Мудрость Дорог",
+                 "description":  "Увеличивает получаемый опыт Minecraft на +6%.",
+                 "icon":  {
+                              "type":  "item",
+                              "data":  {
+                                           "item":  "minecraft:experience_bottle"
+                                       }
+                          },
+                 "frame":  {
+                               "type":  "advancement",
+                               "data":  {
+                                            "frame":  "task"
+                                        }
+                           },
+                 "size":  1,
+                 "cost":  1,
+                 "rewards":  [
+                                 {
+                                     "type":  "puffish_skills:attribute",
+                                     "data":  {
+                                                  "attribute":  "puffish_attributes:experience",
+                                                  "value":  0.06,
+                                                  "operation":  "multiply_base"
+                                              }
+                                 }
+                             ]
+             },
+    "x_cap_c":  {
+                    "title":  "Благословение Фортуны",
+                    "description":  "Вершина охотника за реликвиями: +1.0 к Удаче и +10% к опыту!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:heart_of_the_sea"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.luck",
+                                                     "value":  1,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:experience",
+                                                     "value":  0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                }
+}

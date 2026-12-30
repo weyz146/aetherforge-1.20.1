@@ -1,0 +1,342 @@
+{
+    "h_root":  {
+                   "title":  "Тепло Убежища",
+                   "description":  "Сила сытного стола и алхимии: +1.0 HP (+0.5 сердца) и +6% к скорости еды/зелий.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "farmersdelight:cooking_pot"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "goal"
+                                          }
+                             },
+                   "size":  1.25,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "minecraft:generic.max_health",
+                                                    "value":  1,
+                                                    "operation":  "addition"
+                                                }
+                                   },
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:consuming_speed",
+                                                    "value":  0.06,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "h_eat":  {
+                  "title":  "Быстрый Глоток",
+                  "description":  "Ускоряет употребление еды и зелий в бою на +8%.",
+                  "icon":  {
+                               "type":  "item",
+                               "data":  {
+                                            "item":  "minecraft:honey_bottle"
+                                        }
+                           },
+                  "frame":  {
+                                "type":  "advancement",
+                                "data":  {
+                                             "frame":  "task"
+                                         }
+                            },
+                  "size":  1,
+                  "cost":  1,
+                  "rewards":  [
+                                  {
+                                      "type":  "puffish_skills:attribute",
+                                      "data":  {
+                                                   "attribute":  "puffish_attributes:consuming_speed",
+                                                   "value":  0.08,
+                                                   "operation":  "multiply_base"
+                                               }
+                                  }
+                              ]
+              },
+    "h_heal":  {
+                   "title":  "Целительный Отвар",
+                   "description":  "Усиливает всё получаемое лечение на +5%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:glistering_melon_slice"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:healing",
+                                                    "value":  0.05,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "h_cap_a":  {
+                    "title":  "Пир Архитектора",
+                    "description":  "Вершина кулинарии: +2.0 HP (+1 сердце) и +10% к эффективности лечения!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:golden_apple"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.max_health",
+                                                     "value":  2,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:healing",
+                                                     "value":  0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "h_hp":  {
+                 "title":  "Крепкое Здоровье",
+                 "description":  "Добавляет +1.0 HP (+0.5 сердца).",
+                 "icon":  {
+                              "type":  "item",
+                              "data":  {
+                                           "item":  "minecraft:apple"
+                                       }
+                          },
+                 "frame":  {
+                               "type":  "advancement",
+                               "data":  {
+                                            "frame":  "task"
+                                        }
+                           },
+                 "size":  1,
+                 "cost":  1,
+                 "rewards":  [
+                                 {
+                                     "type":  "puffish_skills:attribute",
+                                     "data":  {
+                                                  "attribute":  "minecraft:generic.max_health",
+                                                  "value":  1,
+                                                  "operation":  "addition"
+                                              }
+                                 }
+                             ]
+             },
+    "h_regen":  {
+                    "title":  "Восстановление Сил",
+                    "description":  "Ускоряет естественную регенерацию здоровья на +8%.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:golden_carrot"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:natural_regeneration",
+                                                     "value":  0.08,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "h_cap_b":  {
+                    "title":  "Сердце Феникса",
+                    "description":  "Вершина живучести: +2.0 HP (+1 сердце) и +12% к естественной регенерации.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:totem_of_undying"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.max_health",
+                                                     "value":  2,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:natural_regeneration",
+                                                     "value":  0.12,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "h_tdmg":  {
+                   "title":  "Зов Спутника",
+                   "description":  "Усиливает урон приручённых питомцев на +10%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:bone"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:tamed_damage",
+                                                    "value":  0.1,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "h_tres":  {
+                   "title":  "Защита Спутника",
+                   "description":  "Увеличивает стойкость приручённых питомцев на +8%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:iron_horse_armor"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:tamed_resistance",
+                                                    "value":  0.08,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "h_refl":  {
+                   "title":  "Шипы Стража",
+                   "description":  "Отражает +3% полученного урона обратно атакующему.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:cactus"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:damage_reflection",
+                                                    "value":  0.03,
+                                                    "operation":  "addition"
+                                                }
+                                   }
+                               ]
+               },
+    "h_cap_c":  {
+                    "title":  "Узы Хранителя",
+                    "description":  "Вершина стража очага: +6% отражения урона и +15% к урону спутников.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:enchanted_golden_apple"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:damage_reflection",
+                                                     "value":  0.06,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:tamed_damage",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                }
+}

@@ -1,0 +1,116 @@
+{
+    "root":  {
+                 "definition":  "m_root",
+                 "x":  0,
+                 "y":  0,
+                 "root":  true
+             },
+    "a1":  {
+               "definition":  "m_spow",
+               "x":  -1.6,
+               "y":  -1,
+               "root":  false
+           },
+    "a2":  {
+               "definition":  "m_spow",
+               "x":  -3.2,
+               "y":  -1.6,
+               "root":  false
+           },
+    "a3":  {
+               "definition":  "m_spow",
+               "x":  -4.8,
+               "y":  -2.2,
+               "root":  false
+           },
+    "a4":  {
+               "definition":  "m_mdmg",
+               "x":  -3,
+               "y":  -3.2,
+               "root":  false
+           },
+    "a5":  {
+               "definition":  "m_mdmg",
+               "x":  -4.6,
+               "y":  -3.8,
+               "root":  false
+           },
+    "a_cap":  {
+                  "definition":  "m_cap_a",
+                  "x":  -6.4,
+                  "y":  -3.4,
+                  "root":  false
+              },
+    "b1":  {
+               "definition":  "m_mana",
+               "x":  1.6,
+               "y":  -1,
+               "root":  false
+           },
+    "b2":  {
+               "definition":  "m_regen",
+               "x":  3.2,
+               "y":  -1.6,
+               "root":  false
+           },
+    "b3":  {
+               "definition":  "m_cast",
+               "x":  4.8,
+               "y":  -2.2,
+               "root":  false
+           },
+    "b4":  {
+               "definition":  "m_mana",
+               "x":  3,
+               "y":  -3.2,
+               "root":  false
+           },
+    "b5":  {
+               "definition":  "m_regen",
+               "x":  4.6,
+               "y":  -3.8,
+               "root":  false
+           },
+    "b_cap":  {
+                  "definition":  "m_cap_b",
+                  "x":  6.4,
+                  "y":  -3.4,
+                  "root":  false
+              },
+    "c1":  {
+               "definition":  "m_sres",
+               "x":  0,
+               "y":  1.7,
+               "root":  false
+           },
+    "c2":  {
+               "definition":  "m_mres",
+               "x":  -1.5,
+               "y":  2.9,
+               "root":  false
+           },
+    "c3":  {
+               "definition":  "m_sum",
+               "x":  1.5,
+               "y":  2.9,
+               "root":  false
+           },
+    "c4":  {
+               "definition":  "m_sres",
+               "x":  -1.5,
+               "y":  4.4,
+               "root":  false
+           },
+    "c5":  {
+               "definition":  "m_mres",
+               "x":  1.5,
+               "y":  4.4,
+               "root":  false
+           },
+    "c_cap":  {
+                  "definition":  "m_cap_c",
+                  "x":  0,
+                  "y":  5.7,
+                  "root":  false
+              }
+}

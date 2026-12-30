@@ -1,0 +1,362 @@
+{
+    "e_root":  {
+                   "title":  "Глаз Конструктора",
+                   "description":  "Мастерство строителя и механика: +0.5 дальности рук и +4% скорости копки.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "create:wrench"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "goal"
+                                          }
+                             },
+                   "size":  1.25,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "forge:block_reach",
+                                                    "value":  0.5,
+                                                    "operation":  "addition"
+                                                }
+                                   },
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:mining_speed",
+                                                    "value":  0.04,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "e_pick":  {
+                   "title":  "Точный Удар Кирки",
+                   "description":  "Ускоряет работу киркой на +6%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:diamond_pickaxe"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:pickaxe_speed",
+                                                    "value":  0.06,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "e_mine":  {
+                   "title":  "Кинетический Бур",
+                   "description":  "Ускоряет добычу всех блоков на +5%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:iron_pickaxe"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:mining_speed",
+                                                    "value":  0.05,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "e_axe":  {
+                  "title":  "Лесоруб-Механик",
+                  "description":  "Ускоряет рубку топором на +9%.",
+                  "icon":  {
+                               "type":  "item",
+                               "data":  {
+                                            "item":  "minecraft:diamond_axe"
+                                        }
+                           },
+                  "frame":  {
+                                "type":  "advancement",
+                                "data":  {
+                                             "frame":  "task"
+                                         }
+                            },
+                  "size":  1,
+                  "cost":  1,
+                  "rewards":  [
+                                  {
+                                      "type":  "puffish_skills:attribute",
+                                      "data":  {
+                                                   "attribute":  "puffish_attributes:axe_speed",
+                                                   "value":  0.09,
+                                                   "operation":  "multiply_base"
+                                               }
+                                  }
+                              ]
+              },
+    "e_cap_a":  {
+                    "title":  "Жила Эфирия",
+                    "description":  "Вершина добычи: дарует +1.0 дополнительной Удачи при добыче руд и кристаллов!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:diamond"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:fortune",
+                                                     "value":  1,
+                                                     "operation":  "addition"
+                                                 }
+                                    }
+                                ]
+                },
+    "e_reach":  {
+                    "title":  "Телескопическая Рука",
+                    "description":  "Увеличивает дальность взаимодействия с блоками на +0.5 (идеально для Create и AE2!).",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "create:extendo_grip"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "task"
+                                           }
+                              },
+                    "size":  1,
+                    "cost":  1,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "forge:block_reach",
+                                                     "value":  0.5,
+                                                     "operation":  "addition"
+                                                 }
+                                    }
+                                ]
+                },
+    "e_repair":  {
+                     "title":  "Экономия Наковальни",
+                     "description":  "Снижает стоимость починки и совмещения на наковальне на -6%.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "minecraft:anvil"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "task"
+                                            }
+                               },
+                     "size":  1,
+                     "cost":  1,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:repair_cost",
+                                                      "value":  -0.06,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "e_cap_b":  {
+                    "title":  "Инженерный Гений",
+                    "description":  "Вершина ремесла: +0.5 дальности рук и -10% к затратам наковальни.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "create:precision_mechanism"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "forge:block_reach",
+                                                     "value":  0.5,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:repair_cost",
+                                                     "value":  -0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "e_rng":  {
+                  "title":  "Пристрелка",
+                  "description":  "Увеличивает урон луков, арбалетов и снарядов на +4%.",
+                  "icon":  {
+                               "type":  "item",
+                               "data":  {
+                                            "item":  "minecraft:bow"
+                                        }
+                           },
+                  "frame":  {
+                                "type":  "advancement",
+                                "data":  {
+                                             "frame":  "task"
+                                         }
+                            },
+                  "size":  1,
+                  "cost":  1,
+                  "rewards":  [
+                                  {
+                                      "type":  "puffish_skills:attribute",
+                                      "data":  {
+                                                   "attribute":  "puffish_attributes:ranged_damage",
+                                                   "value":  0.04,
+                                                   "operation":  "multiply_base"
+                                               }
+                                  }
+                              ]
+              },
+    "e_bvel":  {
+                   "title":  "Натянутая Тетива",
+                   "description":  "Увеличивает скорость стрел из лука на +8%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:arrow"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:bow_projectile_speed",
+                                                    "value":  0.08,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "e_cvel":  {
+                   "title":  "Усиленный Арбалет",
+                   "description":  "Увеличивает скорость болтов арбалета на +8%.",
+                   "icon":  {
+                                "type":  "item",
+                                "data":  {
+                                             "item":  "minecraft:crossbow"
+                                         }
+                            },
+                   "frame":  {
+                                 "type":  "advancement",
+                                 "data":  {
+                                              "frame":  "task"
+                                          }
+                             },
+                   "size":  1,
+                   "cost":  1,
+                   "rewards":  [
+                                   {
+                                       "type":  "puffish_skills:attribute",
+                                       "data":  {
+                                                    "attribute":  "puffish_attributes:crossbow_projectile_speed",
+                                                    "value":  0.08,
+                                                    "operation":  "multiply_base"
+                                                }
+                                   }
+                               ]
+               },
+    "e_cap_c":  {
+                    "title":  "Баллистика Разлома",
+                    "description":  "Вершина стрельбы: +6% урона дальнего боя и +10% пробития защиты от снарядов.",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "minecraft:spectral_arrow"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.35,
+                    "cost":  2,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:ranged_damage",
+                                                     "value":  0.06,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:ranged_resistance_shred",
+                                                     "value":  0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                }
+}

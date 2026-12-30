@@ -1,0 +1,38 @@
+{
+    "experience_per_level":  {
+                                 "type":  "expression",
+                                 "data":  {
+                                              "expression":  "min(round(25 + level * 16 + level ^ 1.45), 500)"
+                                          }
+                             },
+    "sources":  [
+                    {
+                        "type":  "puffish_skills:fish_item",
+                        "data":  {
+                                     "experience":  "14"
+                                 }
+                    },
+                    {
+                        "type":  "puffish_skills:kill_entity",
+                        "data":  {
+                                     "variables":  {
+                                                       "max_health":  {
+                                                                          "operations":  [
+                                                                                             {
+                                                                                                 "type":  "get_killed_living_entity"
+                                                                                             },
+                                                                                             {
+                                                                                                 "type":  "get_max_health"
+                                                                                             }
+                                                                                         ]
+                                                                      }
+                                                   },
+                                     "experience":  "max_health / 30",
+                                     "anti_farming":  {
+                                                          "limit_per_chunk":  12,
+                                                          "reset_after_seconds":  300
+                                                      }
+                                 }
+                    }
+                ]
+}

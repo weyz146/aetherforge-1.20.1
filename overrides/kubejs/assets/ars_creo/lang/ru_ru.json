@@ -1,0 +1,16 @@
+{
+  "block.ars_creo.starbuncle_wheel": "Колесо звёздного карбункула",
+  "ars_creo.page.starbuncle_wheel": "Вырабатывает энергию вращения для Create. Установка золотого блока перед колесом увеличивает число оборотов в минуту.",
+  "ars_creo.page.behaviors": "Ars Creo добавляет особые свойства блокам из Ars Nouveau при работе в составе механизмов, включая турели заклинаний и сосуды источника. Обычная турель заклинаний — применяет заклинание на механизме при взаимодействии. Турель с таймером — применяет заклинание с заданным интервалом. Зачарованная турель заклинаний — применяет заклинание на каждом новом пройденном блоке. Сосуд источника — может использоваться турелями на механизме.",
+  "itemGroup.ars_creo.general": "Ars Creo",
+  "ars_creo.display_source.turret.not_enough_space": "Недостаточно места ",
+  "ars_creo.display_source.turret.for_turret_status": "для статуса турели",
+  "ars_creo.display_source.turret.no_spell": "Заклинание не задано.",
+  "ars_creo.display_source.turret.spell_name": "Заклинание: %s",
+  "ars_creo.display_source.turret.spell": "%s",
+  "ars_creo.display_source.turret_target": "Турель заклинаний",
+  "ars_creo.display_source.source_count": "Источник: %s",
+  "ars_creo.display_source.for_source_status": "для статуса источника",
+  "ars_creo.display_source.source_jar": "Количество источника",
+  "ars_creo.display_source.turret": "Заклинание"
+}

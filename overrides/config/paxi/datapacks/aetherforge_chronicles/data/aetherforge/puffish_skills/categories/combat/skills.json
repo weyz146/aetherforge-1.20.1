@@ -1,0 +1,116 @@
+{
+    "root":  {
+                 "definition":  "c_root",
+                 "x":  0,
+                 "y":  0,
+                 "root":  true
+             },
+    "a1":  {
+               "definition":  "c_melee",
+               "x":  -1.6,
+               "y":  -1,
+               "root":  false
+           },
+    "a2":  {
+               "definition":  "c_melee",
+               "x":  -3.2,
+               "y":  -1.6,
+               "root":  false
+           },
+    "a3":  {
+               "definition":  "c_shred",
+               "x":  -4.8,
+               "y":  -2.2,
+               "root":  false
+           },
+    "a4":  {
+               "definition":  "c_aspd",
+               "x":  -3,
+               "y":  -3.2,
+               "root":  false
+           },
+    "a5":  {
+               "definition":  "c_aspd",
+               "x":  -4.6,
+               "y":  -3.8,
+               "root":  false
+           },
+    "a_cap":  {
+                  "definition":  "c_cap_a",
+                  "x":  -6.4,
+                  "y":  -3.4,
+                  "root":  false
+              },
+    "b1":  {
+               "definition":  "c_rchg",
+               "x":  1.6,
+               "y":  -1,
+               "root":  false
+           },
+    "b2":  {
+               "definition":  "c_rchg",
+               "x":  3.2,
+               "y":  -1.6,
+               "root":  false
+           },
+    "b3":  {
+               "definition":  "c_rdist",
+               "x":  4.8,
+               "y":  -2.2,
+               "root":  false
+           },
+    "b4":  {
+               "definition":  "c_rdist",
+               "x":  3,
+               "y":  -3.2,
+               "root":  false
+           },
+    "b5":  {
+               "definition":  "c_rchg",
+               "x":  4.6,
+               "y":  -3.8,
+               "root":  false
+           },
+    "b_cap":  {
+                  "definition":  "c_cap_b",
+                  "x":  6.4,
+                  "y":  -3.4,
+                  "root":  false
+              },
+    "c1":  {
+               "definition":  "c_armor",
+               "x":  0,
+               "y":  1.7,
+               "root":  false
+           },
+    "c2":  {
+               "definition":  "c_kb",
+               "x":  -1.5,
+               "y":  2.9,
+               "root":  false
+           },
+    "c3":  {
+               "definition":  "c_res",
+               "x":  1.5,
+               "y":  2.9,
+               "root":  false
+           },
+    "c4":  {
+               "definition":  "c_armor",
+               "x":  -1.5,
+               "y":  4.4,
+               "root":  false
+           },
+    "c5":  {
+               "definition":  "c_res",
+               "x":  1.5,
+               "y":  4.4,
+               "root":  false
+           },
+    "c_cap":  {
+                  "definition":  "c_cap_c",
+                  "x":  0,
+                  "y":  5.7,
+                  "root":  false
+              }
+}

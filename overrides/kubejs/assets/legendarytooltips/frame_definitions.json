@@ -1,0 +1,72 @@
+{
+  "definitions": [
+    {
+      "index": 11,
+      "startColor": "#E9D5FF",
+      "endColor": "#7C3AED",
+      "bgStartColor": "#F0141026",
+      "bgEndColor": "#F00B0816",
+      "priority": 100,
+      "selectors": [
+        "kubejs:aetherforge_heart",
+        "kubejs:singularity_crown",
+        "kubejs:eternal_architect_badge",
+        "kubejs:chrono_core",
+        "kubejs:quantum_matrix"
+      ]
+    },
+    {
+      "index": 6,
+      "startColor": "#C4B5FD",
+      "endColor": "#5B46A8",
+      "bgStartColor": "#F0161229",
+      "bgEndColor": "#F00D0A1A",
+      "priority": 90,
+      "selectors": [
+        "kubejs:aetherphone",
+        "kubejs:seal_resonance",
+        "kubejs:seal_abyssal",
+        "kubejs:seal_solar",
+        "kubejs:seal_rift",
+        "kubejs:sphere_kinetics",
+        "kubejs:sphere_arcana",
+        "kubejs:sphere_thermodynamics",
+        "kubejs:sphere_data",
+        "kubejs:sphere_atom",
+        "kubejs:sphere_ancients",
+        "kubejs:talent_reset_scroll",
+        "kubejs:expedition_crest",
+        "kubejs:archivist_seal_proof",
+        "kubejs:seed_datapad"
+      ]
+    },
+    {
+      "index": 3,
+      "startColor": "#A78BFA",
+      "endColor": "#473B75",
+      "bgStartColor": "#F0151224",
+      "bgEndColor": "#F00C0A16",
+      "priority": 70,
+      "selectors": [
+        "@irons_spellbooks",
+        "@cataclysm_spellbooks",
+        "@ars_nouveau",
+        "@botania"
+      ]
+    },
+    {
+      "index": 9,
+      "startColor": "#F5D08A",
+      "endColor": "#8C5A2B",
+      "bgStartColor": "#F0191426",
+      "bgEndColor": "#F00E0A17",
+      "priority": 80,
+      "selectors": [
+        "@cataclysm",
+        "@simplyswords",
+        "@relics",
+        "@artifacts"
+      ]
+    }
+  ]
+}

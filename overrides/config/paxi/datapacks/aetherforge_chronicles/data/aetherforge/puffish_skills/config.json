@@ -1,6 +1,10 @@
 {
     "version":  3,
     "categories":  [
-                       "resonance"
+                       "combat",
+                       "arcana",
+                       "engineering",
+                       "explorer",
+                       "hearth"
                    ]
 }

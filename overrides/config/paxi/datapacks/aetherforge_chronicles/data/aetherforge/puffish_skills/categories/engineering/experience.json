@@ -1,0 +1,50 @@
+{
+    "experience_per_level":  {
+                                 "type":  "expression",
+                                 "data":  {
+                                              "expression":  "min(round(25 + level * 18 + level ^ 1.5), 550)"
+                                          }
+                             },
+    "sources":  [
+                    {
+                        "type":  "puffish_skills:mine_block",
+                        "data":  {
+                                     "variables":  {
+                                                       "silk_touch":  {
+                                                                          "operations":  [
+                                                                                             {
+                                                                                                 "type":  "get_tool_item_stack"
+                                                                                             },
+                                                                                             {
+                                                                                                 "type":  "puffish_skills:test",
+                                                                                                 "data":  {
+                                                                                                              "nbt":  "{Enchantments:[{id:\"minecraft:silk_touch\"}]}"
+                                                                                                          }
+                                                                                             }
+                                                                                         ]
+                                                                      },
+                                                       "is_ore":  {
+                                                                      "operations":  [
+                                                                                         {
+                                                                                             "type":  "get_mined_block_state"
+                                                                                         },
+                                                                                         {
+                                                                                             "type":  "puffish_skills:test",
+                                                                                             "data":  {
+                                                                                                          "block":  "#forge:ores"
+                                                                                                      }
+                                                                                         }
+                                                                                     ]
+                                                                  }
+                                                   },
+                                     "experience":  "if(silk_touch, 0, if(is_ore, 8, 0))"
+                                 }
+                    },
+                    {
+                        "type":  "puffish_skills:smelt_item",
+                        "data":  {
+                                     "experience":  "2"
+                                 }
+                    }
+                ]
+}

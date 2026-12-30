@@ -2,18 +2,11 @@
 // AETHERFORGE: RIFT LEGACY - Save-Safe World & Story Migration Engine
 // ============================================================================
 // Позволяет обновлять сборку (новые главы сюжета, побочные хроники, квесты,
-// Кодекс, баланс и рецепты) ПРЯМО В СУЩЕСТВУЮЩЕМ МИРЕ без вайпа и потери прогресса!
-//
-// Как добавлять новые обновления (например, v2.1 = schema 210):
-//   1. Поднять AF_SCHEMA_VERSION (200 -> 210)
-//   2. Добавить блок `if (prevVer < 210) { ... }` для выдачи новых предметов /
-//      синхронизации тегов / запуска новых сюжетных вех для тех, кто уже перерос Акт!
+// Кодекс, баланс, UI и 5 Сфер Развития) ПРЯМО В СУЩЕСТВУЮЩЕМ МИРЕ без вайпа!
 
-let AF_SCHEMA_VERSION = 210
-let AF_SCHEMA_LABEL = 'v2.1.0 — Боевой Резонанс и Оптимизация'
+let AF_SCHEMA_VERSION = 220
+let AF_SCHEMA_LABEL = 'v2.2.0 — Гармония Формы и Духа'
 
-// Синхронизация тегов игрока из persistentData -> vanilla tags (чтобы visibility_command
-// в новых/обновлённых VNDialog-сценах всегда видел прошлый прогресс после обновления!)
 let AF_SYNC_STORY_TAGS = [
   'af_seen_d01', 'af_seen_d02', 'af_seen_d03', 'af_seen_d04', 'af_seen_d06',
   'af_seen_d07', 'af_seen_d08', 'af_seen_d09', 'af_seen_d10', 'af_seen_d11',
@@ -47,23 +40,26 @@ PlayerEvents.loggedIn(event => {
     player.tell(Text.of('§8========================================================'))
     player.tell(Text.of(`§a✦ [ОБНОВЛЕНИЕ МИРА] §fСборка обновлена до §e${AF_SCHEMA_LABEL}`))
     player.tell(Text.of('§7• Весь прогресс квестов, постройки, инвентарь и сюжетные выборы §aсохранены§7!'))
-    if (prevVer < 210) {
-      player.tell(Text.of('§d• Новинки v2.1: §fПерекат (§eLeft Alt§f), Парирование щитом, §dДрево Талантов (§eU§d)§f, 3D-пинги (§eСКМ§f), Компас биомов/данжей, Трансмог, Манекен DPS и Cataclysm Spellbooks!'))
-      // Ретроактивно начисляем очки талантов за уже побеждённых боссов в мире!
+
+    if (prevVer < 220 && !pdata.getBoolean('af_v220_5spheres_migrated')) {
+      player.tell(Text.of('§d• Новинки v2.2: §fЕдиный интерфейс «Мистическая Аркана» (Minecraft + AE2 + JEI + Heracles + Jade + рюкзаки), чёткий пиксельный кириллический шрифт, §aполная русская локализация §fи §e5 Сфер Развития персонажа (клавиша U)§f!'))
       let srvMig = player.server
       if (srvMig) {
+        // Стартовый подарок + честная компенсация за переход со старого древа resonance на 5 отдельных сфер!
         let rawBosses = srvMig.persistentData.getString('af_slain_bosses')
-        if (rawBosses && rawBosses.length > 0 && !pdata.getBoolean('af_v210_boss_points_synced')) {
-          let bossCount = rawBosses.split(',').length
-          let bonusPts = Math.min(bossCount, 20)
-          if (bonusPts > 0) {
-            srvMig.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:resonance ${bonusPts}`)
-            player.tell(Text.of(`§e★ [РЕЗОНАНС] §fНачислено §a+${bonusPts} очков талантов §fза уже побеждённых боссов мира! Откройте древо клавишей §eU§f.`))
-          }
-          pdata.putBoolean('af_v210_boss_points_synced', true)
-        }
+        let bossCount = (rawBosses && rawBosses.length > 0) ? rawBosses.split(',').length : 0
+        let combatPts = Math.min(2 + bossCount, 12)
+        let arcanaPts = Math.min(1 + Math.floor(bossCount / 2), 8)
+        srvMig.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:combat ${combatPts}`)
+        srvMig.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:arcana ${arcanaPts}`)
+        srvMig.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:engineering 2`)
+        srvMig.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:explorer 2`)
+        srvMig.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:hearth 2`)
+        player.tell(Text.of(`§e★ [5 СФЕР РАЗВИТИЯ] §fНачислены очки миграции: §c+${combatPts} Боевое§f, §d+${arcanaPts} Аркана§f, §6+2 Инженерия§f, §b+2 Путешествия§f, §e+2 Очаг§f! Откройте меню §eU§f.`))
       }
+      pdata.putBoolean('af_v220_5spheres_migrated', true)
     }
+
     player.tell(Text.of('§8========================================================'))
   }
 

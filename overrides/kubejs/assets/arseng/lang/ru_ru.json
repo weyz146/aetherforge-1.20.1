@@ -1,0 +1,23 @@
+{
+  "arseng.page.source_acceptor": "МЭ преобразователь источника преобразует Источник в энергию AE. Подключите его к МЭ-сети и подайте Источник с помощью реле, чтобы запитать саму сеть исключительно за счёт Источника.",
+  "arseng.page.source_acceptor_description": "Преобразователь источника существует как в виде цельного блока, так и в виде кабельной части.",
+  "arseng.page.source_cell_housing": "МЭ ячейки источника можно создать с помощью корпуса МЭ ячейки источника. Они позволяют хранить объём Источника, равный множеству сосудов, прямо внутри МЭ-системы Applied Energistics 2.",
+  "block.arseng.me_source_jar": "МЭ сосуд источника",
+  "block.arseng.source_acceptor": "МЭ преобразователь источника",
+  "item.arseng.cable_source_acceptor": "МЭ приёмник источника",
+  "item.arseng.creative_source_cell": "Творческая МЭ ячейка источника",
+  "item.arseng.portable_source_cell_16k": "Переносная ячейка источника на 16к",
+  "item.arseng.portable_source_cell_1k": "Переносная ячейка источника на 1к",
+  "item.arseng.portable_source_cell_256k": "Переносная ячейка источника на 256к",
+  "item.arseng.portable_source_cell_4k": "Переносная ячейка источника на 4к",
+  "item.arseng.portable_source_cell_64k": "Переносная ячейка источника на 64к",
+  "item.arseng.source_cell_housing": "Корпус МЭ ячейки источника",
+  "item.arseng.source_p2p_tunnel": "МЭ P2P-туннель источника",
+  "item.arseng.source_storage_cell_16k": "МЭ ячейка хранения источника на 16к",
+  "item.arseng.source_storage_cell_1k": "МЭ ячейка хранения источника на 1к",
+  "item.arseng.source_storage_cell_256k": "МЭ ячейка хранения источника на 256к",
+  "item.arseng.source_storage_cell_4k": "МЭ ячейка хранения источника на 4к",
+  "item.arseng.source_storage_cell_64k": "МЭ ячейка хранения источника на 64к",
+  "item.arseng.spell_p2p_tunnel": "МЭ P2P-туннель заклинаний",
+  "itemGroup.arseng": "Ars Énergistique"
+}

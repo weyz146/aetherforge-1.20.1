@@ -1,13 +1,17 @@
 // ============================================================================
-// AETHERFORGE: RIFT LEGACY v2.1 - Co-op Boss Combat Scaling, Enrage Phases,
-//                                 Skill Tree Rewards & Talent Respec Scroll
+// AETHERFORGE: RIFT LEGACY v2.2 - Co-op Boss Combat Scaling, Enrage Phases,
+//                                 5-Sphere Skill Progression & Talent Respec
 // ============================================================================
-// Балансирует боссов под Combat Roll + Shield Expansion + Древо Резонанса + кооп!
+// Балансирует боссов под Combat Roll + Shield Expansion + 5 Сфер Развития + кооп!
 // • Акт I в соло остаётся дружелюбным (никакого душного хардкора на спавне!)
 // • При 2+ игроках рядом (56 бл.) босс масштабируется (+45% HP, +8% урон, анти-станлок)
-// • На 45% HP у боссов Актов II-VI в коопе включается телеграфируемая Фаза Ярости!
-// • За победу над боссом вся команда получает очки Древа Талантов (+1 / +2)!
-// • ПКМ по kubejs:talent_reset_scroll сбрасывает вложенные таланты (очки сохраняются!).
+// • На 45% HP у великих боссов в коопе включается телеграфируемая Фаза Ярости!
+// • За победу над боссом команда получает очки в 5 Сфер Развития (U)!
+// • Кросс-модовые XP-триггеры для всех 5 сфер (магия, инженерия, путешествия, очаг)
+//   с анти-спам лимитами, чтобы нельзя было абузить крафтом палок!
+// • ПКМ по kubejs:talent_reset_scroll сбрасывает ВСЕ 5 сфер с полным возвратом очков!
+
+let AF_SKILL_SPHERES = ['combat', 'arcana', 'engineering', 'explorer', 'hearth']
 
 let AF_MAJOR_BOSSES = {
   'cataclysm:netherite_monstrosity': 'Незеритовое Чудовище',
@@ -70,6 +74,20 @@ function getNearbySurvivalPlayers(entity, radius) {
   return out
 }
 
+// Безопасная выдача опыта в сферу с анти-спам кулдауном (сек) на категорию
+function grantSphereXpCapped(player, sphere, xpAmount, cooldownSec) {
+  if (!player || player.level.isClientSide() || player.isCreative() || player.isSpectator()) return
+  let srv = player.server
+  if (!srv) return
+  let pdata = player.persistentData
+  let nowSec = Math.floor(Date.now() / 1000)
+  let cdKey = 'af_xpcd_' + sphere
+  let nextAllowed = Number(pdata.getLong(cdKey))
+  if (nowSec < nextAllowed) return
+  pdata.putLong(cdKey, nowSec + cooldownSec)
+  srv.runCommandSilent(`puffish_skills experience add ${player.username} aetherforge:${sphere} ${xpAmount}`)
+}
+
 // 1. Адаптивное масштабирование боссов при начале боя + Фаза Ярости на 45% HP!
 EntityEvents.hurt(event => {
   let entity = event.entity
@@ -84,7 +102,6 @@ EntityEvents.hurt(event => {
   let nearby = getNearbySurvivalPlayers(entity, 56)
   let partySize = Math.max(1, nearby.length)
 
-  // А) Однократное масштабирование при вступлении в бой
   if (!edata.getBoolean('af_boss_scaled_v21')) {
     edata.putBoolean('af_boss_scaled_v21', true)
     edata.putInt('af_boss_party_size', partySize)
@@ -99,7 +116,6 @@ EntityEvents.hurt(event => {
       dmgMult = 1.0 + Math.min(extra * 0.08, 0.32)
       kbBonus = Math.min(extra * 0.15, 0.6)
     } else if (isMajor) {
-      // В соло у великих боссов Актов III-VI лёгкая компенсация +15% HP под перекаты и таланты
       hpMult = 1.15
     }
 
@@ -139,7 +155,6 @@ EntityEvents.hurt(event => {
     return
   }
 
-  // Б) Фаза Ярости на <45% HP (у великих боссов в коопе — телеграфируемый пик боя!)
   if (isMajor && !edata.getBoolean('af_boss_enraged_v21') && edata.getInt('af_boss_party_size') >= 2) {
     let ratio = entity.health / Math.max(1, entity.maxHealth)
     if (ratio > 0.02 && ratio <= 0.45) {
@@ -158,7 +173,7 @@ EntityEvents.hurt(event => {
   }
 })
 
-// 2. Награда очками Древа Резонанса за победу над боссами всей команде рядом!
+// 2. Награда очками 5 Сфер Развития за победу над боссами всей команде рядом!
 EntityEvents.death(event => {
   let entity = event.entity
   if (!entity || entity.level.isClientSide()) return
@@ -171,38 +186,111 @@ EntityEvents.death(event => {
   if (!srv) return
 
   let isMajor = Boolean(AF_MAJOR_BOSSES[eid])
-  let pts = isMajor ? 2 : 1
   let nearby = getNearbySurvivalPlayers(entity, 56)
   let killer = event.source.player
   if (killer && nearby.indexOf(killer) === -1) nearby.push(killer)
 
   nearby.forEach(p => {
     let pdata = p.persistentData
-    let killKey = 'af_skill_boss_' + eid.replace(':', '_')
+    let killKey = 'af_skill_boss_v22_' + eid.replace(':', '_')
     let alreadyRewarded = pdata.getBoolean(killKey)
     if (!alreadyRewarded) {
       pdata.putBoolean(killKey, true)
-      srv.runCommandSilent(`puffish_skills points add ${p.username} aetherforge:resonance ${pts}`)
-      p.tell(Text.of(`§d✦ [ДРЕВО РЕЗОНАНСА] §fПобеда над §e${bossName}§f принесла вам §a+${pts} ${pts === 1 ? 'очко' : 'очка'} талантов§f! Нажмите §eU§f.`))
+      srv.runCommandSilent(`puffish_skills points add ${p.username} aetherforge:combat 1`)
+      if (isMajor) {
+        srv.runCommandSilent(`puffish_skills points add ${p.username} aetherforge:arcana 1`)
+        srv.runCommandSilent(`puffish_skills experience add ${p.username} aetherforge:explorer 45`)
+        p.tell(Text.of(`§d✦ [СФЕРЫ РАЗВИТИЯ] §fПобеда над §e${bossName}§f принесла: §c+1 Боевое§f, §d+1 Аркана §fи §b+45 XP Путешествий§f! Нажмите §eU§f.`))
+      } else {
+        srv.runCommandSilent(`puffish_skills experience add ${p.username} aetherforge:explorer 30`)
+        p.tell(Text.of(`§d✦ [СФЕРЫ РАЗВИТИЯ] §fПобеда над §e${bossName}§f принесла: §c+1 Боевое Мастерство §fи §b+30 XP Путешествий§f! Нажмите §eU§f.`))
+      }
       srv.runCommandSilent(`playsound minecraft:ui.toast.challenge_complete player ${p.username} ${p.x} ${p.y} ${p.z} 0.65 1.15`)
     } else {
-      // Повторные киллы босса дают приятный буст опыта в Древо Талантов (без бесконечного фарма очков)
-      let xpAdd = isMajor ? 80 : 40
-      srv.runCommandSilent(`puffish_skills experience add ${p.username} aetherforge:resonance ${xpAdd}`)
-      p.tell(Text.of(`§d✦ [ДРЕВО РЕЗОНАНСА] §7Повторная победа над ${bossName}: §a+${xpAdd} опыта талантов§7.`))
+      let xpAdd = isMajor ? 70 : 35
+      srv.runCommandSilent(`puffish_skills experience add ${p.username} aetherforge:combat ${xpAdd}`)
+      if (isMajor) {
+        srv.runCommandSilent(`puffish_skills experience add ${p.username} aetherforge:arcana 40`)
+      }
+      p.tell(Text.of(`§d✦ [СФЕРЫ РАЗВИТИЯ] §7Повторная победа над ${bossName}: §a+${xpAdd} боевого опыта§7.`))
     }
   })
 })
 
-// 3. «Второе дыхание» в бою: при спасении от гибели / поднятии друга через PlayerRevive
-// (когда у игрока остаётся <= 3 HP в бою — короткий защитный импульс раз в 90 сек,
-// чтобы босс не добивал мгновенно после поднятия союзником!)
+// 3. Кросс-сферный опыт за крафт (Инженерия / Аркана / Очаг) с анти-спам лимитом!
+ItemEvents.crafted(event => {
+  let p = event.player
+  if (!p || p.level.isClientSide()) return
+  let itemId = String(event.item.id)
+  let ns = itemId.split(':')[0]
+
+  // Инженерия: Create, Thermal, Mekanism, AE2, Applied addons, Steam/Kinetics
+  if (ns === 'create' || ns === 'createaddition' || ns === 'thermal' || ns === 'mekanism' ||
+      ns === 'mekanismgenerators' || ns === 'ae2' || ns === 'ae2wtlib' || ns === 'appbot' ||
+      ns === 'appmek' || ns === 'arseng' || ns === 'sophisticatedbackpacks' || ns === 'sophisticatedstorage') {
+    grantSphereXpCapped(p, 'engineering', 12, 4)
+    return
+  }
+
+  // Аркана: Iron's Spellbooks, Ars Nouveau, Botania, Forbidden & Arcanus, Cataclysm Spellbooks, Apotheosis
+  if (ns === 'irons_spellbooks' || ns === 'cataclysm_spellbooks' || ns === 'ars_nouveau' ||
+      ns === 'ars_creo' || ns === 'botania' || ns === 'forbidden_arcanus' || ns === 'apotheosis') {
+    grantSphereXpCapped(p, 'arcana', 14, 4)
+    return
+  }
+
+  // Очаг и Алхимия: Farmer's Delight, Nether's Delight, зелья, пироги/супы
+  if (ns === 'farmersdelight' || ns === 'nethersdelight') {
+    grantSphereXpCapped(p, 'hearth', 12, 4)
+    return
+  }
+})
+
+// 4. Кросс-сферный опыт для Путешественника (новые измерения + достижения) и Очага (сбор урожая)!
+PlayerEvents.advancement(event => {
+  let p = event.player
+  if (!p || p.level.isClientSide()) return
+  let advId = String(event.advancement.id)
+  if (advId.indexOf(':recipes/') !== -1) return
+  grantSphereXpCapped(p, 'explorer', 22, 3)
+})
+
+BlockEvents.broken(event => {
+  let p = event.player
+  if (!p || p.level.isClientSide()) return
+  let b = event.block
+  if (!b) return
+  let bid = String(b.id)
+  if (b.hasTag('minecraft:crops') || bid === 'minecraft:nether_wart' || bid === 'minecraft:sweet_berry_bush' ||
+      bid.indexOf('farmersdelight:') === 0 && (bid.indexOf('crop') !== -1 || bid.indexOf('tomato') !== -1 || bid.indexOf('cabbage') !== -1 || bid.indexOf('onion') !== -1 || bid.indexOf('rice') !== -1)) {
+    grantSphereXpCapped(p, 'hearth', 6, 3)
+  }
+})
+
+// 5. Периодический тик: Второе дыхание + первое посещение нового измерения (+1 очко Путешественника!)
 PlayerEvents.tick(event => {
   let p = event.player
   if (!p || p.level.isClientSide() || p.age % 20 !== 0) return
   if (!p.isAlive() || p.isCreative() || p.isSpectator()) return
 
   let pdata = p.persistentData
+
+  // А) Проверка нового измерения -> +1 очко Путешественника за каждое измерение (1 раз)!
+  let dimId = String(p.level.dimension)
+  if (dimId !== 'minecraft:overworld') {
+    let dimKey = 'af_exp_dim_' + dimId.replace(/[^a-z0-9_]/g, '_')
+    if (!pdata.getBoolean(dimKey)) {
+      pdata.putBoolean(dimKey, true)
+      let srv = p.server
+      if (srv) {
+        srv.runCommandSilent(`puffish_skills points add ${p.username} aetherforge:explorer 1`)
+        p.tell(Text.of(`§b🧭 [ПУТЕШЕСТВЕННИК] §fВы ступили в новое измерение (§e${dimId}§f) — получено §a+1 очко Сферы Путешественника§f! Нажмите §eU§f.`))
+        srv.runCommandSilent(`playsound minecraft:ui.toast.challenge_complete player ${p.username} ${p.x} ${p.y} ${p.z} 0.55 1.25`)
+      }
+    }
+  }
+
+  // Б) «Второе дыхание» в бою: при спасении от гибели / поднятии друга через PlayerRevive
   let wasLow = pdata.getBoolean('af_was_critical')
   if (p.health <= 2.5) {
     pdata.putBoolean('af_was_critical', true)
@@ -220,17 +308,19 @@ PlayerEvents.tick(event => {
   }
 })
 
-// 4. ПКМ по Свитку Перековки Талантов -> полный возврат очков Древа Резонанса!
+// 6. ПКМ по Свитку Перековки Талантов -> полный возврат очков ВСЕХ 5 СФЕР!
 ItemEvents.rightClicked('kubejs:talent_reset_scroll', event => {
   let p = event.player
   if (!p || p.level.isClientSide()) return
   let srv = p.server
   if (!srv) return
 
-  srv.runCommandSilent(`puffish_skills skills reset ${p.username} aetherforge:resonance`)
+  for (let i = 0; i < AF_SKILL_SPHERES.length; i++) {
+    srv.runCommandSilent(`puffish_skills skills reset ${p.username} aetherforge:${AF_SKILL_SPHERES[i]}`)
+  }
   srv.runCommandSilent(`playsound minecraft:block.amethyst_block.chime player ${p.username} ${p.x} ${p.y} ${p.z} 1.0 1.2`)
   if (!p.isCreative()) {
     event.item.shrink(1)
   }
-  p.tell(Text.of('§d✦ [ПЕРЕКОВКА ТАЛАНТОВ] §fВсе узлы §dДрева Резонанса §fсброшены, очки полностью возвращены! Нажмите §eU§f для нового билда.'))
+  p.tell(Text.of('§d✦ [ПЕРЕКОВКА ТАЛАНТОВ] §fВсе 5 Сфер Развития сброшены, очки полностью возвращены! Нажмите §eU§f для нового билда.'))
 })

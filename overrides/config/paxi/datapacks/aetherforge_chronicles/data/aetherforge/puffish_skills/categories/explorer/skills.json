@@ -1,0 +1,116 @@
+{
+    "root":  {
+                 "definition":  "x_root",
+                 "x":  0,
+                 "y":  0,
+                 "root":  true
+             },
+    "a1":  {
+               "definition":  "x_sprint",
+               "x":  -1.6,
+               "y":  -1,
+               "root":  false
+           },
+    "a2":  {
+               "definition":  "x_sprint",
+               "x":  -3.2,
+               "y":  -1.6,
+               "root":  false
+           },
+    "a3":  {
+               "definition":  "x_mount",
+               "x":  -4.8,
+               "y":  -2.2,
+               "root":  false
+           },
+    "a4":  {
+               "definition":  "x_jump",
+               "x":  -3,
+               "y":  -3.2,
+               "root":  false
+           },
+    "a5":  {
+               "definition":  "x_jump",
+               "x":  -4.6,
+               "y":  -3.8,
+               "root":  false
+           },
+    "a_cap":  {
+                  "definition":  "x_cap_a",
+                  "x":  -6.4,
+                  "y":  -3.4,
+                  "root":  false
+              },
+    "b1":  {
+               "definition":  "x_fall",
+               "x":  1.6,
+               "y":  -1,
+               "root":  false
+           },
+    "b2":  {
+               "definition":  "x_fall",
+               "x":  3.2,
+               "y":  -1.6,
+               "root":  false
+           },
+    "b3":  {
+               "definition":  "x_stlth",
+               "x":  4.8,
+               "y":  -2.2,
+               "root":  false
+           },
+    "b4":  {
+               "definition":  "x_stlth",
+               "x":  3,
+               "y":  -3.2,
+               "root":  false
+           },
+    "b5":  {
+               "definition":  "x_stlth",
+               "x":  4.6,
+               "y":  -3.8,
+               "root":  false
+           },
+    "b_cap":  {
+                  "definition":  "x_cap_b",
+                  "x":  6.4,
+                  "y":  -3.4,
+                  "root":  false
+              },
+    "c1":  {
+               "definition":  "x_luck",
+               "x":  0,
+               "y":  1.7,
+               "root":  false
+           },
+    "c2":  {
+               "definition":  "x_xp",
+               "x":  -1.5,
+               "y":  2.9,
+               "root":  false
+           },
+    "c3":  {
+               "definition":  "x_luck",
+               "x":  1.5,
+               "y":  2.9,
+               "root":  false
+           },
+    "c4":  {
+               "definition":  "x_xp",
+               "x":  -1.5,
+               "y":  4.4,
+               "root":  false
+           },
+    "c5":  {
+               "definition":  "x_luck",
+               "x":  1.5,
+               "y":  4.4,
+               "root":  false
+           },
+    "c_cap":  {
+                  "definition":  "x_cap_c",
+                  "x":  0,
+                  "y":  5.7,
+                  "root":  false
+              }
+}

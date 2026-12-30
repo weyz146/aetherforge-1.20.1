@@ -1,0 +1,24 @@
+{
+  "providers": [
+    {
+      "type": "reference",
+      "id": "minecraft:include/space"
+    },
+    {
+      "type": "ttf",
+      "file": "minecraft:aetherforge_pixel.ttf",
+      "size": 9.0,
+      "oversample": 4.0,
+      "shift": [0.0, 0.5],
+      "skip": " \u00a0"
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/default"
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/unifont"
+    }
+  ]
+}
