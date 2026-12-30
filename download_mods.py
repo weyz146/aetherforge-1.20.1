@@ -17,7 +17,7 @@ from pathlib import Path
 
 UA = "AetherforgeInstaller/1.0"
 ROOT = Path(__file__).resolve().parent
-MRPACK = ROOT / "Aetherforge-Rift-Legacy-1.20.1-v2.2.3.mrpack"
+MRPACK = ROOT / "Aetherforge-Rift-Legacy-1.20.1-v2.3.0.mrpack"
 
 
 def download_entry(entry, target_root: Path):

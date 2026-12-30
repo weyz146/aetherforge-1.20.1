@@ -19,6 +19,12 @@ public final class ClientModBridge {
         UpdateCheckService.checkAsync();
     }
 
+    public static void onCinematicEvent(String title, String subtitle, String theme, int durationTicks, float shakeIntensity, boolean letterbox) {
+        Minecraft mc = Minecraft.m_91087_();
+        if (mc == null) return;
+        mc.execute(() -> CinematicManager.trigger(title, subtitle, theme, durationTicks, shakeIntensity, letterbox));
+    }
+
     public static void showToast(String title, String body) {
         Minecraft mc = Minecraft.m_91087_();
         if (mc == null) return;

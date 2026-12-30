@@ -42,6 +42,14 @@ public final class CheckerNetwork {
                 ClientVersionC2SPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER)
         );
+        channel.registerMessage(
+                2,
+                CinematicEventS2CPacket.class,
+                CinematicEventS2CPacket::encode,
+                CinematicEventS2CPacket::decode,
+                CinematicEventS2CPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
     }
 
     public static void sendToPlayer(ServerPlayer player, Object packet) {

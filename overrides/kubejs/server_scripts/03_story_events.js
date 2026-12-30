@@ -70,6 +70,10 @@ PlayerEvents.loggedIn(event => {
     player.tell(Text.of('§7• Команды отряда: §b/af status§7, §b/af bosses§7, §b/af tp <ник>§7.'))
     player.tell(Text.of('§8========================================================'))
 
+    if (player.server) {
+      player.server.runCommandSilent(`afcinematic banner ${player.username} arcane 110 0.5 true ✦ ПРОЛОГ · ПРОБУЖДЕНИЕ ✦|Aetherforge: Rift Legacy — Итерация #7`)
+    }
+
     if (cfg.enableDialogTriggers) {
       queueDialogForPlayer(
         player,
@@ -161,6 +165,7 @@ BlockEvents.rightClicked('minecraft:glowstone', event => {
   player.tell(Text.of('§bАСТРА-7: §7«Частота портала нестабильна. Завершите §aАкт I§7 и соберите §aПечать I: Резонатор Маны§7, чтобы снять небесный барьер!»'))
   player.tell(Text.of('§8--------------------------------------------------------'))
   srv.runCommandSilent(`playsound minecraft:block.beacon.deactivate player ${player.username} ~ ~ ~ 0.9 1.2`)
+  srv.runCommandSilent(`afcinematic shake ${player.username} crimson 35 1.8`)
 })
 
 BlockEvents.rightClicked('minecraft:reinforced_deepslate', event => {
@@ -187,6 +192,7 @@ BlockEvents.rightClicked('minecraft:reinforced_deepslate', event => {
   player.tell(Text.of('§6Кай «Ржавый»: §7«Не пробить голыми руками, @i! Заверши §3Акт III§7 и собери §3Печать III: Протокол Предвестника§7, чтобы взломать портал!»'.replace('@i', player.username)))
   player.tell(Text.of('§8--------------------------------------------------------'))
   srv.runCommandSilent(`playsound minecraft:block.beacon.deactivate player ${player.username} ~ ~ ~ 0.9 0.85`)
+  srv.runCommandSilent(`afcinematic shake ${player.username} crimson 35 1.9`)
 })
 
 // 4. Проверка входа в новые измерения (раз в 2 секунды, 0 нагрузки на TPS)
@@ -207,6 +213,24 @@ PlayerEvents.tick(event => {
   let dimDialog = cfg.dimensionDialogs[dim]
   if (dimDialog) {
     queueDialogForPlayer(player, dimDialog.dialog, dimDialog.tag, dimDialog.sender, dimDialog.preview, false)
+  }
+
+  // Кинематографический баннер при первом входе в каждое измерение (в стиле Hollow Knight / Dark Souls)
+  let dimBannerKey = 'af_cinematic_dim_' + dim.replace(/[^a-z0-9_]/g, '_')
+  if (!pdata.getBoolean(dimBannerKey) && player.server) {
+    pdata.putBoolean(dimBannerKey, true)
+    let dimBanners = {
+      'twilightforest:twilight_forest': 'twilight 100 0.7 true СУМЕРЕЧНЫЙ ЛЕС|Вечный полумрак · Обитель древних стражей',
+      'minecraft:the_nether':           'nether 100 1.0 true НЕЗЕР · ОГНЕННЫЕ ЧЕРТОГИ|Пепел древних кузниц и раскалённые цитадели',
+      'aether:the_aether':              'aether 105 0.8 true НЕБЕСНЫЙ ЭФИР|Осколки древнего неба · Святилище Серафины',
+      'undergarden:undergarden':        'twilight 100 0.9 true ПОДЗЕМНЫЙ САД|Забытый слой под корнями мира',
+      'deeperdarker:otherside':         'abyss 105 1.3 true ИЗНАНКА · OTHERSIDE|Глубинное эхо скалка и тишина Бездны',
+      'minecraft:the_end':              'arcane 115 1.5 true КРАЙ · СЕРДЦЕ РАЗЛОМА|Последний рубеж Итерации #7'
+    }
+    if (dimBanners[dim]) {
+      player.server.runCommandSilent(`afcinematic banner ${player.username} ${dimBanners[dim]}`)
+      player.server.runCommandSilent(`playsound minecraft:ambient.cave player ${player.username} ${player.x} ${player.y} ${player.z} 0.55 0.9`)
+    }
   }
 })
 
@@ -247,9 +271,23 @@ PlayerEvents.inventoryChanged(event => {
         srv.tell(Text.of(`§7Первооткрыватель: §e${player.username}`))
         srv.tell(Text.of('§8========================================================'))
 
+        let actCinematics = {
+          'kubejs:seal_resonance':    'gold 115 1.4 true ✦ АКТ I ЗАВЕРШЁН · ПЕЧАТЬ I ✦|Резонатор Маны собран — Небесный барьер снят!',
+          'kubejs:seal_solar':        'aether 115 1.5 true ✦ АКТ II ЗАВЕРШЁН · ПЕЧАТЬ II ✦|Солнечное Копьё Серафины пробуждает глубины!',
+          'kubejs:seal_abyssal':      'abyss 115 1.6 true ✦ АКТ III ЗАВЕРШЁН · ПЕЧАТЬ III ✦|Протокол Предвестника вскрыл шлюз Изнанки!',
+          'kubejs:seal_rift':         'arcane 120 1.8 true ✦ АКТ IV ЗАВЕРШЁН · ПЕЧАТЬ IV ✦|Печать Разлома — врата к Сердцу Кузницы открыты!',
+          'kubejs:aetherforge_heart': 'gold 140 2.2 true ✦ ФИНАЛ · ЗАВЕТ АРХИТЕКТОРОВ ✦|Сердце Эфирокузни восстановлено — цикл спасён!',
+          'kubejs:singularity_crown': 'arcane 140 2.4 true ✦ ФИНАЛ · КОРОНА СИНГУЛЯРНОСТИ ✦|Вы превзошли сам Разлом — новая эра началась!'
+        }
+        let actCin = actCinematics[itemId]
+
         srv.players.forEach(p => {
           p.potionEffects.add('minecraft:regeneration', 200, 1, false, true)
           p.potionEffects.add('minecraft:absorption', 600, 1, false, true)
+          if (actCin) {
+            srv.runCommandSilent(`afcinematic banner ${p.username} ${actCin}`)
+            srv.runCommandSilent(`playsound minecraft:ui.toast.challenge_complete player ${p.username} ${p.x} ${p.y} ${p.z} 0.9 1.0`)
+          }
           if (itemId === 'kubejs:aetherforge_heart' || itemId === 'kubejs:singularity_crown') {
             p.potionEffects.add('minecraft:hero_of_the_village', 2400, 0, false, true)
             p.giveExperienceLevels(20)

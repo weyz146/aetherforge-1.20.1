@@ -1,9 +1,9 @@
 {
-    "version":  "2.2.3",
+    "version":  "2.3.0",
     "relay_version":  "2.2.2",
-    "published_utc":  "2026-12-30T13:22:15.0757273Z",
-    "overrides_sha1":  "42271e037c8aa80a4cf2a62d41bc36abe8e1d5ed",
-    "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.3/Aetherforge-Rift-Legacy-1.20.1-v2.2.3-patch.zip",
+    "published_utc":  "2026-12-30T13:37:38.4104019Z",
+    "overrides_sha1":  "b9313533681b11d72e935c70d5ed4b4ad1f6e666",
+    "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.3.0/Aetherforge-Rift-Legacy-1.20.1-v2.3.0-patch.zip",
     "cleanup_files":  [
                           "kubejs/startup_scripts/01_ashfall_items.js",
                           "kubejs/client_scripts/01_tooltips.js",
@@ -128,12 +128,12 @@
                      "server":  "required"
                  },
                  {
-                     "filename":  "aetherforge_checker-1.0.0.jar",
+                     "filename":  "aetherforge_checker-1.1.0.jar",
                      "slug":  "aetherforge-checker",
-                     "version":  "1.0.0",
-                     "sha1":  "43fd5ec15a31f0108890126d81f6a4bdf08e913c",
-                     "size":  32655,
-                     "url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/aetherforge_checker-1.0.0.jar",
+                     "version":  "1.1.0",
+                     "sha1":  "1b07e38e6caab7e9a267284d1d5e10b11574bf9e",
+                     "size":  44718,
+                     "url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.3.0/aetherforge_checker-1.1.0.jar",
                      "server":  "required"
                  },
                  {

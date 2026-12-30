@@ -4,14 +4,14 @@ license="MIT"
 
 [[mods]]
 modId="aetherforge_checker"
-version="1.0.0"
-displayName="Aetherforge Version Checker"
+version="1.1.0"
+displayName="Aetherforge Core & Cinematics"
 logoFile="aetherforge_checker_logo.png"
 authors="weyz & Aetherforge Team"
 description='''
-Проверяет актуальность сборки AETHERFORGE: RIFT LEGACY в Главном меню (через GitHub Releases API)
-и сверяет версии клиента и сервера при подключении. Позволяет посмотреть список изменений и
-в 1 клик запустить автообновление через Aetherforge-Update.bat.
+Фирменный движок сборки AETHERFORGE: RIFT LEGACY — проверка версий через GitHub Releases,
+кинематографические баннеры Актов и измерений с леттербоксом, дрожание камеры на Фазах Ярости
+боссов, виньетки эффектов и живая звёздная пыльца в Главном меню.
 '''
 
 [[dependencies.aetherforge_checker]]

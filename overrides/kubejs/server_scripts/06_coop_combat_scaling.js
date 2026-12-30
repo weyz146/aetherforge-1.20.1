@@ -155,18 +155,22 @@ EntityEvents.hurt(event => {
     return
   }
 
-  if (isMajor && !edata.getBoolean('af_boss_enraged_v21') && edata.getInt('af_boss_party_size') >= 2) {
+  if (isMajor && !edata.getBoolean('af_boss_enraged_v21')) {
     let ratio = entity.health / Math.max(1, entity.maxHealth)
     if (ratio > 0.02 && ratio <= 0.45) {
       edata.putBoolean('af_boss_enraged_v21', true)
       let srv = entity.server
+      let isCoop = edata.getInt('af_boss_party_size') >= 2
       try {
-        entity.potionEffects.add('minecraft:strength', 240, 0, false, true)
-        entity.potionEffects.add('minecraft:speed', 240, 0, false, true)
+        if (isCoop) {
+          entity.potionEffects.add('minecraft:strength', 240, 0, false, true)
+          entity.potionEffects.add('minecraft:speed', 240, 0, false, true)
+        }
         entity.potionEffects.add('minecraft:glowing', 240, 0, false, false)
         nearby.forEach(p => {
-          p.tell(Text.of(`§c🔥 [ЯРОСТЬ БОССА] §e${bossName} §cвпадает в неистовство (12 сек)! Готовьте перекаты (§eLeft Alt§c) и щиты!`))
+          p.tell(Text.of(`§c🔥 [ЯРОСТЬ БОССА] §e${bossName} §cвпадает в неистовство! Готовьте перекаты (§eLeft Alt§c) и щиты!`))
           srv.runCommandSilent(`playsound minecraft:entity.ender_dragon.growl hostile ${p.username} ${p.x} ${p.y} ${p.z} 0.8 0.85`)
+          srv.runCommandSilent(`afcinematic banner ${p.username} crimson 75 2.4 false ✦ ФАЗА ЯРОСТИ ✦|${bossName} высвобождает силу Разлома!`)
         })
       } catch (e) {}
     }
@@ -206,6 +210,9 @@ EntityEvents.death(event => {
         p.tell(Text.of(`§d✦ [СФЕРЫ РАЗВИТИЯ] §fПобеда над §e${bossName}§f принесла: §c+1 Боевое Мастерство §fи §b+30 XP Путешествий§f! Нажмите §eU§f.`))
       }
       srv.runCommandSilent(`playsound minecraft:ui.toast.challenge_complete player ${p.username} ${p.x} ${p.y} ${p.z} 0.65 1.15`)
+      if (isMajor) {
+        srv.runCommandSilent(`afcinematic banner ${p.username} gold 90 1.0 true ✦ СТРАЖ ПОВЕРЖЕН ✦|${bossName} пал перед отрядом Архитекторов`)
+      }
     } else {
       let xpAdd = isMajor ? 70 : 35
       srv.runCommandSilent(`puffish_skills experience add ${p.username} aetherforge:combat ${xpAdd}`)
@@ -304,6 +311,9 @@ PlayerEvents.tick(event => {
       p.potionEffects.add('minecraft:regeneration', 200, 1, false, true)
       p.potionEffects.add('minecraft:speed', 200, 0, false, true)
       p.tell(Text.of('§a✦ [ВТОРОЕ ДЫХАНИЕ] §fВы вырвались из лап смерти — §bСопротивление II + Регенерация II + Скорость §fна 10 сек!'))
+      if (p.server) {
+        p.server.runCommandSilent(`afcinematic shake ${p.username} emerald 40 0.45`)
+      }
     }
   }
 })

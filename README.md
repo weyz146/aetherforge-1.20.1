@@ -14,7 +14,7 @@
 
 *«Когда Эфирная Кузница раскололась, мир распался на измерения. Шестерни машин остановились, древние руны уснули, а в глубинах Разлома проснулся тот, кто помнит первую искру...»*
 
-[**⬇ Скачать v2.2.3**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest) · [**📜 История версий**](./CHANGELOG.md) · [**📦 Все 201 мод**](./MODLIST.md) · [**☁ Облачная Эстафета**](./relay/README.md) · [**🧩 Мод-чекер**](./mod-src/aetherforge-checker/)
+[**⬇ Скачать v2.3.0**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest) · [**📜 История версий**](./CHANGELOG.md) · [**📦 Все 201 мод**](./MODLIST.md) · [**☁ Облачная Эстафета**](./relay/README.md) · [**🧩 Мод-движок**](./mod-src/aetherforge-checker/)
 
 </div>
 
@@ -27,8 +27,8 @@
 | Для кого | Что скачать | Как установить |
 | :--- | :--- | :--- |
 | **Обновиться / TLauncher / Legacy / любой лаунчер** *(рекомендуется)* | [**`Aetherforge-Update.bat`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Update.bat) (`2.3 КБ`) | Положи в пустую папку и кликни дважды. В красивом меню выбери **`[2]` Только сборка** (для игры) или **`[1]` Relay + Сборка** (если хостишь). |
-| **Prism Launcher** *(чистая установка)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.2.3.mrpack`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.2.3.mrpack) | Перетащи `.mrpack` в Prism Launcher — он сам поставит **Forge `47.4.32`**, скачает все **201 мод** и применит весь визуал, перевод и квесты. |
-| **Лёгкий ручной патч** *(только конфиги / UI / сюжет)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.2.3-patch.zip`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.2.3-patch.zip) | Только `overrides/` (~10 МБ) поверх установленной сборки `v2.2.x`. |
+| **Prism Launcher** *(чистая установка)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.3.0.mrpack`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.3.0.mrpack) | Перетащи `.mrpack` в Prism Launcher — он сам поставит **Forge `47.4.32`**, скачает все **201 мод** и применит весь визуал, перевод и квесты. |
+| **Лёгкий ручной патч** *(только конфиги / UI / сюжет)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.3.0-patch.zip`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.3.0-patch.zip) | Только `overrides/` (~19 МБ) поверх установленной сборки `v2.2.x` / `v2.3.x`. |
 
 <details>
 <summary><b>🛠 Системные требования, Java 17 и настройка ОЗУ (нажми, чтобы раскрыть)</b></summary>
@@ -72,7 +72,7 @@ flowchart LR
 
 ## 🎭 Действующие лица (63 сцены `VNDialog` · 10 400+ слов)
 
-Живые ветвящиеся диалоги с моральными выборами, витриной ключевых предметов (`Display Items`), личными разговорами по Актам и 7 авторскими портретами:
+Живые ветвящиеся диалоги с моральными выборами, витриной ключевых предметов (`Display Items`), личными разговорами по Актам, **18 портретами с живыми эмоциями** (сбой *АСТРЫ-7*, ярость *Предвестника-0*, боевой настрой *Серафины*, смех *Валкана*, 3 эмоции *Кая*, всплеск *Эхо-6*, улыбка *Вейлана*) и анимациями `BOUNCE`:
 
 <table>
   <tr>
@@ -150,10 +150,11 @@ flowchart LR
 
 ---
 
-## 🧩 Встроенный мод `Aetherforge Version Checker` и ☁ Облачная Эстафета
+## 🧩 Встроенный мод `Aetherforge Core & Cinematics v1.1.0` и ☁ Облачная Эстафета
 
-- **Авторский Forge-мод [`aetherforge_checker`](./mod-src/aetherforge-checker/):**
-  - Проверяет GitHub Releases API в фоне (0 мс лагов) и показывает статус прямо в Главном меню (`✓ v2.2.3` или пульсирующий баннер обновления).
+- **Авторский Forge-мод [`aetherforge_checker` v1.1.0](./mod-src/aetherforge-checker/):**
+  - **Кинематография и анимации:** анимированные баннеры Актов и открытых измерений с леттербоксом (в духе *Hollow Knight / Dark Souls*), алая виньетка + дрожание камеры на Фазе Ярости боссов (45% HP) и барьерах Разлома, живая звёздная пыльца в Главном меню и команда предпросмотра **`/afdemo`**.
+  - Проверяет GitHub Releases API в фоне (0 мс лагов) и показывает статус прямо в Главном меню (`✓ v2.3.0` или пульсирующий баннер обновления).
   - Команда **`/afversion`** или клик по кнопке открывает **Центр Версии** со списком изменений и кнопкой **«Обновить и выйти»** (автозапуск `Aetherforge-Update.bat`).
   - Двусторонне сверяет версии клиента и сервера при подключении.
 - **Облачная Эстафета Хоста ([`relay/`](./relay/README.md)):**
@@ -171,7 +172,7 @@ flowchart LR
 | **`Y`** | Настройка оружия за спиной (*Weapon Master*) |
 | **`V`** | Настройки голосового чата (*Simple Voice Chat*) |
 | **`M` / `B`** | Карта мира (*Xaero's World Map*) / Рюкзак (*Sophisticated Backpacks*) |
-| **`/afversion`** | Открыть Центр Версии и Changelog прямо в игре |
+| **`/afversion` / `/afdemo`** | Открыть Центр Версии · Предпросмотр кинематографических баннеров (`act` / `boss` / `dim`) |
 
 </details>
 

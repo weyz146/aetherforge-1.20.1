@@ -1,0 +1,14 @@
+{
+    "ModSettings": {
+        "first_run": false,
+        "enable_profiles": {
+            "value": false
+        }
+    },
+    "GuiSettings": {
+        "enable_profiles_ui": {
+            "value": false
+        },
+        "enable_profiles_announcement": false
+    }
+}

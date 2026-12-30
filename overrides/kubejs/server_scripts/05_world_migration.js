@@ -4,8 +4,8 @@
 // Позволяет обновлять сборку (новые главы сюжета, побочные хроники, квесты,
 // Кодекс, баланс, UI и 5 Сфер Развития) ПРЯМО В СУЩЕСТВУЮЩЕМ МИРЕ без вайпа!
 
-let AF_SCHEMA_VERSION = 223
-let AF_SCHEMA_LABEL = 'v2.2.3 — Кристальная Чёткость'
+let AF_SCHEMA_VERSION = 230
+let AF_SCHEMA_LABEL = 'v2.3.0 — Дыхание Разлома'
 
 let AF_SYNC_STORY_TAGS = [
   'af_seen_d01', 'af_seen_d02', 'af_seen_d03', 'af_seen_d04', 'af_seen_d06',

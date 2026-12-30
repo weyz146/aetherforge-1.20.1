@@ -2,6 +2,7 @@ package com.aetherforge.checker.client;
 
 import com.aetherforge.checker.AetherforgeCheckerMod;
 import com.aetherforge.checker.PackVersionConfig;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -10,10 +11,15 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+import java.util.Locale;
 
 @Mod.EventBusSubscriber(modid = AetherforgeCheckerMod.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ClientEvents {
@@ -47,6 +53,11 @@ public final class ClientEvents {
         Screen screen = event.getScreen();
         if (!(screen instanceof TitleScreen)) return;
 
+        GuiGraphics g = event.getGuiGraphics();
+
+        // Плавная россыпь аметистовой и звёздно-золотой пыльцы над замком главного меню
+        CinematicManager.renderTitleParticles(g, screen.f_96543_, screen.f_96544_);
+
         UpdateCheckService.State st = UpdateCheckService.getState();
 
         // Обновляем подпись кнопки, как только фоновый поток получит ответ от GitHub
@@ -64,7 +75,6 @@ public final class ClientEvents {
             }
 
             // Мягкая пульсирующая золотисто-аметистовая рамка вокруг кнопки обновления и аккуратная полоска-уведомление
-            GuiGraphics g = event.getGuiGraphics();
             int btnW = 114;
             int bx = screen.f_96543_ - btnW - 6;
             int by = 6;
@@ -91,6 +101,23 @@ public final class ClientEvents {
     }
 
     @SubscribeEvent
+    public static void onRenderGuiPost(RenderGuiEvent.Post event) {
+        int sw = event.getWindow().m_85445_();
+        int sh = event.getWindow().m_85446_();
+        CinematicManager.renderHudCinematic(event.getGuiGraphics(), sw, sh);
+    }
+
+    @SubscribeEvent
+    public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) {
+        CinematicManager.applyCameraShake(event);
+    }
+
+    @SubscribeEvent
+    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        CinematicManager.clearAll();
+    }
+
+    @SubscribeEvent
     public static void onRegisterClientCommands(RegisterClientCommandsEvent event) {
         event.getDispatcher().register(
                 Commands.m_82127_("afversion").executes(ctx -> {
@@ -99,6 +126,47 @@ public final class ClientEvents {
                     return 1;
                 })
         );
+
+        // Предпросмотр кинематографических эффектов (act / boss / dim) прямо в игре!
+        event.getDispatcher().register(
+                Commands.m_82127_("afdemo")
+                        .executes(ctx -> {
+                            triggerDemo("act");
+                            return 1;
+                        })
+                        .then(Commands.m_82129_("kind", StringArgumentType.word())
+                                .executes(ctx -> {
+                                    triggerDemo(StringArgumentType.getString(ctx, "kind"));
+                                    return 1;
+                                })
+                        )
+        );
+    }
+
+    private static void triggerDemo(String kind) {
+        String k = kind == null ? "act" : kind.toLowerCase(Locale.ROOT);
+        switch (k) {
+            case "boss" -> CinematicManager.trigger(
+                    "✦ ФАЗА ЯРОСТИ ✦",
+                    "Предвестник-0 пробуждает протокол Омега!",
+                    "crimson", 85, 2.5f, false
+            );
+            case "dim" -> CinematicManager.trigger(
+                    "СУМЕРЕЧНЫЙ ЛЕС",
+                    "Вечный полумрак · Обитель древних стражей",
+                    "twilight", 95, 0.7f, true
+            );
+            case "aether" -> CinematicManager.trigger(
+                    "НЕБЕСНЫЙ ЭФИР",
+                    "Осколки древнего неба · Святилище Серафины",
+                    "aether", 95, 0.8f, true
+            );
+            default -> CinematicManager.trigger(
+                    "✦ АКТ II · СЛОМАННЫЕ КРЫЛЬЯ ✦",
+                    "Печать I снята — Небесный барьер Разлома разрушен",
+                    "gold", 110, 1.4f, true
+            );
+        }
     }
 
     private static Component buildButtonLabel() {
