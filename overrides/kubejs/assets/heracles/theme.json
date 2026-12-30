@@ -1,0 +1,44 @@
+{
+  "questsScreen": {
+    "headerTitle": "#F2D28B",
+    "headerGroupsTitle": "#F2D28B",
+    "groupName": "#F3F0FF"
+  },
+  "questScreen": {
+    "taskTitle": "#F3F0FF",
+    "taskDescription": "#C8C0DE",
+    "taskProgress": "#E6C57F",
+    "taskNestedTitle": "#E6D8FF",
+    "taskSubmit": "#F3F0FF",
+    "taskSubmitDisabled": "#8C84A6",
+    "rewardTitle": "#F2D28B",
+    "rewardDescription": "#C8C0DE",
+    "taskRewardStatusHeading": "#E6C57F",
+    "summaryTitle": "#F2D28B",
+    "summaryProgress": "#C4B5FD",
+    "summaryDescription": "#D8D1EC",
+    "tabButton": "#C8C0DE",
+    "tabButtonSelected": "#F2D28B"
+  },
+  "toasts": {
+    "title": "#F2D28B",
+    "claimedTitle": "#C4B5FD",
+    "tutorialTitle": "#F2D28B",
+    "content": "#F3F0FF",
+    "tutorialContent": "#D8D1EC",
+    "keybinding": "#E6C57F"
+  },
+  "pinnedQuests": {
+    "title": "#F2D28B",
+    "quest": "#F3F0FF",
+    "task": "#C4B5FD"
+  },
+  "modals": {
+    "title": "#F2D28B",
+    "rewardsAmount": "#E6C57F"
+  },
+  "generic": {
+    "buttonActive": "#F3F0FF",
+    "buttonInactive": "#8A82A3"
+  }
+}

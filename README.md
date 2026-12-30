@@ -8,13 +8,13 @@
 [![Release](https://img.shields.io/github/v/release/weyz146/aetherforge-1.20.1?label=Релиз&color=a78bfa&style=for-the-badge)](https://github.com/weyz146/aetherforge-1.20.1/releases/latest)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-5b46a8?style=for-the-badge&logo=minecraft&logoColor=white)](https://github.com/weyz146/aetherforge-1.20.1/releases/latest)
 [![Forge](https://img.shields.io/badge/Forge-47.4.32-e6c57f?style=for-the-badge)](https://files.minecraftforge.net/)
-[![Mods](https://img.shields.io/badge/Модов-200%20клиент%20%2F%20161%20сервер-2b234a?style=for-the-badge)](./MODLIST.md)
+[![Mods](https://img.shields.io/badge/Модов-201%20клиент%20%2F%20161%20сервер-2b234a?style=for-the-badge)](./MODLIST.md)
 [![Quests](https://img.shields.io/badge/Квестов-336%20в%2016%20главах-7c3aed?style=for-the-badge)](./DESIGN.md)
 [![RU](https://img.shields.io/badge/Локализация-100%25%20Русский-22c55e?style=for-the-badge)](#-единый-стиль-мистическая-аркана-и-локализация)
 
 *«Когда Эфирная Кузница раскололась, мир распался на измерения. Шестерни машин остановились, древние руны уснули, а в глубинах Разлома проснулся тот, кто помнит первую искру...»*
 
-[**⬇ Скачать v2.2.2**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest) · [**📜 История версий**](./CHANGELOG.md) · [**📦 Все 200 модов**](./MODLIST.md) · [**☁ Облачная Эстафета**](./relay/README.md) · [**🧩 Мод-чекер**](./mod-src/aetherforge-checker/)
+[**⬇ Скачать v2.2.3**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest) · [**📜 История версий**](./CHANGELOG.md) · [**📦 Все 201 мод**](./MODLIST.md) · [**☁ Облачная Эстафета**](./relay/README.md) · [**🧩 Мод-чекер**](./mod-src/aetherforge-checker/)
 
 </div>
 
@@ -27,8 +27,8 @@
 | Для кого | Что скачать | Как установить |
 | :--- | :--- | :--- |
 | **Обновиться / TLauncher / Legacy / любой лаунчер** *(рекомендуется)* | [**`Aetherforge-Update.bat`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Update.bat) (`2.3 КБ`) | Положи в пустую папку и кликни дважды. В красивом меню выбери **`[2]` Только сборка** (для игры) или **`[1]` Relay + Сборка** (если хостишь). |
-| **Prism Launcher** *(чистая установка)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.2.2.mrpack`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.2.2.mrpack) | Перетащи `.mrpack` в Prism Launcher — он сам поставит **Forge `47.4.32`**, скачает все **200 модов** и применит весь визуал, перевод и квесты. |
-| **Лёгкий ручной патч** *(только конфиги / UI / сюжет)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.2.2-patch.zip`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.2.2-patch.zip) | Только `overrides/` (~10 МБ) поверх установленной сборки `v2.2.x`. |
+| **Prism Launcher** *(чистая установка)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.2.3.mrpack`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.2.3.mrpack) | Перетащи `.mrpack` в Prism Launcher — он сам поставит **Forge `47.4.32`**, скачает все **201 мод** и применит весь визуал, перевод и квесты. |
+| **Лёгкий ручной патч** *(только конфиги / UI / сюжет)* | [**`Aetherforge-Rift-Legacy-1.20.1-v2.2.3-patch.zip`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v2.2.3-patch.zip) | Только `overrides/` (~10 МБ) поверх установленной сборки `v2.2.x`. |
 
 <details>
 <summary><b>🛠 Системные требования, Java 17 и настройка ОЗУ (нажми, чтобы раскрыть)</b></summary>
@@ -143,8 +143,8 @@ flowchart LR
 
 ## 🎨 Единый стиль «Мистическая Аркана» и локализация
 
-- **Единый шрифт `Philosopher` (вайб *Genshin Impact*):** подключён **везде** (`minecraft:default`, `minecraft:uniform` для Кодекса *Patchouli* / *Ars* / *Botania* / *Create*, `supplementaries:antiquable`) с `6× oversample` и сохранёнными иконками способностей *Simply Swords*.
-- **110 орнаментальных GUI-текстур:** глубокий космический обсидиан, лунное серебро, мягкий аметист и звёздно-золотые угловые филиграни на **Vanilla**, **AE2** (36 экранов + тёмная палитра текста), **JEI**, **Heracles**, **Sophisticated Backpacks/Storage**, **Iron's Spells 'n Spellbooks**, **Farmer's Delight**, **Tom's Simple Storage**, **Transmog**, **Waystones**, **кнопках и хотбаре**, **HUD (`icons.png` + `bars.png`)**, кастомной теме **Jade** и рамках **Legendary Tooltips**.
+- **Единый HD-шрифт `Philosopher` (вайб *Genshin Impact*):** рендерится через движок **Modern UI** с истинным FreeType-сглаживанием (`antiAliasing`), дробным кернингом, 4 настоящими начертаниями (*Regular, Bold, Italic, BoldItalic*), SDF-масштабированием и 100% совместимостью с *Oculus*, *Legendary Tooltips* и иконками *Simply Swords* — в меню, квестах, диалогах и книгах *Patchouli / Ars / Botania*.
+- **110 орнаментальных GUI-текстур + нативная тема *Heracles*:** глубокий космический обсидиан, лунное серебро, мягкий аметист и звёздно-золотые угловые филиграни на **Vanilla**, **AE2** (36 экранов + тёмная палитра текста), **JEI**, **Heracles** (нативный `theme.json`), **Sophisticated Backpacks/Storage**, **Iron's Spells 'n Spellbooks**, **Farmer's Delight**, **Tom's Simple Storage**, **Transmog**, **Waystones**, **кнопках и хотбаре**, **HUD (`icons.png` + `bars.png`)**, кастомной теме **Jade** и рамках **Legendary Tooltips**.
 - **12 анимированных `.mcmeta`-артефактов** с плавным 8-кадровым арканным свечением.
 - **Полная русская локализация (`48` модов, `5 000+` переведённых строк):** каждый мод от *Heracles* и *VNDialog* до *Mowzie's Mobs*, *Simply Swords* (`2 380` ключей), *Xaero's World Map* и *Open Parties & Claims* говорит на чистом литературном русском.
 
@@ -153,7 +153,7 @@ flowchart LR
 ## 🧩 Встроенный мод `Aetherforge Version Checker` и ☁ Облачная Эстафета
 
 - **Авторский Forge-мод [`aetherforge_checker`](./mod-src/aetherforge-checker/):**
-  - Проверяет GitHub Releases API в фоне (0 мс лагов) и показывает статус прямо в Главном меню (`✓ v2.2.2` или пульсирующий баннер обновления).
+  - Проверяет GitHub Releases API в фоне (0 мс лагов) и показывает статус прямо в Главном меню (`✓ v2.2.3` или пульсирующий баннер обновления).
   - Команда **`/afversion`** или клик по кнопке открывает **Центр Версии** со списком изменений и кнопкой **«Обновить и выйти»** (автозапуск `Aetherforge-Update.bat`).
   - Двусторонне сверяет версии клиента и сервера при подключении.
 - **Облачная Эстафета Хоста ([`relay/`](./relay/README.md)):**

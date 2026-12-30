@@ -2,7 +2,7 @@
 # Синхронизирует все моды, overrides_patch.zip, файлы самого Aetherforge-Relay и pack_manifest.json
 # в AetherforgeWorld/modpack/ на Google Диске, чтобы все друзья обновлялись в 1 клик через Aetherforge-Update.bat!
 param(
-    [string]$Version = "2.2.2",
+    [string]$Version = "2.2.3",
     [string]$ModsSourceDir = "",
     [string]$PatchZipPath = ""
 )
@@ -141,7 +141,8 @@ $manifestObj = [ordered]@{
         "kubejs/server_scripts/03_hardcore_events.js",
         "config/paxi/datapacks/ashfall_protocol",
         "config/paxi/datapacks/aetherforge_chronicles/data/aetherforge/puffish_skills/categories/resonance",
-        "kubejs/assets/minecraft/font/aetherforge_pixel.ttf"
+        "kubejs/assets/minecraft/font/aetherforge_pixel.ttf",
+        "kubejs/assets/minecraft/font/default.json"
     )
     relay_files         = $manifestRelayFiles
     mods                = $manifestMods

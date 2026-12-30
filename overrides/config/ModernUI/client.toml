@@ -1,0 +1,37 @@
+# AETHERFORGE: RIFT LEGACY — Modern UI Client Config
+# Configured strictly for HD anti-aliased Philosopher typography without interfering with
+# Legendary Tooltips, Oculus shaders, Dynamic FPS, or Ornate Mystic Arcana UI.
+
+[screen]
+	animationDuration = 0
+	backgroundColor = ["#B80E0B1A", "#B80E0B1A", "#CC090714", "#CC090714"]
+	blurEffect = false
+	blurWithBackground = false
+	blurRadius = 0
+	inventoryPause = false
+	framerateInactive = 0
+	framerateMinimized = 0
+	masterVolumeInactive = 1.0
+	masterVolumeMinimized = 1.0
+
+[tooltip]
+	enable = false
+	roundedShape = false
+	centerTitle = false
+	titleBreak = false
+	exactPositioning = true
+
+[general]
+	ding = false
+	zoom = false
+	windowMode = "NORMAL"
+	useNewGuiScale = true
+	removeTelemetry = true
+	emojiShortcodes = true
+
+[font]
+	firstFontFamily = "Philosopher"
+	fallbackFontFamilyList = ["Segoe UI Symbol", "Segoe UI Variable", "Segoe UI", "Noto Sans", "DejaVu Sans", "Arial"]
+	fontRegistrationList = ["config/ModernUI/fonts"]
+	useColorEmoji = true
+	linearMetrics = true

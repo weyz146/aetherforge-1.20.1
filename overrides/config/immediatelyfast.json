@@ -1,8 +1,8 @@
 {
-  "font_atlas_resizing": true,
+  "font_atlas_resizing": false,
   "map_atlas_generation": true,
   "hud_batching": false,
-  "fast_text_lookup": true,
+  "fast_text_lookup": false,
   "fast_buffer_upload": true,
   "dont_add_info_into_debug_hud": false,
   "experimental_disable_error_checking": false,

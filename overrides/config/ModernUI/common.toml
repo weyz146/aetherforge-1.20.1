@@ -1,0 +1,7 @@
+[developer]
+	enableDeveloperMode = false
+	oneTimeEvents = 0
+
+[autoShutdown]
+	enable = false
+	times = ["04:00", "16:00"]

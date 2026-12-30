@@ -4,7 +4,17 @@
 
 ---
 
-## `v2.2.2` — «Философия Формы» *(Текущая)*
+## `v2.2.3` — «Кристальная Чёткость» *(Текущая)*
+- **HD-сглаживание шрифта `Philosopher` через `Modern UI 3.12.0.1` (только клиент):**
+  - Подключён полноценный FreeType/OpenGL-рендер текста с истинным сглаживанием (`antiAliasing`), дробным кернингом (`linearMetrics`), точным расчётом DPI в 2D (`computeDeviceFontSize`) и SDF-масштабированием (`allowSDFTextIn2D`) — буквы `Л`, `М`, `П`, `Т` больше не «рвутся» ванильным `GL_NEAREST` и выглядят на уровне *Genshin Impact*.
+  - Встроено полное семейство из 4 оригинальных начертаний (`Regular`, `Bold`, `Italic`, `BoldItalic`) — жирный текст и курсив рендерятся настоящими начертаниями `Philosopher`, без искусственного размазывания.
+  - 100% совместимость с `Oculus 1.8.0` (`useTextShadersInWorld = false`, `linearSamplingA8Atlas = true`), `Legendary Tooltips` (`tooltip.enable = false`), `ImmediatelyFast 1.5.7` (`font_atlas_resizing = false`) и иконками *Simply Swords* (`defaultFontBehavior = ONLY_EXCLUDE`).
+- **Нативная тема *Heracles* (`assets/heracles/theme.json`):** заголовки вроде «Группы», вкладки, статусы и тосты книги квестов переведены на читаемую палитру *Звёздного Золота* (`#F2D28B`) и *Лунного Серебра* (`#F3F0FF`) вместо тёмно-серого текста на тёмном фоне.
+- **Полировка кнопок меню (`widgets.png`):** боковые аметистовые самоцветы смещены на `2px` ближе к краю (`x=4` / `w-5`), чтобы длинные подписи вроде «Открыть для сети» имели чистый отступ.
+
+---
+
+## `v2.2.2` — «Философия Формы»
 - **Единый шрифт `Philosopher` (вайб *Genshin Impact*) по всей сборке:**
   - Установлен на `minecraft:default`, `minecraft:uniform` (*Кодекс Архитекторов / Patchouli*, *Botania*, *Ars Nouveau*, *Create Ponder*) и `supplementaries:antiquable` с `6× oversample` и сохранением всех 11 кастомных иконок *Simply Swords*.
 - **Орнаментальный интерфейс «Мистическая Аркана v2» (`110` текстур):**

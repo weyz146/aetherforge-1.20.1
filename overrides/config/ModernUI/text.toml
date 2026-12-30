@@ -1,0 +1,29 @@
+# AETHERFORGE: RIFT LEGACY — Modern UI HD Text Engine Config
+# True FreeType anti-aliasing + sub-pixel fractional kerning + SDF 2D scaling for Philosopher.
+# 100% Oculus/Iris shader compatible (useTextShadersInWorld = false, linearSamplingA8Atlas = true).
+
+[text]
+	allowShadow = true
+	fixedResolution = false
+	baseFontSize = 8.5
+	baselineShift = 7.0
+	shadowOffset = 0.6
+	outlineOffset = 0.5
+	bitmapOffset = 0.5
+	cacheLifespan = 6
+	textDirection = "FIRST_STRONG"
+	useTextShadersInWorld = false
+	defaultFontBehavior = "ONLY_EXCLUDE"
+	defaultFontRuleSet = ["^minecraft:font\\/(nonlatin_european|accented|ascii|element_ideographs|cjk_punctuations|ellipsis|2em_dash)\\.png$", "^minecraft:include\\/space \\/ minecraft:space$", "^minecraft:font\\/(mcsans|emoji)_05_00\\d.png$"]
+	useComponentCache = true
+	allowAsyncLayout = true
+	lineBreakStyle = "AUTO"
+	lineBreakWordStyle = "AUTO"
+	smartSDFShaders = true
+	computeDeviceFontSize = true
+	allowSDFTextIn2D = true
+	tweakExperienceText = true
+	antiAliasing = true
+	linearMetrics = true
+	minPixelDensityForSDF = 4
+	linearSamplingA8Atlas = true

@@ -1,9 +1,9 @@
-# Полный список модов — AETHERFORGE: RIFT LEGACY v2.2.2
+# Полный список модов — AETHERFORGE: RIFT LEGACY v2.2.3
 
 - **Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
-- **Всего модов на клиенте:** `200`
-- **Всего модов на сервере:** `161` (автоматически исключены `39` client-only/LAN модов)
+- **Всего модов на клиенте:** `201`
+- **Всего модов на сервере:** `161` (автоматически исключены `40` client-only/LAN модов)
 
 ## Индустрия, энергетика и автоматизация
 
@@ -153,6 +153,7 @@
 | **Just Enough Resources (JER)** (`just-enough-resources-jer`) | `1.4.0.247` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/just-enough-resources-jer) |
 | **LAN World Plug-n-Play (mcwifipnp)** (`mcwifipnp`) | `1.7.6` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/mcwifipnp) |
 | **Legendary Tooltips** (`legendary-tooltips`) | `1.4.5` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/legendary-tooltips) |
+| **Modern UI** (`modern-ui`) | `3.12.0.1` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/modern-ui) |
 | **Mouse Tweaks** (`mouse-tweaks`) | `1.20.1-2.25.1-forge` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/mouse-tweaks) |
 | **No Chat Reports** (`no-chat-reports`) | `Forge-MC1.20.1-v2.2.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/no-chat-reports) |
 | **Not Enough Animations** (`not-enough-animations`) | `1.12.8` | Только клиент / LAN | [Modrinth](https://modrinth.com/mod/not-enough-animations) |
