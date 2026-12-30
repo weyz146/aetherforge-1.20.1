@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="aetherforge_checker"
+version="1.0.0"
+displayName="Aetherforge Version Checker"
+logoFile="aetherforge_checker_logo.png"
+authors="weyz & Aetherforge Team"
+description='''
+Проверяет актуальность сборки AETHERFORGE: RIFT LEGACY в Главном меню (через GitHub Releases API)
+и сверяет версии клиента и сервера при подключении. Позволяет посмотреть список изменений и
+в 1 клик запустить автообновление через Aetherforge-Update.bat.
+'''
+
+[[dependencies.aetherforge_checker]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.aetherforge_checker]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"

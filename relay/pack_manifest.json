@@ -1,8 +1,9 @@
 {
-    "version":  "2.2.0",
-    "published_utc":  "2026-12-30T00:21:35.8015955Z",
-    "overrides_sha1":  "a8f79498efe9770a8b4476d0e39678d9c07e4d1d",
-    "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.0/Aetherforge-Rift-Legacy-1.20.1-v2.2.0-patch.zip",
+    "version":  "2.2.1",
+    "relay_version":  "2.2.2",
+    "published_utc":  "2026-12-30T00:33:33.0141467Z",
+    "overrides_sha1":  "c69e1c63f1daf6fd67b9b4507ec47b274d90d038",
+    "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Rift-Legacy-1.20.1-v2.2.1-patch.zip",
     "cleanup_files":  [
                           "kubejs/startup_scripts/01_ashfall_items.js",
                           "kubejs/client_scripts/01_tooltips.js",
@@ -37,30 +38,30 @@
                         },
                         {
                             "path":  "relay_host.ps1",
-                            "sha1":  "850313e46d92e4a1be6644071d9aa666cd3c652b",
-                            "sha1_lf":  "850313e46d92e4a1be6644071d9aa666cd3c652b",
-                            "size":  24216,
+                            "sha1":  "e0dc39ff52392c12e0545f97f6ddc4f6fe419f79",
+                            "sha1_lf":  "e0dc39ff52392c12e0545f97f6ddc4f6fe419f79",
+                            "size":  27092,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/relay_host.ps1"
                         },
                         {
                             "path":  "update_modpack.ps1",
-                            "sha1":  "e6808849b6fd69c80152a08639da4848b69e5d57",
-                            "sha1_lf":  "e6808849b6fd69c80152a08639da4848b69e5d57",
-                            "size":  32328,
+                            "sha1":  "fdcd903f6c4bd52d66c13a99d9bdad92c280039c",
+                            "sha1_lf":  "fdcd903f6c4bd52d66c13a99d9bdad92c280039c",
+                            "size":  32729,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/update_modpack.ps1"
                         },
                         {
                             "path":  "setup_relay.ps1",
-                            "sha1":  "f790a794243ecb22ce890dd544a3fede4b04c67a",
-                            "sha1_lf":  "f790a794243ecb22ce890dd544a3fede4b04c67a",
-                            "size":  16760,
+                            "sha1":  "32f6591dc0dc52a54c65bbfc5258f745d51e341f",
+                            "sha1_lf":  "32f6591dc0dc52a54c65bbfc5258f745d51e341f",
+                            "size":  18299,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/setup_relay.ps1"
                         },
                         {
                             "path":  "relay_shared.json",
-                            "sha1":  "18f75e6eecea621ee7ac5b722f78e3c1159aaef4",
-                            "sha1_lf":  "18f75e6eecea621ee7ac5b722f78e3c1159aaef4",
-                            "size":  580,
+                            "sha1":  "bb7ce6761f3279904003df078e09173b002497c2",
+                            "sha1_lf":  "bb7ce6761f3279904003df078e09173b002497c2",
+                            "size":  608,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/relay_shared.json"
                         },
                         {
@@ -86,9 +87,9 @@
                         },
                         {
                             "path":  "lib/relay_common.ps1",
-                            "sha1":  "b13db166eaa9bcd7f9ecd61a0fd66382b7577a37",
-                            "sha1_lf":  "b13db166eaa9bcd7f9ecd61a0fd66382b7577a37",
-                            "size":  13519,
+                            "sha1":  "456406060d96531115ce8d9e9e97a6a8b3af7a5b",
+                            "sha1_lf":  "456406060d96531115ce8d9e9e97a6a8b3af7a5b",
+                            "size":  15968,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/lib/relay_common.ps1"
                         }
                     ],
@@ -118,6 +119,15 @@
                      "sha1":  "e2fdd161f35ca1b6db774906e88e266d7f12eab6",
                      "size":  39746073,
                      "url":  "https://cdn.modrinth.com/data/YhmgMVyu/versions/2411kUqF/aether-1.20.1-1.5.2-neoforge.jar",
+                     "server":  "required"
+                 },
+                 {
+                     "filename":  "aetherforge_checker-1.0.0.jar",
+                     "slug":  "aetherforge-checker",
+                     "version":  "1.0.0",
+                     "sha1":  "43fd5ec15a31f0108890126d81f6a4bdf08e913c",
+                     "size":  32655,
+                     "url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/aetherforge_checker-1.0.0.jar",
                      "server":  "required"
                  },
                  {

@@ -1,0 +1,113 @@
+package com.aetherforge.checker.client;
+
+import com.aetherforge.checker.AetherforgeCheckerMod;
+import com.aetherforge.checker.PackVersionConfig;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterClientCommandsEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = AetherforgeCheckerMod.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class ClientEvents {
+    private static Button versionButton = null;
+
+    private ClientEvents() {}
+
+    @SubscribeEvent
+    public static void onScreenInitPost(ScreenEvent.Init.Post event) {
+        Screen screen = event.getScreen();
+        if (!(screen instanceof TitleScreen)) {
+            versionButton = null;
+            return;
+        }
+
+        int btnW = 114;
+        int btnH = 18;
+        int bx = screen.f_96543_ - btnW - 6;
+        int by = 6;
+
+        versionButton = Button.m_253074_(
+                buildButtonLabel(),
+                btn -> Minecraft.m_91087_().m_91152_(new UpdateInfoScreen(screen))
+        ).m_252987_(bx, by, btnW, btnH).m_253136_();
+
+        event.addListener(versionButton);
+    }
+
+    @SubscribeEvent
+    public static void onScreenRenderPost(ScreenEvent.Render.Post event) {
+        Screen screen = event.getScreen();
+        if (!(screen instanceof TitleScreen)) return;
+
+        UpdateCheckService.State st = UpdateCheckService.getState();
+
+        // Обновляем подпись кнопки, как только фоновый поток получит ответ от GitHub
+        if (versionButton != null) {
+            versionButton.m_93666_(buildButtonLabel());
+        }
+
+        if (st == UpdateCheckService.State.UPDATE_AVAILABLE) {
+            if (!UpdateCheckService.isTitleToastShown()) {
+                UpdateCheckService.markTitleToastShown();
+                ClientModBridge.showToast(
+                        "§e▲ Доступна Aetherforge v" + UpdateCheckService.getLatestVersion() + "!",
+                        "Нажми кнопку обновления справа вверху"
+                );
+            }
+
+            // Мягкая пульсирующая золотисто-аметистовая рамка вокруг кнопки обновления и аккуратная полоска-уведомление
+            GuiGraphics g = event.getGuiGraphics();
+            int btnW = 114;
+            int bx = screen.f_96543_ - btnW - 6;
+            int by = 6;
+            double pulse = 0.5 + 0.5 * Math.sin(System.currentTimeMillis() / 320.0);
+            int alpha = (int) (135 + pulse * 115);
+            int glow = (alpha << 24) | 0xF5D08A;
+
+            g.m_280509_(bx - 1, by - 1, bx + btnW + 1, by, glow);
+            g.m_280509_(bx - 1, by + 18, bx + btnW + 1, by + 19, glow);
+            g.m_280509_(bx - 1, by, bx, by + 18, glow);
+            g.m_280509_(bx + btnW, by, bx + btnW + 1, by + 18, glow);
+
+            String alert = "§e▲ Вышла Aetherforge v" + UpdateCheckService.getLatestVersion() + "! §7(у вас v" + PackVersionConfig.getLocalVersion() + ") — жмите кнопку справа вверху";
+            int tw = Minecraft.m_91087_().f_91062_.m_92895_(alert);
+            int ax1 = (screen.f_96543_ - tw) / 2 - 8;
+            int ax2 = ax1 + tw + 16;
+            int ay1 = 26;
+            int ay2 = 40;
+            g.m_280509_(ax1, ay1, ax2, ay2, 0xDF1B142B);
+            g.m_280509_(ax1, ay1, ax2, ay1 + 1, glow);
+            g.m_280509_(ax1, ay2 - 1, ax2, ay2, glow);
+            g.m_280614_(Minecraft.m_91087_().f_91062_, Component.m_237113_(alert), ax1 + 8, ay1 + 3, 0xFFFFFF, true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRegisterClientCommands(RegisterClientCommandsEvent event) {
+        event.getDispatcher().register(
+                Commands.m_82127_("afversion").executes(ctx -> {
+                    Minecraft mc = Minecraft.m_91087_();
+                    mc.execute(() -> mc.m_91152_(new UpdateInfoScreen(null)));
+                    return 1;
+                })
+        );
+    }
+
+    private static Component buildButtonLabel() {
+        String localV = PackVersionConfig.getLocalVersion();
+        return switch (UpdateCheckService.getState()) {
+            case CHECKING -> Component.m_237113_("§7v" + localV + " · ...");
+            case UP_TO_DATE -> Component.m_237113_("§a✓ §fv" + localV);
+            case UPDATE_AVAILABLE -> Component.m_237113_("§e▲ v" + UpdateCheckService.getLatestVersion() + "!");
+            case OFFLINE -> Component.m_237113_("§7v" + localV + " (офлайн)");
+        };
+    }
+}

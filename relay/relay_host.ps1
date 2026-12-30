@@ -9,6 +9,7 @@ Write-Host "==================================================================" 
 
 $shared = Get-SharedConfig
 $local  = Get-LocalConfig
+$relayVer = if ($shared.relay_version) { [string]$shared.relay_version } else { "2.2.2" }
 if (-not $local -or -not (Test-Path -LiteralPath $script:RcloneConfPath) -or -not (Test-Path -LiteralPath $script:PlayitTomlPath)) {
     Write-Host ""
     Write-Host "Сначала пройди 1-минутную первичную настройку через Setup-Relay.bat!" -ForegroundColor Yellow
@@ -19,19 +20,20 @@ if (-not $local -or -not (Test-Path -LiteralPath $script:RcloneConfPath) -or -no
 Ensure-RelayBinaries $shared
 Load-NbtSwap
 
-$nick     = $local.nickname
-$mode     = $local.mode
-$gameDir  = $local.game_dir
-$webhook  = $local.discord_webhook
-$worldDir = if ($mode -eq "lan") { Join-Path $gameDir "saves\$($shared.world_name)" } else { Join-Path $gameDir "world" }
+$nick      = $local.nickname
+$mode      = $local.mode
+$gameDir   = $local.game_dir
+$webhook   = $local.discord_webhook
+$worldDir  = if ($mode -eq "lan") { Join-Path $gameDir "saves\$($shared.world_name)" } else { Join-Path $gameDir "world" }
+$localPackVer = Get-InstalledPackVersion $gameDir
 
-Write-Host "  Хост:  $nick ($mode)" -ForegroundColor Cyan
-Write-Host "  Адрес: $($shared.game_address)" -ForegroundColor Cyan
-Write-Host "  Мир:   $worldDir" -ForegroundColor DarkGray
+Write-Host "  Хост:   $nick ($mode)   |   Relay: v$relayVer   |   Сборка: $(if ($localPackVer) { "v$localPackVer" } else { 'неизвестно' })" -ForegroundColor Cyan
+Write-Host "  Адрес:  $($shared.game_address)" -ForegroundColor Cyan
+Write-Host "  Мир:    $worldDir" -ForegroundColor DarkGray
 Write-Host ""
 
 # ----------------------------------------------------------------------------
-# 0. Автопроверка версии сборки И файлов Aetherforge-Relay на Google Диске!
+# 0. Автопроверка версии сборки, файлов Aetherforge-Relay и защита мира от даунгрейда!
 # ----------------------------------------------------------------------------
 $manCheckTmp = Join-Path $script:LogsDir "pack_manifest.check.json"
 if (Test-Path -LiteralPath $manCheckTmp) { Remove-Item -LiteralPath $manCheckTmp -Force }
@@ -40,15 +42,11 @@ if ($rcMan -eq 0 -and (Test-Path -LiteralPath $manCheckTmp)) {
     try {
         $rm = [System.IO.File]::ReadAllText($manCheckTmp, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
         $packNeedsUpd = $false
-        $curV = ""
-        if ($mode -eq "lan") {
-            $vFile = Join-Path $gameDir "aetherforge_version.json"
-            if (Test-Path -LiteralPath $vFile) {
-                $curV = ([System.IO.File]::ReadAllText($vFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json).version
-            }
-            if ($rm.version -and $curV -ne $rm.version) { $packNeedsUpd = $true }
+        if ($mode -eq "lan" -and $rm.version -and $localPackVer -ne $rm.version) {
+            $packNeedsUpd = $true
         }
         $relayNeedsUpd = $false
+        $remoteRelayVer = if ($rm.PSObject.Properties["relay_version"] -and $rm.relay_version) { [string]$rm.relay_version } else { $relayVer }
         if ($rm.relay_files) {
             foreach ($rf in $rm.relay_files) {
                 $rp = [string]$rf.path
@@ -65,18 +63,19 @@ if ($rcMan -eq 0 -and (Test-Path -LiteralPath $manCheckTmp)) {
             }
         }
         if ($packNeedsUpd -or $relayNeedsUpd) {
-            $curDisp = if ($curV) { "v$curV" } else { "устаревшая" }
+            $curDisp = if ($localPackVer) { "v$localPackVer" } else { "устаревшая" }
             if ($packNeedsUpd) {
                 Write-Host "  [ОБНОВЛЕНИЕ!] Вышла новая версия сборки: v$($rm.version) (у вас $curDisp)!" -ForegroundColor Yellow
             }
             if ($relayNeedsUpd) {
-                Write-Host "  [ОБНОВЛЕНИЕ!] Доступна свежая версия скриптов Aetherforge-Relay!" -ForegroundColor Yellow
+                Write-Host "  [ОБНОВЛЕНИЕ!] Доступен новый Aetherforge-Relay: v$remoteRelayVer (у вас v$relayVer)!" -ForegroundColor Yellow
             }
-            $updAns = Read-Host "  Обновить сборку и эстафету автоматически перед запуском? [Y/n]"
+            $updAns = Read-Host "  Обновить автоматически перед запуском? [Y/n]"
             if ($updAns -eq "" -or $updAns -match '^[yYдД]') {
                 $hostShaBefore = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA1).Hash.ToLower()
                 $updMode = if ($packNeedsUpd -and $relayNeedsUpd) { "All" } elseif ($relayNeedsUpd) { "RelayOnly" } else { "ModpackOnly" }
                 & (Join-Path $PSScriptRoot "update_modpack.ps1") -Auto -Mode $updMode -TargetDir $gameDir
+                $localPackVer = Get-InstalledPackVersion $gameDir
                 $hostShaAfter = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA1).Hash.ToLower()
                 if ($hostShaBefore -ne $hostShaAfter) {
                     Write-Host "  [ИНФО] Скрипт эстафеты обновился — запускаю обновлённую версию..." -ForegroundColor Cyan
@@ -87,6 +86,36 @@ if ($rcMan -eq 0 -and (Test-Path -LiteralPath $manCheckTmp)) {
             Write-Host ""
         }
     } catch {}
+}
+
+# Анти-даунгрейд защита общего мира (не даём старому клиенту случайно открыть мир новой версии!)
+$worldMeta = Get-RemoteWorldMeta
+if ($worldMeta -and $worldMeta.pack_version) {
+    $worldVer = [string]$worldMeta.pack_version
+    $cmp = Compare-SemVer $localPackVer $worldVer
+    if ($cmp -lt 0) {
+        $locDisp = if ($localPackVer) { "v$localPackVer" } else { "не определена" }
+        Write-Host "==================================================================" -ForegroundColor Red
+        Write-Host "  [СТОП! ЗАЩИТА МИРА ОТ ПОРЧИ (ANTI-DOWNGRADE)]" -ForegroundColor Red
+        Write-Host "  Мир в облаке последний раз сохранялся на версии: v$worldVer" -ForegroundColor Yellow
+        Write-Host "  (хост: $($worldMeta.saved_by)), а на этом ПК установлена: $locDisp!" -ForegroundColor Yellow
+        Write-Host "  Запуск более старой сборки может удалить новые предметы и блоки." -ForegroundColor White
+        Write-Host "==================================================================" -ForegroundColor Red
+        $fixAns = Read-Host "  Обновить сборку сейчас и продолжить безопасно? [Y/n]"
+        if ($fixAns -eq "" -or $fixAns -match '^[yYдД]') {
+            & (Join-Path $PSScriptRoot "update_modpack.ps1") -Auto -Mode All -TargetDir $gameDir
+            $localPackVer = Get-InstalledPackVersion $gameDir
+            if ((Compare-SemVer $localPackVer $worldVer) -lt 0) {
+                Write-Host "  ОШИБКА: Версия всё ещё ниже v$worldVer. Выход ради сохранности мира." -ForegroundColor Red
+                Read-Host "Нажми Enter для выхода"
+                exit 1
+            }
+        } else {
+            Write-Host "  Запуск отменён ради сохранности общего мира." -ForegroundColor Yellow
+            Read-Host "Нажми Enter для выхода"
+            exit 0
+        }
+    }
 }
 
 # ----------------------------------------------------------------------------
@@ -371,6 +400,17 @@ try {
 
         if ($uploaded) {
             Write-Host "  OK: Мир успешно выгружен на Google Диск!" -ForegroundColor Green
+            $savedVer = Get-InstalledPackVersion $gameDir
+            if ($savedVer) {
+                $metaObj = [ordered]@{
+                    pack_version  = $savedVer
+                    relay_version = $relayVer
+                    saved_by      = $nick
+                    saved_mode    = $mode
+                    saved_utc     = (Get-Date).ToUniversalTime().ToString("o")
+                }
+                [void](Set-RemoteWorldMeta $metaObj)
+            }
         } else {
             Write-Host "  [ОШИБКА!] Не удалось выгрузить мир на Google Диск! Локальная копия цела в: $worldDir" -ForegroundColor Red
         }

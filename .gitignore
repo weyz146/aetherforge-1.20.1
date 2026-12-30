@@ -1,6 +1,7 @@
 # Mod binaries (download via Releases or download_mods.py / download_mods.ps1)
 client/mods/*.jar
 server/mods/*.jar
+mod-src/*/build/
 *.zip
 *.part
 

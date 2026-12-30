@@ -115,6 +115,9 @@ function Get-InstalledPackInfo([string]$gDir) {
         $info.ModsCount = @(Get-ChildItem -LiteralPath $mDir -Filter "*.jar" -File -ErrorAction SilentlyContinue).Count
     }
     $vFile = Join-Path $gDir "aetherforge_version.json"
+    if (-not (Test-Path -LiteralPath $vFile)) {
+        $vFile = Join-Path $gDir "config\aetherforge_version.json"
+    }
     if (Test-Path -LiteralPath $vFile) {
         try {
             $vObj = [System.IO.File]::ReadAllText($vFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -215,12 +218,14 @@ while ([string]::IsNullOrWhiteSpace($selectedMode)) {
         Write-BoxKV "Сборка Minecraft:" ("$($packInfo.Version)  ->  v$($manifest.version) ($($manifest.mods.Count) модов)") "Yellow" "DarkMagenta"
     }
 
+    $localRelayVer = if ($shared.relay_version) { [string]$shared.relay_version } else { "2.2.2" }
+    $remoteRelayVer = if ($manifest.PSObject.Properties["relay_version"] -and $manifest.relay_version) { [string]$manifest.relay_version } else { $localRelayVer }
     if ($relayTotalCount -eq 0) {
         Write-BoxKV "Aetherforge-Relay:" "Не указан в манифесте" "DarkGray" "DarkMagenta"
     } elseif ($relayOutdatedPreview.Count -eq 0) {
-        Write-BoxKV "Aetherforge-Relay:" ("Актуален ($relayTotalCount/$relayTotalCount файлов) [OK]") "Green" "DarkMagenta"
+        Write-BoxKV "Aetherforge-Relay:" ("v$localRelayVer ($relayTotalCount/$relayTotalCount файлов) — Актуален [OK]") "Green" "DarkMagenta"
     } else {
-        Write-BoxKV "Aetherforge-Relay:" ("Доступно обновление ($($relayOutdatedPreview.Count) из $relayTotalCount файлов)") "Yellow" "DarkMagenta"
+        Write-BoxKV "Aetherforge-Relay:" ("v$localRelayVer -> v$remoteRelayVer ($($relayOutdatedPreview.Count) из $relayTotalCount файлов)") "Yellow" "DarkMagenta"
     }
 
     Write-BoxThinSep "DarkMagenta"

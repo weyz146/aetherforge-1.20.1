@@ -1,24 +1,24 @@
-# AETHERFORGE: RIFT LEGACY v2.2.0 — «Гармония Формы и Духа» (Director's Cut · Forge 1.20.1)
+# AETHERFORGE: RIFT LEGACY v2.2.1 — «Гармония Формы и Духа» (Director's Cut · Forge 1.20.1)
 
-Масштабная сюжетная кооперативная техномагическая RPG-кампания на **200–300 часов**: **единый авторский интерфейс «Мистическая Аркана»** (Minecraft + AE2 + JEI + Heracles + Jade + Sophisticated + Legendary Tooltips), **чёткий пиксельный кириллический шрифт (`Monocraft HD`)**, **полная русская локализация всех модов**, **5 Сфер Развития персонажа (`Pufferfish's Skills`, 95 талантов)**, **живые ветвящиеся диалоги (`VNDialog`, 63 файла, 10 400+ слов, 7 портретов)**, **«Кодекс Архитекторов» (`Patchouli`)**, **336 квестов `Heracles` в 16 главах**, **перекаты (`Combat Roll`) + парирование (`Shield Expansion`) + адаптивные кооп-боссы**, **облачная эстафета хоста** и **самообновляемый 1-клик авто-апдейтер**.
+Масштабная сюжетная кооперативная техномагическая RPG-кампания на **200–300 часов**: **единый авторский интерфейс «Мистическая Аркана»** (Minecraft + AE2 + JEI + Heracles + Jade + Sophisticated + Legendary Tooltips), **чёткий пиксельный кириллический шрифт (`Monocraft HD`)**, **полная русская локализация всех модов**, **5 Сфер Развития персонажа (`Pufferfish's Skills`, 95 талантов)**, **авторский Forge-мод `Aetherforge Version Checker`**, **живые ветвящиеся диалоги (`VNDialog`, 63 файла, 10 400+ слов, 7 портретов)**, **«Кодекс Архитекторов» (`Patchouli`)**, **336 квестов `Heracles` в 16 главах**, **перекаты (`Combat Roll`) + парирование (`Shield Expansion`) + адаптивные кооп-боссы**, **облачная эстафета хоста с защитой мира от даунгрейда** и **автономный 1-файловый авто-апдейтер**.
 
 - **Версия Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
 - **Java:** **Java 17** (Eclipse Temurin / Adoptium 17)
 - **ОЗУ:** на ПК с **16+ ГБ ОЗУ** выделяйте **6–8 ГБ** (`6144–8192 МБ`); на ПК с **8 ГБ ОЗУ** — **4.5–5 ГБ** (`4608–5120 МБ`)
-- **Состав:** **`201` мод на клиенте / `162` на сервере** ([MODLIST.md](./MODLIST.md), дизайн в [DESIGN.md](./DESIGN.md))
+- **Состав:** **`202` мода на клиенте / `163` на сервере** ([MODLIST.md](./MODLIST.md), дизайн в [DESIGN.md](./DESIGN.md))
 
 ---
 
 ## Быстрая установка и 1-клик авто-обновление (без тяжёлых гигабайтных ZIP!)
 
-Начиная с `v2.2.0`, тяжёлые `client.zip`/`server.zip` больше не нужны — все обновления и чистые установки идут через **самообновляемый `Aetherforge-Update.bat`** (зеркало на нашем Google Диске + автоматический резерв с Modrinth/GitHub) и лёгкий релиз **[Releases → v2.2.0](https://github.com/weyz146/aetherforge-1.20.1/releases/tag/v2.2.0)**!
+Начиная с `v2.2.x`, тяжёлые `client.zip`/`server.zip` больше не нужны — все обновления и чистые установки идут через **автономный 1-файловый `Aetherforge-Update.bat`** (зеркало на нашем Google Диске + автоматический резерв с Modrinth/GitHub) и лёгкий релиз **[Releases → v2.2.1](https://github.com/weyz146/aetherforge-1.20.1/releases/tag/v2.2.1)**!
 
 | Задача | Что запустить / скачать | Как работает |
 | :--- | :--- | :--- |
-| **Обновиться до v2.2.0 за 15 сек** *(или установить на TLauncher / Legacy / любой лаунчер)* | **`relay/Aetherforge-Update.bat`** | 1) Сам обновляет файлы `Aetherforge-Relay` (не трогая `secrets/` и `local_config.json`).<br>2) Сверяет все 201 мод по SHA-1 и качает только изменения с Google Диска или Modrinth.<br>3) Применяет конфиги, UI, шрифт, локализацию и 5 Сфер **без вайпа и без сброса настроек**. |
-| **Prism Launcher** *(чистая установка)* | [`Aetherforge-Rift-Legacy-1.20.1-v2.2.mrpack`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.0/Aetherforge-Rift-Legacy-1.20.1-v2.2.mrpack) | Импортируй файл в Prism Launcher — он сам поставит Forge `47.4.32`, скачает все 201 мод и применит весь визуальный пак, локализацию, Кодекс, 5 Сфер и 336 квестов. |
-| **Лёгкий патч конфигов / UI / перевода** | [`Aetherforge-Rift-Legacy-1.20.1-v2.2.0-patch.zip`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.0/Aetherforge-Rift-Legacy-1.20.1-v2.2.0-patch.zip) | Только `overrides/` (`config/`, `kubejs/`, `patchouli_books/` — ~15 МБ) для ручного обновления поверх v2.1. |
+| **Обновиться до v2.2.1 за 15 сек** *(или установить на TLauncher / Legacy / любой лаунчер)* | **[`Aetherforge-Update.bat`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Update.bat)** (`2.3 КБ`) | Работает даже из пустой папки! Красивое меню с выбором режима: **`[1]` Relay + Сборка**, **`[2]` Только сборка**, **`[3]` Только Relay**, **`[4]` Сменить папку**. Сверяет все 202 мода по SHA-1 и обновляет всё **без вайпа и без сброса настроек**. |
+| **Prism Launcher** *(чистая установка)* | [`Aetherforge-Rift-Legacy-1.20.1-v2.2.1.mrpack`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Rift-Legacy-1.20.1-v2.2.1.mrpack) | Импортируй файл в Prism Launcher — он сам поставит Forge `47.4.32`, скачает все 202 мода и применит весь визуальный пак, локализацию, Кодекс, 5 Сфер и 336 квестов. |
+| **Лёгкий патч конфигов / UI / перевода** | [`Aetherforge-Rift-Legacy-1.20.1-v2.2.1-patch.zip`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Rift-Legacy-1.20.1-v2.2.1-patch.zip) | Только `overrides/` (`config/`, `kubejs/`, `patchouli_books/` — ~10 МБ). |
 
 > **Для выделенного сервера / ручной скачки модов:** `powershell -ExecutionPolicy Bypass -File .\download_mods.ps1 -Server` или `python3 download_mods.py --server`.
 
@@ -49,7 +49,13 @@
 
 *(ПКМ по `Свитку Перековки Талантов` сбрасывает все 5 сфер с полным возвратом очков!)*
 
-### 4. Самообновляемая Облачная Эстафета Хоста (`relay/`)
-- **Постоянный адрес игры:** `substrate-vegetarian.tun.ply.gg` · **Simple Voice Chat (UDP):** `substrate-qld.tun.ply.gg:18687`
-- **`Aetherforge-Update.bat` и `Aetherforge-Host.bat`** теперь проверяют не только моды и конфиги, но и **SHA-1 самих скриптов эстафеты** (`relay_files` в `pack_manifest.json`) и обновляют их автоматически — друзьям больше никогда не придётся перекачивать архив `Aetherforge-Relay`!
-- Подробный гайд: **[relay/ПРОЧИТАЙ_МЕНЯ.txt](./relay/ПРОЧИТАЙ_МЕНЯ.txt)** и **[relay/README.md](./relay/README.md)**.
+### 4. Авторский Forge-мод `Aetherforge Version Checker` + Самообновляемая Эстафета (`relay/`)
+- **Встроенный мод [`aetherforge_checker`](./mod-src/aetherforge-checker/):**
+  - В фоновом потоке (0 мс лагов) проверяет GitHub Releases API при запуске игры и показывает статус прямо в Главном меню (`✓ v2.2.1` или пульсирующий баннер `▲ Обновить!`).
+  - По клику или команде **`/afversion`** открывает Центр Версии в стиле «Мистическая Аркана» со списком изменений и кнопкой **«Обновить и выйти»** (сам находит/скачивает `Aetherforge-Update.bat`, запускает его и закрывает Minecraft!).
+  - При входе на сервер двусторонним пакетом сверяет версию клиента и сервера и при рассинхроне выдаёт Toast + кликабельное предупреждение в чате (и уведомляет хоста!).
+- **Облачная Эстафета Хоста (`Relay v2.2.2`):**
+  - **Постоянный адрес игры:** `substrate-vegetarian.tun.ply.gg` · **Simple Voice Chat (UDP):** `substrate-qld.tun.ply.gg:18687`
+  - **Защита мира от даунгрейда (`world_meta.json`):** `Aetherforge-Host.bat` не даст случайно открыть новый мир на старой версии сборки!
+  - **Автономный `Aetherforge-Update.bat`** с красивым интерактивным меню (`[1]` Relay + Сборка / `[2]` Только сборка / `[3]` Только Relay / `[4]` Сменить папку) и контролем версии в `Setup-Relay.bat`.
+  - Подробный гайд: **[relay/ПРОЧИТАЙ_МЕНЯ.txt](./relay/ПРОЧИТАЙ_МЕНЯ.txt)** и **[relay/README.md](./relay/README.md)**.

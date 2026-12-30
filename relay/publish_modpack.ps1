@@ -2,7 +2,7 @@
 # Синхронизирует все моды, overrides_patch.zip, файлы самого Aetherforge-Relay и pack_manifest.json
 # в AetherforgeWorld/modpack/ на Google Диске, чтобы все друзья обновлялись в 1 клик через Aetherforge-Update.bat!
 param(
-    [string]$Version = "2.2.0",
+    [string]$Version = "2.2.1",
     [string]$ModsSourceDir = "",
     [string]$PatchZipPath = ""
 )
@@ -123,9 +123,12 @@ foreach ($relPath in $publicRelayPaths) {
 }
 $sha1Alg.Dispose()
 
+$sharedCfg = Get-SharedConfig
+$relayVersion = if ($sharedCfg.relay_version) { [string]$sharedCfg.relay_version } else { "2.2.2" }
 $patchSha1 = (Get-FileHash -LiteralPath $PatchZipPath -Algorithm SHA1).Hash.ToLower()
 $manifestObj = [ordered]@{
     version             = $Version
+    relay_version       = $relayVersion
     published_utc       = (Get-Date).ToUniversalTime().ToString("o")
     overrides_sha1      = $patchSha1
     overrides_patch_url = "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v$Version/Aetherforge-Rift-Legacy-1.20.1-v$Version-patch.zip"

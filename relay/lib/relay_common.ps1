@@ -143,6 +143,63 @@ function Set-RemoteLock($lockObj) {
     return ($rc -eq 0)
 }
 
+function Compare-SemVer {
+    param([string]$A, [string]$B)
+    $cleanA = if ($A) { ($A.Trim() -replace '^[vV]', '') } else { "0.0.0" }
+    $cleanB = if ($B) { ($B.Trim() -replace '^[vV]', '') } else { "0.0.0" }
+    $pa = @($cleanA -split '[^\d]+' | Where-Object { $_ -ne '' } | ForEach-Object { [int]$_ })
+    $pb = @($cleanB -split '[^\d]+' | Where-Object { $_ -ne '' } | ForEach-Object { [int]$_ })
+    $maxLen = [Math]::Max($pa.Count, $pb.Count)
+    for ($i = 0; $i -lt $maxLen; $i++) {
+        $va = if ($i -lt $pa.Count) { $pa[$i] } else { 0 }
+        $vb = if ($i -lt $pb.Count) { $pb[$i] } else { 0 }
+        if ($va -lt $vb) { return -1 }
+        if ($va -gt $vb) { return 1 }
+    }
+    return 0
+}
+
+function Get-InstalledPackVersion([string]$GameDir) {
+    if (-not $GameDir -or -not (Test-Path -LiteralPath $GameDir)) { return "" }
+    $candidates = @(
+        (Join-Path $GameDir "aetherforge_version.json"),
+        (Join-Path $GameDir "config\aetherforge_version.json")
+    )
+    $best = ""
+    foreach ($vf in $candidates) {
+        if (Test-Path -LiteralPath $vf) {
+            try {
+                $obj = [System.IO.File]::ReadAllText($vf, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+                if ($obj.version) {
+                    $v = [string]$obj.version
+                    if (-not $best -or (Compare-SemVer $v $best) -gt 0) { $best = $v }
+                }
+            } catch {}
+        }
+    }
+    return $best
+}
+
+function Get-RemoteWorldMeta {
+    $tmp = Join-Path $script:LogsDir "world_meta.read.json"
+    if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force }
+    $rc = Invoke-Rclone -Arguments @("copyto", "$($script:RemoteName):world_meta.json", $tmp, "--drive-skip-gdocs", "--retries", "2") -Quiet
+    if ($rc -ne 0 -or -not (Test-Path -LiteralPath $tmp)) { return $null }
+    try {
+        $raw = [System.IO.File]::ReadAllText($tmp, [System.Text.Encoding]::UTF8)
+        if ([string]::IsNullOrWhiteSpace($raw)) { return $null }
+        return ($raw | ConvertFrom-Json)
+    } catch { return $null }
+}
+
+function Set-RemoteWorldMeta($metaObj) {
+    $tmp = Join-Path $script:LogsDir "world_meta.write.json"
+    $json = $metaObj | ConvertTo-Json -Depth 4
+    [System.IO.File]::WriteAllText($tmp, $json, $script:Utf8NoBom)
+    $rc = Invoke-Rclone -Arguments @("copyto", $tmp, "$($script:RemoteName):world_meta.json", "--drive-skip-gdocs", "--retries", "3") -Quiet
+    return ($rc -eq 0)
+}
+
 function Send-DiscordWebhook {
     param(
         [string]$WebhookUrl,

@@ -2,13 +2,14 @@
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "lib\relay_common.ps1")
 
+$shared = Get-SharedConfig
+$rVer = if ($shared.relay_version) { [string]$shared.relay_version } else { "2.2.2" }
 Clear-Host
 Write-Host "==================================================================" -ForegroundColor Magenta
-Write-Host "  AETHERFORGE: RIFT LEGACY v2.0 — Настройка Облачной Эстафеты" -ForegroundColor White
+Write-Host "  AETHERFORGE: RIFT LEGACY — Настройка Эстафеты (Relay v$rVer)" -ForegroundColor White
 Write-Host "==================================================================" -ForegroundColor Magenta
 Write-Host ""
 
-$shared = Get-SharedConfig
 Ensure-RelayBinaries $shared
 Load-NbtSwap
 
@@ -220,6 +221,27 @@ if (Test-Path -LiteralPath $gameDir) {
     Write-Host "  OK: voicechat-server.properties настроен!" -ForegroundColor Green
 } else {
     Write-Host "  Внимание: папка '$gameDir' пока не существует — Voice Chat настроится при первом запуске хоста." -ForegroundColor DarkYellow
+}
+
+Write-Host ""
+Write-Host "[Проверка версий] Сверяю сборку с актуальным манифестом на Google Диске..." -ForegroundColor Cyan
+$setupManTmp = Join-Path $script:LogsDir "setup_manifest.json"
+$rcSm = Invoke-Rclone -Arguments @("copyto", "$($script:RemoteName):modpack/pack_manifest.json", $setupManTmp, "--drive-skip-gdocs", "--retries", "1") -Quiet
+if ($rcSm -eq 0 -and (Test-Path -LiteralPath $setupManTmp)) {
+    try {
+        $sm = [System.IO.File]::ReadAllText($setupManTmp, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+        $curLocV = Get-InstalledPackVersion $gameDir
+        if ($mode -eq "lan" -and $sm.version -and $curLocV -ne $sm.version) {
+            $cDisp = if ($curLocV) { "v$curLocV" } else { "не установлена" }
+            Write-Host "  Актуальная версия сборки: v$($sm.version) (в вашей папке: $cDisp)." -ForegroundColor Yellow
+            $syncNow = Read-Host "  Обновить/установить сборку прямо сейчас через Центр Обновления? [Y/n]"
+            if ($syncNow -eq "" -or $syncNow -match '^[yYдД]') {
+                & (Join-Path $PSScriptRoot "update_modpack.ps1") -Auto -Mode All -TargetDir $gameDir
+            }
+        } else {
+            Write-Host "  OK: Ваша сборка уже актуальна (v$($sm.version))!" -ForegroundColor Green
+        }
+    } catch {}
 }
 
 Write-Host ""
