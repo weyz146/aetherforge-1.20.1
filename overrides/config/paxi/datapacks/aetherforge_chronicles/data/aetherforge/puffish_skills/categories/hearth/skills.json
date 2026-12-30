@@ -7,164 +7,164 @@
              },
     "a1":  {
                "definition":  "h_eat",
-               "x":  -1.6,
-               "y":  -1,
+               "x":  -68,
+               "y":  -42,
                "root":  false
            },
     "a2":  {
                "definition":  "h_eat",
-               "x":  -3.2,
-               "y":  -1.6,
+               "x":  -136,
+               "y":  -68,
                "root":  false
            },
     "a3":  {
                "definition":  "h_heal",
-               "x":  -4.8,
-               "y":  -2.2,
+               "x":  -204,
+               "y":  -92,
                "root":  false
            },
     "a4":  {
                "definition":  "h_heal",
-               "x":  -3,
-               "y":  -3.2,
+               "x":  -128,
+               "y":  -134,
                "root":  false
            },
     "a5":  {
                "definition":  "h_heal",
-               "x":  -4.6,
-               "y":  -3.8,
+               "x":  -196,
+               "y":  -162,
                "root":  false
            },
     "a_cap":  {
                   "definition":  "h_cap_a",
-                  "x":  -6.4,
-                  "y":  -3.4,
+                  "x":  -276,
+                  "y":  -138,
                   "root":  false
               },
     "a6":  {
                "definition":  "h_asc_a1",
-               "x":  -7.9,
-               "y":  -2.1,
+               "x":  -348,
+               "y":  -82,
                "root":  false
            },
     "a7":  {
                "definition":  "h_asc_a2",
-               "x":  -7.9,
-               "y":  -4.7,
+               "x":  -348,
+               "y":  -194,
                "root":  false
            },
     "a_asc":  {
                   "definition":  "h_asc_a",
-                  "x":  -9.5,
-                  "y":  -3.4,
+                  "x":  -424,
+                  "y":  -138,
                   "root":  false
               },
     "b1":  {
                "definition":  "h_hp",
-               "x":  1.6,
-               "y":  -1,
+               "x":  68,
+               "y":  -42,
                "root":  false
            },
     "b2":  {
                "definition":  "h_hp",
-               "x":  3.2,
-               "y":  -1.6,
+               "x":  136,
+               "y":  -68,
                "root":  false
            },
     "b3":  {
                "definition":  "h_hp",
-               "x":  4.8,
-               "y":  -2.2,
+               "x":  204,
+               "y":  -92,
                "root":  false
            },
     "b4":  {
                "definition":  "h_regen",
-               "x":  3,
-               "y":  -3.2,
+               "x":  128,
+               "y":  -134,
                "root":  false
            },
     "b5":  {
                "definition":  "h_regen",
-               "x":  4.6,
-               "y":  -3.8,
+               "x":  196,
+               "y":  -162,
                "root":  false
            },
     "b_cap":  {
                   "definition":  "h_cap_b",
-                  "x":  6.4,
-                  "y":  -3.4,
+                  "x":  276,
+                  "y":  -138,
                   "root":  false
               },
     "b6":  {
                "definition":  "h_asc_b1",
-               "x":  7.9,
-               "y":  -2.1,
+               "x":  348,
+               "y":  -82,
                "root":  false
            },
     "b7":  {
                "definition":  "h_asc_b2",
-               "x":  7.9,
-               "y":  -4.7,
+               "x":  348,
+               "y":  -194,
                "root":  false
            },
     "b_asc":  {
                   "definition":  "h_asc_b",
-                  "x":  9.5,
-                  "y":  -3.4,
+                  "x":  424,
+                  "y":  -138,
                   "root":  false
               },
     "c1":  {
                "definition":  "h_tdmg",
                "x":  0,
-               "y":  1.7,
+               "y":  74,
                "root":  false
            },
     "c2":  {
                "definition":  "h_tres",
-               "x":  -1.5,
-               "y":  2.9,
+               "x":  -64,
+               "y":  134,
                "root":  false
            },
     "c3":  {
                "definition":  "h_refl",
-               "x":  1.5,
-               "y":  2.9,
+               "x":  64,
+               "y":  134,
                "root":  false
            },
     "c4":  {
                "definition":  "h_tdmg",
-               "x":  -1.5,
-               "y":  4.4,
+               "x":  -64,
+               "y":  204,
                "root":  false
            },
     "c5":  {
                "definition":  "h_tres",
-               "x":  1.5,
-               "y":  4.4,
+               "x":  64,
+               "y":  204,
                "root":  false
            },
     "c_cap":  {
                   "definition":  "h_cap_c",
                   "x":  0,
-                  "y":  5.7,
+                  "y":  268,
                   "root":  false
               },
     "c6":  {
                "definition":  "h_asc_c1",
-               "x":  -1.8,
-               "y":  7.1,
+               "x":  -76,
+               "y":  336,
                "root":  false
            },
     "c7":  {
                "definition":  "h_asc_c2",
-               "x":  1.8,
-               "y":  7.1,
+               "x":  76,
+               "y":  336,
                "root":  false
            },
     "c_asc":  {
                   "definition":  "h_asc_c",
                   "x":  0,
-                  "y":  8.6,
+                  "y":  408,
                   "root":  false
               }
 }

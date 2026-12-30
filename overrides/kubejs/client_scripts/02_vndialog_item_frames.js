@@ -63,13 +63,21 @@ function drawBorderRect(g, x1, y1, x2, y2, topColor, bottomColor, leftColor, rig
   g.fill(x2 - 1, y1 + 1, x2, y2 - 1, rightColor | 0)
 }
 
+let afCachedTitleStr = null
+let afTitleTickCounter = 0
+
 function ensureWindowTitle() {
-  if (afTitleSetDone) return
+  if (afTitleTickCounter > 0) {
+    afTitleTickCounter--
+    return
+  }
+  afTitleTickCounter = 90
   try {
     let win = Client.getWindow()
-    if (win) {
-      let ver = '2.2.3'
-      let codename = 'Кристальная Чёткость'
+    if (!win) return
+    if (!afCachedTitleStr) {
+      let ver = '3.1.0'
+      let codename = 'Созвездие Архитекторов'
       try {
         let cfg = JsonIO.read('config/aetherforge_version.json')
         if (cfg) {
@@ -77,12 +85,10 @@ function ensureWindowTitle() {
           if (cfg.codename) codename = String(cfg.codename)
         }
       } catch (ignore) {}
-      win.setTitle('AETHERFORGE: RIFT LEGACY v' + ver + ' — ' + codename + ' (Forge 1.20.1)')
-      afTitleSetDone = true
+      afCachedTitleStr = 'AETHERFORGE: RIFT LEGACY v' + ver + ' — ' + codename + ' (Forge 1.20.1)'
     }
-  } catch (e) {
-    afTitleSetDone = true
-  }
+    win.setTitle(afCachedTitleStr)
+  } catch (e) {}
 }
 
 global.renderVNDialogItemFrames = function (event) {

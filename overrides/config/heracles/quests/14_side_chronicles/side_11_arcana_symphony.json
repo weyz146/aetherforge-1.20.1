@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "side_00_intro"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "ars_nouveau:archmage_spell_book",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "irons_spellbooks:legendary_ink",
+                                            "count":  1
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  8
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Побочка #9 · Сфера Арканы (s09)"
+                                 },
+                    "description":  [
+                                        "Создайте **Книгу Архимага** (*Ars Nouveau*) или **Книгу Драконьей Кожи** (*Iron\u0027s Spellbooks*) — **АСТРА-7** и **Магистр Вейлан** поспорят, что такое магия: музыка или алгоритм (**+1 очко Сферы Арканы**)!"
+                                    ],
+                    "groups":  {
+                                   "Побочные Хроники: Живой Мир":  {
+                                                                       "position":  [
+                                                                                        264,
+                                                                                        -48
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "irons_spellbooks:dragonskin_spell_book",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Симфония Кода и Маны"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

@@ -1,0 +1,62 @@
+{
+    "dependencies":  [
+                         "side_00_intro"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "dummmmmmy:target_dummy",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "minecraft:golden_apple",
+                                            "count":  2
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  6
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Побочка #8 · Сфера Боя (s08)"
+                                 },
+                    "description":  [
+                                        "Поставьте на базе **Тренировочный Манекен** (*MmmMmmMmmMmm*), чтобы замерить DPS — **Валкан**, **Серафина** и **Кай** устроят жаркий спор о лучшей боевой школе и наградят **+1 очком Сферы Боя**!"
+                                    ],
+                    "groups":  {
+                                   "Побочные Хроники: Живой Мир":  {
+                                                                       "position":  [
+                                                                                        264,
+                                                                                        -120
+                                                                                    ]
+                                                                   }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "dummmmmmy:target_dummy",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/octagons.png",
+                    "title":  {
+                                  "text":  "Спор Клинков: Щит или Перекат?"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

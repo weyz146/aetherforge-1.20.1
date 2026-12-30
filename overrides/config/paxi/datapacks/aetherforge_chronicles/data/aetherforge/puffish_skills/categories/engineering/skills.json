@@ -7,164 +7,164 @@
              },
     "a1":  {
                "definition":  "e_pick",
-               "x":  -1.6,
-               "y":  -1,
+               "x":  -68,
+               "y":  -42,
                "root":  false
            },
     "a2":  {
                "definition":  "e_pick",
-               "x":  -3.2,
-               "y":  -1.6,
+               "x":  -136,
+               "y":  -68,
                "root":  false
            },
     "a3":  {
                "definition":  "e_mine",
-               "x":  -4.8,
-               "y":  -2.2,
+               "x":  -204,
+               "y":  -92,
                "root":  false
            },
     "a4":  {
                "definition":  "e_mine",
-               "x":  -3,
-               "y":  -3.2,
+               "x":  -128,
+               "y":  -134,
                "root":  false
            },
     "a5":  {
                "definition":  "e_axe",
-               "x":  -4.6,
-               "y":  -3.8,
+               "x":  -196,
+               "y":  -162,
                "root":  false
            },
     "a_cap":  {
                   "definition":  "e_cap_a",
-                  "x":  -6.4,
-                  "y":  -3.4,
+                  "x":  -276,
+                  "y":  -138,
                   "root":  false
               },
     "a6":  {
                "definition":  "e_asc_a1",
-               "x":  -7.9,
-               "y":  -2.1,
+               "x":  -348,
+               "y":  -82,
                "root":  false
            },
     "a7":  {
                "definition":  "e_asc_a2",
-               "x":  -7.9,
-               "y":  -4.7,
+               "x":  -348,
+               "y":  -194,
                "root":  false
            },
     "a_asc":  {
                   "definition":  "e_asc_a",
-                  "x":  -9.5,
-                  "y":  -3.4,
+                  "x":  -424,
+                  "y":  -138,
                   "root":  false
               },
     "b1":  {
                "definition":  "e_reach",
-               "x":  1.6,
-               "y":  -1,
+               "x":  68,
+               "y":  -42,
                "root":  false
            },
     "b2":  {
                "definition":  "e_reach",
-               "x":  3.2,
-               "y":  -1.6,
+               "x":  136,
+               "y":  -68,
                "root":  false
            },
     "b3":  {
                "definition":  "e_reach",
-               "x":  4.8,
-               "y":  -2.2,
+               "x":  204,
+               "y":  -92,
                "root":  false
            },
     "b4":  {
                "definition":  "e_repair",
-               "x":  3,
-               "y":  -3.2,
+               "x":  128,
+               "y":  -134,
                "root":  false
            },
     "b5":  {
                "definition":  "e_repair",
-               "x":  4.6,
-               "y":  -3.8,
+               "x":  196,
+               "y":  -162,
                "root":  false
            },
     "b_cap":  {
                   "definition":  "e_cap_b",
-                  "x":  6.4,
-                  "y":  -3.4,
+                  "x":  276,
+                  "y":  -138,
                   "root":  false
               },
     "b6":  {
                "definition":  "e_asc_b1",
-               "x":  7.9,
-               "y":  -2.1,
+               "x":  348,
+               "y":  -82,
                "root":  false
            },
     "b7":  {
                "definition":  "e_asc_b2",
-               "x":  7.9,
-               "y":  -4.7,
+               "x":  348,
+               "y":  -194,
                "root":  false
            },
     "b_asc":  {
                   "definition":  "e_asc_b",
-                  "x":  9.5,
-                  "y":  -3.4,
+                  "x":  424,
+                  "y":  -138,
                   "root":  false
               },
     "c1":  {
                "definition":  "e_rng",
                "x":  0,
-               "y":  1.7,
+               "y":  74,
                "root":  false
            },
     "c2":  {
                "definition":  "e_bvel",
-               "x":  -1.5,
-               "y":  2.9,
+               "x":  -64,
+               "y":  134,
                "root":  false
            },
     "c3":  {
                "definition":  "e_cvel",
-               "x":  1.5,
-               "y":  2.9,
+               "x":  64,
+               "y":  134,
                "root":  false
            },
     "c4":  {
                "definition":  "e_rng",
-               "x":  -1.5,
-               "y":  4.4,
+               "x":  -64,
+               "y":  204,
                "root":  false
            },
     "c5":  {
                "definition":  "e_rng",
-               "x":  1.5,
-               "y":  4.4,
+               "x":  64,
+               "y":  204,
                "root":  false
            },
     "c_cap":  {
                   "definition":  "e_cap_c",
                   "x":  0,
-                  "y":  5.7,
+                  "y":  268,
                   "root":  false
               },
     "c6":  {
                "definition":  "e_asc_c1",
-               "x":  -1.8,
-               "y":  7.1,
+               "x":  -76,
+               "y":  336,
                "root":  false
            },
     "c7":  {
                "definition":  "e_asc_c2",
-               "x":  1.8,
-               "y":  7.1,
+               "x":  76,
+               "y":  336,
                "root":  false
            },
     "c_asc":  {
                   "definition":  "e_asc_c",
                   "x":  0,
-                  "y":  8.6,
+                  "y":  408,
                   "root":  false
               }
 }

@@ -2,14 +2,14 @@
     "experience_per_level":  {
                                  "type":  "expression",
                                  "data":  {
-                                              "expression":  "min(round(25 + level * 16 + level ^ 1.45), 500)"
+                                              "expression":  "min(round(18 + level * 12 + level ^ 1.35), 340)"
                                           }
                              },
     "sources":  [
                     {
                         "type":  "puffish_skills:eat_food",
                         "data":  {
-                                     "experience":  "6"
+                                     "experience":  "9"
                                  }
                     }
                 ]

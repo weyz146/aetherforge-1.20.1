@@ -248,7 +248,7 @@ ItemEvents.crafted(event => {
 
   // Очаг и Алхимия: Farmer's Delight, Nether's Delight, зелья, пироги/супы
   if (ns === 'farmersdelight' || ns === 'nethersdelight') {
-    grantSphereXpCapped(p, 'hearth', 12, 4)
+    grantSphereXpCapped(p, 'hearth', 16, 4)
     return
   }
 })
@@ -270,7 +270,7 @@ BlockEvents.broken(event => {
   let bid = String(b.id)
   if (b.hasTag('minecraft:crops') || bid === 'minecraft:nether_wart' || bid === 'minecraft:sweet_berry_bush' ||
       bid.indexOf('farmersdelight:') === 0 && (bid.indexOf('crop') !== -1 || bid.indexOf('tomato') !== -1 || bid.indexOf('cabbage') !== -1 || bid.indexOf('onion') !== -1 || bid.indexOf('rice') !== -1)) {
-    grantSphereXpCapped(p, 'hearth', 6, 3)
+    grantSphereXpCapped(p, 'hearth', 8, 3)
   }
 })
 

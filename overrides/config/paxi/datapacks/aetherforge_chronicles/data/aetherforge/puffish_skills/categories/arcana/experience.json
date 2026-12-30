@@ -2,7 +2,7 @@
     "experience_per_level":  {
                                  "type":  "expression",
                                  "data":  {
-                                              "expression":  "min(round(25 + level * 18 + level ^ 1.5), 550)"
+                                              "expression":  "min(round(20 + level * 13 + level ^ 1.4), 380)"
                                           }
                              },
     "sources":  [
@@ -18,7 +18,7 @@
                                                                                      ]
                                                                   }
                                                    },
-                                     "experience":  "levels * 7"
+                                     "experience":  "levels * 9"
                                  }
                     }
                 ]
