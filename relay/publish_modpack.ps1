@@ -142,7 +142,11 @@ $manifestObj = [ordered]@{
         "config/paxi/datapacks/ashfall_protocol",
         "config/paxi/datapacks/aetherforge_chronicles/data/aetherforge/puffish_skills/categories/resonance",
         "kubejs/assets/minecraft/font/aetherforge_pixel.ttf",
-        "kubejs/assets/minecraft/font/default.json"
+        "kubejs/assets/minecraft/font/default.json",
+        "kubejs/assets/modernui/font/Philosopher-Regular.ttf",
+        "kubejs/assets/modernui/font/Philosopher-Bold.ttf",
+        "kubejs/assets/modernui/font/Philosopher-Italic.ttf",
+        "kubejs/assets/modernui/font/Philosopher-BoldItalic.ttf"
     )
     relay_files         = $manifestRelayFiles
     mods                = $manifestMods

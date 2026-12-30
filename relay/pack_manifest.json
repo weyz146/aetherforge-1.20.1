@@ -1,8 +1,8 @@
 {
     "version":  "2.2.3",
     "relay_version":  "2.2.2",
-    "published_utc":  "2026-12-30T13:12:37.0448332Z",
-    "overrides_sha1":  "f3f9a083459ba11d3d52c8af38dfa40e4b2e061c",
+    "published_utc":  "2026-12-30T13:17:32.6752257Z",
+    "overrides_sha1":  "67ec343d901319a445b71919fa128bc23f6979cc",
     "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.3/Aetherforge-Rift-Legacy-1.20.1-v2.2.3-patch.zip",
     "cleanup_files":  [
                           "kubejs/startup_scripts/01_ashfall_items.js",
@@ -14,7 +14,11 @@
                           "config/paxi/datapacks/ashfall_protocol",
                           "config/paxi/datapacks/aetherforge_chronicles/data/aetherforge/puffish_skills/categories/resonance",
                           "kubejs/assets/minecraft/font/aetherforge_pixel.ttf",
-                          "kubejs/assets/minecraft/font/default.json"
+                          "kubejs/assets/minecraft/font/default.json",
+                          "kubejs/assets/modernui/font/Philosopher-Regular.ttf",
+                          "kubejs/assets/modernui/font/Philosopher-Bold.ttf",
+                          "kubejs/assets/modernui/font/Philosopher-Italic.ttf",
+                          "kubejs/assets/modernui/font/Philosopher-BoldItalic.ttf"
                       ],
     "relay_files":  [
                         {
