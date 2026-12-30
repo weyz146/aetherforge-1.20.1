@@ -2,7 +2,7 @@
 # Синхронизирует все моды, overrides_patch.zip, файлы самого Aetherforge-Relay и pack_manifest.json
 # в AetherforgeWorld/modpack/ на Google Диске, чтобы все друзья обновлялись в 1 клик через Aetherforge-Update.bat!
 param(
-    [string]$Version = "3.0.0",
+    [string]$Version = "3.0.1",
     [string]$ModsSourceDir = "",
     [string]$PatchZipPath = ""
 )

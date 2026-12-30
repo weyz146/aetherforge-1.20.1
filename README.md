@@ -15,7 +15,7 @@
 
 *«Когда Эфирная Кузница раскололась, мир распался на измерения. Шестерни машин остановились, древние руны уснули, а в глубинах Разлома проснулся тот, кто помнит первую искру...»*
 
-[**⬇ Скачать v3.0.0**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest) · [**📜 История версий**](./CHANGELOG.md) · [**📦 Все 201 мод**](./MODLIST.md) · [**☁ Облачная Эстафета**](./relay/README.md) · [**🧩 Мод-движок**](./mod-src/aetherforge-checker/)
+[**⬇ Скачать v3.0.1**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest) · [**📜 История версий**](./CHANGELOG.md) · [**📦 Все 201 мод**](./MODLIST.md) · [**☁ Облачная Эстафета**](./relay/README.md) · [**🧩 Мод-движок**](./mod-src/aetherforge-checker/)
 
 </div>
 
@@ -28,8 +28,8 @@
 | Для кого | Что скачать | Как установить |
 | :--- | :--- | :--- |
 | **Обновиться / TLauncher / Legacy / любой лаунчер** *(рекомендуется)* | [**`Aetherforge-Update.bat`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Update.bat) (`2.3 КБ`) | Положи в пустую папку и кликни дважды. В красивом меню выбери **`[2]` Только сборка** (для игры) или **`[1]` Relay + Сборка** (если хостишь). |
-| **Prism Launcher** *(чистая установка)* | [**`Aetherforge-Rift-Legacy-1.20.1-v3.0.0.mrpack`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v3.0.0.mrpack) | Перетащи `.mrpack` в Prism Launcher — он сам поставит **Forge `47.4.32`**, скачает все **201 мод** и применит весь визуал, перевод и квесты. |
-| **Лёгкий ручной патч** *(только конфиги / UI / сюжет)* | [**`Aetherforge-Rift-Legacy-1.20.1-v3.0.0-patch.zip`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v3.0.0-patch.zip) | Только `overrides/` (~20 МБ) поверх установленной сборки `v2.2.x` / `v2.3.x`. |
+| **Prism Launcher** *(чистая установка)* | [**`Aetherforge-Rift-Legacy-1.20.1-v3.0.1.mrpack`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v3.0.1.mrpack) | Перетащи `.mrpack` в Prism Launcher — он сам поставит **Forge `47.4.32`**, скачает все **201 мод** и применит весь визуал, перевод и квесты. |
+| **Лёгкий ручной патч** *(только конфиги / UI / сюжет)* | [**`Aetherforge-Rift-Legacy-1.20.1-v3.0.1-patch.zip`**](https://github.com/weyz146/aetherforge-1.20.1/releases/latest/download/Aetherforge-Rift-Legacy-1.20.1-v3.0.1-patch.zip) | Только `overrides/` (~20 МБ) поверх установленной сборки `v2.2.x` / `v2.3.x` / `v3.0.0`. |
 
 <details>
 <summary><b>🛠 Системные требования, Java 17 и настройка ОЗУ (нажми, чтобы раскрыть)</b></summary>
@@ -51,11 +51,11 @@
 
 ```mermaid
 flowchart LR
-    A0["✦ Пролог<br/>Эфирофон и Пробуждение"] --> A1["⚙ Акт I: Латунный Завет<br/>Overworld · Create · Ars Nouveau"]
-    A1 --> A2["🌲 Акт II: Сломанные Крылья<br/>Twilight · Aether · Thermal · F&A"]
+    A0["✦ Пролог<br/>Эфирофон и Пробуждение"] --> A1["⚙ Акт I: Латунный Завет<br/>Overworld · Twilight Forest · Create · Ars"]
+    A1 --> A2["☁ Акт II: Сломанные Крылья<br/>The Aether · Nether · Thermal · F&A"]
     A2 --> A3["🕳 Акт III: Архивы Подземелий<br/>Undergarden · Mekanism · AE2 · Botania"]
-    A3 --> A4["🔥 Акт IV: Проект Семя<br/>Otherside · Alex's Caves · Реактор"]
-    A4 --> A5["⚡ Акт V–VI: Раскол и Концовки<br/>The End · 6 Сфер · Сердце / Корона"]
+    A3 --> A4["🔥 Акт IV: Проект Семя<br/>The End · Otherside · Alex's Caves · Атом"]
+    A4 --> A5["⚡ Акт V–VI: Раскол и Концовки<br/>6 Сфер Синтеза · Сердце / Корона · Постгейм"]
     A5 --> A7["🌌 Акт VII: Протокол Омега<br/>Fusion · SPS · 6 Пещер · Гефест IV · Пантеон"]
     A7 --> A8["👑 Акт VIII: Вечные Архитекторы<br/>Совет Семи · Второй Круг · Монолит Вечности"]
 
@@ -155,7 +155,7 @@ flowchart LR
 
 - **Авторский Forge-мод [`aetherforge_checker` v1.1.1](./mod-src/aetherforge-checker/):**
   - **Кинематография и анимации:** анимированные баннеры всех 8 Актов и 6 измерений с леттербоксом поверх всего HUD (в духе *Hollow Knight / Dark Souls*), алая виньетка + дрожание камеры на Фазе Ярости боссов (45% HP) и барьерах Разлома, живая звёздная пыльца в Главном меню и команда предпросмотра **`/afdemo`**.
-  - Проверяет GitHub Releases API в фоне (0 мс лагов) и показывает статус прямо в Главном меню (`✓ v3.0.0` или пульсирующий баннер обновления).
+  - Проверяет GitHub Releases API в фоне (0 мс лагов) и показывает статус прямо в Главном меню (`✓ v3.0.1` или пульсирующий баннер обновления).
   - Команда **`/afversion`** или клик по кнопке открывает **Центр Версии** со списком изменений и кнопкой **«Обновить и выйти»** (автозапуск `Aetherforge-Update.bat`).
   - Двусторонне сверяет версии клиента и сервера при подключении.
 - **Облачная Эстафета Хоста ([`relay/`](./relay/README.md)):**

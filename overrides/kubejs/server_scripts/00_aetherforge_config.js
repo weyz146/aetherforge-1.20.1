@@ -5,7 +5,7 @@
 
 global.AETHERFORGE_CONFIG = {
   packName: 'AETHERFORGE: RIFT LEGACY',
-  packVersion: '3.0.0',
+  packVersion: '3.0.1',
 
   enableStarterKit: true,
   enableStoryChronicles: true,
@@ -692,7 +692,7 @@ global.AETHERFORGE_CONFIG = {
       key: 'act7_iteration_zero_unlocked',
       title: '§d✦ АКТ VII ЗАВЕРШЁН — ТАЙНА ИТЕРАЦИИ #0 РАСКРЫТА! ✦',
       lines: [
-        '§7[АРХИВ #00] §f«Аврелий — Первый Архитектор — держал Разлом тысячу лет в броне Предвестника...»',
+        '§7[АРХИВ #00] §f«Под ядром Рея спал чёрный ящик Аврелия — создателя Эфирокузни из Ночи Разлома...»',
         '§e▶ Открыт финальный §6Акт VIII: Вечные Архитекторы§e! Откройте §bЭфирофон §eи соберите §dСовет Семи§e!'
       ]
     },
@@ -716,7 +716,7 @@ global.AETHERFORGE_CONFIG = {
       key: 'act8_eternal_monolith_complete',
       title: '§6★★★ АКТ VIII ЗАВЕРШЁН — МОНОЛИТ ВЕЧНЫХ АРХИТЕКТОРОВ ВОЗДВИГНУТ! ★★★',
       lines: [
-        '§d[ВЕЧНАЯ ЛЕТОПИСЬ] §fТысячелетняя вахта Аврелия сдана. Все восемь Актов §eAETHERFORGE: RIFT LEGACY §fпокорены!',
+        '§d[ВЕЧНАЯ ЛЕТОПИСЬ] §fВахта Аврелия и Рея сдана с честью. Все восемь Актов §eAETHERFORGE: RIFT LEGACY §fпокорены!',
         '§bОткройте §eЭфирофон §bдля торжественного прощального финала со всеми семью героями!'
       ]
     }

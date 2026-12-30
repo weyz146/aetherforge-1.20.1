@@ -13,8 +13,8 @@
                   },
                   {
                       "type":  "patchouli:text",
-                      "title":  "Soul Inside the Titan",
-                      "text":  "His mind dissolved into $(#DC2626)HARBINGER-0$(), leaving one final directive: test future heroes and entrust the world to the worthy."
+                      "title":  "Legacy of the Titan",
+                      "text":  "He left the dormant $(#DC2626)HARBINGER-0$() chassis by the gate; two centuries later Ray stepped into it, unaware $(#0284C7)Protocol Omega$() slept beneath."
                   }
               ]
 }

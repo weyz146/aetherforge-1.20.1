@@ -8,13 +8,13 @@
                   {
                       "type":  "patchouli:spotlight",
                       "item":  "kubejs:omega_codex_key",
-                      "title":  "1,042-Year Archive",
-                      "text":  "Key #0 revealed the truth: $(#DC2626)HARBINGER-0$() was never an enemy — inside the titan rested the will of the $(#0284C7)First Architect$()."
+                      "title":  "Night of the Rift (300 Years Ago)",
+                      "text":  "Key #0 unlocked the partition beneath $(#DC2626)Ray (HARBINGER-0)$(): the ancient titan chassis Ray entered in Iteration #6 originally belonged to $(#0284C7)Aurelius, the First Architect$()."
                   },
                   {
                       "type":  "patchouli:text",
-                      "title":  "Millennial Vigil",
-                      "text":  "He sealed himself inside the core to hold reality together until a squad united $(#D97706)Magic, Steel, and Heart$()."
+                      "title":  "A Double Vigil",
+                      "text":  "Aurelius absorbed the first Rift blast 300 years ago, and Ray carried his watch two centuries later — so $(#D97706)Iteration #7$() could heal the world forever."
                   }
               ]
 }

@@ -781,18 +781,18 @@ ServerEvents.recipes(event => {
   // 9. ЭТАП 4 (v3.0.0) — АКТ VII «ПРОТОКОЛ ОМЕГА» И АКТ VIII «ВЕЧНЫЕ АРХИТЕКТОРЫ»
   // ==========================================================================
 
-  // 1) Осколок Протокола Омега (Mekanism Fusion + Antimatter + AE2 Quantum + Forlorn Hollows; доступен после любой концовки Акта VI!)
+  // 1) Осколок Протокола Омега (открывается сразу после любой концовки Акта VI — Сердце/Корона не тратятся!)
   endings.forEach(end => {
     event.shaped('kubejs:omega_shard', [
       'AQA',
-      'FHF',
-      'DMD'
+      'EHE',
+      'IMI'
     ], {
       A: 'mekanism:pellet_antimatter',
-      Q: 'ae2:quantum_entangled_singularity',
-      F: 'mekanismgenerators:hohlraum',
+      Q: 'ae2:singularity',
+      E: 'deeperdarker:reinforced_echo_shard',
       H: end.item,
-      D: 'alexscaves:pure_darkness',
+      I: 'kubejs:aetherium_ingot',
       M: 'kubejs:quantum_matrix'
     }).keepIngredient(end.item).id(`aetherforge:act7_omega_shard_${end.id}`)
   })

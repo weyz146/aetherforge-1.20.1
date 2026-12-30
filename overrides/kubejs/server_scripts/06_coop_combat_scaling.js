@@ -290,8 +290,18 @@ PlayerEvents.tick(event => {
       pdata.putBoolean(dimKey, true)
       let srv = p.server
       if (srv) {
+        let dimRuNames = {
+          'twilightforest:twilight_forest': 'Сумеречный Лес',
+          'minecraft:the_nether': 'Незер',
+          'aether:the_aether': 'Небесный Эфир',
+          'undergarden:undergarden': 'Подземный Сад',
+          'deeperdarker:otherside': 'Изнанка (Otherside)',
+          'minecraft:the_end': 'Край',
+          'irons_spellbooks:pocket_dimension': 'Карманное Измерение Арканы'
+        }
+        let dimLabel = dimRuNames[dimId] || (dimId.indexOf('spatial_storage') !== -1 ? 'Пространственное Хранилище AE2' : dimId)
         srv.runCommandSilent(`puffish_skills points add ${p.username} aetherforge:explorer 1`)
-        p.tell(Text.of(`§b🧭 [ПУТЕШЕСТВЕННИК] §fВы ступили в новое измерение (§e${dimId}§f) — получено §a+1 очко Сферы Путешественника§f! Нажмите §eU§f.`))
+        p.tell(Text.of(`§b🧭 [ПУТЕШЕСТВЕННИК] §fВы открыли новое измерение (§e${dimLabel}§f) — получено §a+1 очко Сферы Путешественника§f! Нажмите §eU§f.`))
         srv.runCommandSilent(`playsound minecraft:ui.toast.challenge_complete player ${p.username} ${p.x} ${p.y} ${p.z} 0.55 1.25`)
       }
     }

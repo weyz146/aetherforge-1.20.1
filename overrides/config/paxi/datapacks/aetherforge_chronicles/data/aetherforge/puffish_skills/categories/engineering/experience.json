@@ -37,7 +37,7 @@
                                                                                      ]
                                                                   }
                                                    },
-                                     "experience":  "if(silk_touch, 0, if(is_ore, 8, 0))"
+                                     "experience":  "(!silk_touch \u0026 is_ore) * 8"
                                  }
                     },
                     {

@@ -9,6 +9,31 @@
 let afDialogFieldsCache = null
 let afDialogRenderErrLogged = false
 let afTitleSetDone = false
+let afTooltipMethodCache = null
+let afTooltipMethodChecked = false
+
+function invokeSafeItemTooltip(g, font, stack, mx, my) {
+  if (!afTooltipMethodChecked) {
+    afTooltipMethodChecked = true
+    try {
+      let cls = g.getClass()
+      let fontCls = Java.loadClass('net.minecraft.client.gui.Font')
+      let stackCls = Java.loadClass('net.minecraft.world.item.ItemStack')
+      let intType = Java.type('java.lang.Integer').TYPE
+      try {
+        afTooltipMethodCache = cls.getMethod('m_280153_', fontCls, stackCls, intType, intType)
+      } catch (e1) {
+        afTooltipMethodCache = cls.getMethod('renderTooltip', fontCls, stackCls, intType, intType)
+      }
+    } catch (e2) {
+      afTooltipMethodCache = null
+    }
+  }
+  if (afTooltipMethodCache) {
+    let IntCls = Java.type('java.lang.Integer')
+    afTooltipMethodCache.invoke(g, [font, stack, IntCls.valueOf(mx | 0), IntCls.valueOf(my | 0)])
+  }
+}
 
 function getDialogFields(screenClass) {
   if (afDialogFieldsCache) return afDialogFieldsCache
@@ -151,13 +176,9 @@ global.renderVNDialogItemFrames = function (event) {
       curX += itemSize + spacing
     }
 
-    // 3. Повторно рендерим тултип поверх всех рамок
+    // 3. Повторно рендерим тултип поверх всех рамок (без конфликта перегрузок Rhino!)
     if (hoveredStack) {
-      if (typeof g.m_280153_ === 'function') {
-        g.m_280153_(font, hoveredStack, mouseX | 0, mouseY | 0)
-      } else {
-        g.renderTooltip(font, hoveredStack, mouseX | 0, mouseY | 0)
-      }
+      invokeSafeItemTooltip(g, font, hoveredStack, mouseX, mouseY)
     }
   } catch (err) {
     if (!afDialogRenderErrLogged) {

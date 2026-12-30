@@ -4,8 +4,8 @@
 // Позволяет обновлять сборку (новые главы сюжета, побочные хроники, квесты,
 // Кодекс, баланс, UI и 5 Сфер Развития) ПРЯМО В СУЩЕСТВУЮЩЕМ МИРЕ без вайпа!
 
-let AF_SCHEMA_VERSION = 300
-let AF_SCHEMA_LABEL = 'v3.0.0 — Вечные Архитекторы'
+let AF_SCHEMA_VERSION = 301
+let AF_SCHEMA_LABEL = 'v3.0.1 — Живые Сферы и Чистый Канон'
 
 let AF_SYNC_STORY_TAGS = [
   'af_seen_d01', 'af_seen_d02', 'af_seen_d03', 'af_seen_d04', 'af_seen_d06',

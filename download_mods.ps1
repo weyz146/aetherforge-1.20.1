@@ -14,7 +14,7 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Mrpack = Join-Path $Root "Aetherforge-Rift-Legacy-1.20.1-v3.0.0.mrpack"
+$Mrpack = Join-Path $Root "Aetherforge-Rift-Legacy-1.20.1-v3.0.1.mrpack"
 if (-not (Test-Path $Mrpack)) {
   Write-Error "File not found: $Mrpack"
   exit 1
