@@ -4,8 +4,8 @@
 // Позволяет обновлять сборку (новые главы сюжета, побочные хроники, квесты,
 // Кодекс, баланс, UI и 5 Сфер Развития) ПРЯМО В СУЩЕСТВУЮЩЕМ МИРЕ без вайпа!
 
-let AF_SCHEMA_VERSION = 310
-let AF_SCHEMA_LABEL = 'v3.1.0 — Созвездие Архитекторов'
+let AF_SCHEMA_VERSION = 320
+let AF_SCHEMA_LABEL = 'v3.2.0 — Симфония Разлома'
 
 let AF_SYNC_STORY_TAGS = [
   'af_seen_d01', 'af_seen_d02', 'af_seen_d03', 'af_seen_d04', 'af_seen_d06',
@@ -20,7 +20,8 @@ let AF_SYNC_STORY_TAGS = [
   'af_seen_d51', 'af_seen_d52', 'af_seen_d53', 'af_seen_d54', 'af_seen_d55',
   'af_met_veylan', 'af_met_seraphina', 'af_met_valkan', 'af_met_kai', 'af_met_echo6',
   'af_seen_s01', 'af_seen_s02', 'af_seen_s03', 'af_seen_s04', 'af_seen_s05', 'af_seen_s06', 'af_seen_s07',
-  'af_seen_s08', 'af_seen_s09', 'af_seen_s10', 'af_seen_s11', 'af_seen_s12'
+  'af_seen_s08', 'af_seen_s09', 'af_seen_s10', 'af_seen_s11', 'af_seen_s12',
+  'af_seen_x01', 'af_seen_x02', 'af_seen_x03', 'af_seen_x04'
 ]
 
 PlayerEvents.loggedIn(event => {
@@ -85,6 +86,10 @@ PlayerEvents.loggedIn(event => {
 
     if (prevVer < 310) {
       player.tell(Text.of('§d✦ Новинка v3.1.0 «Созвездие Архитекторов»: §f5 Сфер Развития (§eU§f) развёрнуты в полноценные §bтрёхкрылые созвездия (140 узлов)§f с улучшенной кривой XP, расширены финал Акта VIII, побочки §a#8–#12 §fи привальные беседы со всеми союзниками!'))
+    }
+
+    if (prevVer < 320) {
+      player.tell(Text.of('§6✦ Новинка v3.2.0 «Симфония Разлома»: §fзвёздные фоны и резные рамки созвездий (§eU§f), §b6 авторских стерео-звуков кинематографии§f, §cактовый баланс боссов и Apotheosis§f, §d4 секретные хроники §fи альтернативные техно/маг-пути Актов VII–VIII!'))
     }
 
     player.tell(Text.of('§8========================================================'))

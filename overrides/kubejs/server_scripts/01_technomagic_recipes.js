@@ -914,4 +914,65 @@ ServerEvents.recipes(event => {
     .keepIngredient('kubejs:architect_worldseed')
     .keepIngredient('kubejs:astral_astrolabe')
     .id('aetherforge:act8_eternal_monolith')
+
+  // ==========================================================================
+  // 10. АЛЬТЕРНАТИВНЫЕ ТЕХНО- И МАГ-ПУТИ (v3.2 — строго внутри своих Актов!)
+  //     Награждают автоматизацию Create и мастерство магов без пропуска Актов!
+  // ==========================================================================
+
+  // А) Конвейерная линия Create Sequenced Assembly для Квантовой Матрицы (выход ×3 вместо ×2!)
+  event.recipes.create.sequenced_assembly([
+    Item.of('3x kubejs:quantum_matrix').withChance(100.0)
+  ], 'kubejs:chrono_core', [
+    event.recipes.create.deploying(incCore, [incCore, 'alexscaves:scarlet_neodymium_ingot']),
+    event.recipes.create.deploying(incCore, [incCore, 'mekanism:pellet_polonium']),
+    event.recipes.create.deploying(incCore, [incCore, 'ae2:singularity']),
+    event.recipes.create.deploying(incCore, [incCore, 'kubejs:aetherium_ingot']),
+    event.recipes.create.deploying(incCore, [incCore, 'mekanism:ultimate_control_circuit']),
+    event.recipes.create.pressing(incCore, incCore)
+  ]).transitionalItem(incCore).loops(1).id('aetherforge:alt_quantum_matrix_assembly')
+
+  // Б) Сверхнагретое смешивание Create для Осколка Омега (Акт VII: экономит ресурсы при авто-линии, выход ×2!)
+  endings.forEach(end => {
+    event.recipes.create.mixing('2x kubejs:omega_shard', [
+      'mekanism:pellet_antimatter',
+      'ae2:singularity',
+      '2x deeperdarker:reinforced_echo_shard',
+      '2x kubejs:aetherium_ingot',
+      'kubejs:quantum_matrix',
+      end.item
+    ]).superheated().id(`aetherforge:alt_omega_shard_mixing_${end.id}`)
+  })
+
+  // В) Алхимическая Сверхнагретая Призма Шести Пещер (Create + Мана-шестерня, экономит AE2 Singularity!)
+  event.recipes.create.mixing('kubejs:primordial_prism', [
+    'alexscaves:scarlet_neodymium_ingot',
+    'alexscaves:azure_neodymium_ingot',
+    'alexscaves:tectonic_shard',
+    'alexscaves:uranium',
+    'alexscaves:pearl',
+    'alexscaves:pure_darkness',
+    'alexscaves:sweet_tooth',
+    'kubejs:mana_infused_gear',
+    'kubejs:aetherium_ingot'
+  ]).superheated().id('aetherforge:alt_primordial_prism_mixing')
+
+  // Г) Чисто магический путь для Печати Кузницы Богов (Архимаг + Драконья книга + Кость Гайи не тратятся!)
+  event.shaped('kubejs:hephaestus_emblem', [
+    'DGD',
+    'BMR',
+    'IEI'
+  ], {
+    D: 'forbidden_arcanus:dark_nether_star',
+    G: 'botania:gaia_ingot',
+    B: 'ars_nouveau:archmage_spell_book',
+    M: 'botania:dice',
+    R: 'irons_spellbooks:dragonskin_spell_book',
+    I: 'kubejs:aetherium_ingot',
+    E: 'irons_spellbooks:eldritch_manuscript'
+  })
+    .keepIngredient('ars_nouveau:archmage_spell_book')
+    .keepIngredient('irons_spellbooks:dragonskin_spell_book')
+    .keepIngredient('botania:dice')
+    .id('aetherforge:alt_hephaestus_emblem_archmage')
 })

@@ -69,6 +69,20 @@ EntityEvents.death(event => {
     let bossName = AF_BOSS_ID_SET[eid]
     let killerName = killer ? killer.username : 'Отряд Архитекторов'
     srv.tell(Text.of(`§6★ [ЗАЛ ТРОФЕЕВ] §e${bossName} §fповержен! §7(Победитель: §b${killerName}§7 · Прогресс: §a${slainList.length}/30§7)`))
+    // Секретная хроника #4: 15 из 30 боссов Зала Трофеев (Экватор Легенд!)
+    if (slainList.length >= 15 && global.afQueueSecretDialog) {
+      srv.players.forEach(p => {
+        if (!p.persistentData.getBoolean('af_seen_x04')) {
+          global.afQueueSecretDialog(
+            p,
+            'x04_secret_trophy_master',
+            'af_seen_x04',
+            'Валкан, Серафина и Лира (Секрет!)',
+            'Половина Зала Трофеев (15/30 боссов) покорена — торжественный салют команды!'
+          )
+        }
+      })
+    }
   }
 
   // Кооперативный боевой бафф и честная награда за участие всем игрокам в радиусе 48 блоков

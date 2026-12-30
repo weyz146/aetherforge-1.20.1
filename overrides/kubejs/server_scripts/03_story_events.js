@@ -7,7 +7,7 @@
 // 3. Сюжетные Барьеры Разлома на порталы в The Aether (до Печати I) и Otherside (до Печати III)
 // 4. Триггеры на 6 измерений, боссов, техно/маг-прорывы, Печати, Сферы, Концовки и 7 Побочных веток
 
-function queueDialogForPlayer(player, dialogId, tagName, sender, preview, isSide) {
+function queueDialogForPlayer(player, dialogId, tagName, sender, preview, isSide, isSecret) {
   let pdata = player.persistentData
   if (tagName && pdata.getBoolean(tagName)) return
 
@@ -28,7 +28,11 @@ function queueDialogForPlayer(player, dialogId, tagName, sender, preview, isSide
   let qInfo = list.length > 1 ? ` §8(в очереди: ${list.length})` : ''
 
   player.tell(Text.of('§8--------------------------------------------------------'))
-  if (isSide) {
+  if (isSecret) {
+    player.tell(Text.of(`§d★ [СЕКРЕТНАЯ ХРОНИКА] §e${sender}${qInfo}`))
+    player.tell(Text.of(`§7«${preview}»`))
+    player.tell(Text.of('§d▶ Нажмите §eПКМ по Эфирофону§d — вы открыли редкую секретную сцену!'))
+  } else if (isSide) {
     player.tell(Text.of(`§2✦ [ПОБОЧНАЯ ХРОНИКА] §a${sender}${qInfo}`))
     player.tell(Text.of(`§7«${preview}»`))
     player.tell(Text.of('§a▶ Нажмите §eПКМ по Эфирофону§a, чтобы отвлечься на побочную историю!'))
@@ -41,9 +45,13 @@ function queueDialogForPlayer(player, dialogId, tagName, sender, preview, isSide
 
   let srv = player.server
   if (srv) {
-    let snd = isSide ? 'minecraft:entity.experience_orb.pickup' : 'minecraft:block.amethyst_block.chime'
-    srv.runCommandSilent(`playsound ${snd} player ${player.username} ~ ~ ~ 0.9 1.15`)
+    let snd = isSecret ? 'aetherforge:secret_discovery' : (isSide ? 'minecraft:entity.experience_orb.pickup' : 'aetherforge:aetherphone_ring')
+    srv.runCommandSilent(`playsound ${snd} player ${player.username} ~ ~ ~ 0.9 1.0`)
   }
+}
+
+global.afQueueSecretDialog = function (player, dialogId, tagName, sender, preview) {
+  queueDialogForPlayer(player, dialogId, tagName, sender, preview, false, true)
 }
 
 // 1. Стартовый «Набор Экспедиции» + Пролог-связь с АСТРОЙ-7
@@ -72,6 +80,7 @@ PlayerEvents.loggedIn(event => {
 
     if (player.server) {
       player.server.runCommandSilent(`afcinematic banner ${player.username} arcane 110 0.5 true ✦ ПРОЛОГ · ПРОБУЖДЕНИЕ ✦|Aetherforge: Rift Legacy — Итерация #7`)
+      player.server.runCommandSilent(`playsound aetherforge:cinematic_act player ${player.username} ~ ~ ~ 0.85 1.0`)
     }
 
     if (cfg.enableDialogTriggers) {
@@ -229,7 +238,7 @@ PlayerEvents.tick(event => {
     }
     if (dimBanners[dim]) {
       player.server.runCommandSilent(`afcinematic banner ${player.username} ${dimBanners[dim]}`)
-      player.server.runCommandSilent(`playsound minecraft:ambient.cave player ${player.username} ${player.x} ${player.y} ${player.z} 0.55 0.9`)
+      player.server.runCommandSilent(`playsound aetherforge:cinematic_dimension player ${player.username} ${player.x} ${player.y} ${player.z} 0.9 1.0`)
     }
   }
 })
@@ -245,13 +254,14 @@ PlayerEvents.inventoryChanged(event => {
 
   let itemId = String(event.item.id)
 
-  // А) Диалог на Эфирофон (основной сюжет или побочная хроника)
+  // А) Диалог на Эфирофон (основной сюжет, побочная или секретная хроника)
   if (cfg.enableDialogTriggers) {
     let itemDialog = cfg.itemDialogs[itemId]
     if (itemDialog) {
       let isSide = Boolean(itemDialog.side)
+      let isSecret = Boolean(itemDialog.secret)
       srv.players.forEach(p => {
-        queueDialogForPlayer(p, itemDialog.dialog, itemDialog.tag, itemDialog.sender, itemDialog.preview, isSide)
+        queueDialogForPlayer(p, itemDialog.dialog, itemDialog.tag, itemDialog.sender, itemDialog.preview, isSide, isSecret)
       })
     }
   }
@@ -290,8 +300,10 @@ PlayerEvents.inventoryChanged(event => {
           p.potionEffects.add('minecraft:regeneration', 200, 1, false, true)
           p.potionEffects.add('minecraft:absorption', 600, 1, false, true)
           if (actCin) {
+            let isFinale = (itemId === 'kubejs:eternal_monolith' || itemId === 'kubejs:aetherforge_heart' || itemId === 'kubejs:singularity_crown')
+            let cue = isFinale ? 'aetherforge:cinematic_victory' : 'aetherforge:cinematic_act'
             srv.runCommandSilent(`afcinematic banner ${p.username} ${actCin}`)
-            srv.runCommandSilent(`playsound minecraft:ui.toast.challenge_complete player ${p.username} ${p.x} ${p.y} ${p.z} 0.9 1.0`)
+            srv.runCommandSilent(`playsound ${cue} player ${p.username} ${p.x} ${p.y} ${p.z} 0.95 1.0`)
           }
           if (itemId === 'kubejs:eternal_monolith') {
             p.potionEffects.add('minecraft:hero_of_the_village', 3600, 1, false, true)
@@ -320,7 +332,7 @@ EntityEvents.death(event => {
     let bossDialog = cfg.bossKillDialogs[eid]
     if (bossDialog && killer.server) {
       killer.server.players.forEach(p => {
-        queueDialogForPlayer(p, bossDialog.dialog, bossDialog.tag, bossDialog.sender, bossDialog.preview, Boolean(bossDialog.side))
+        queueDialogForPlayer(p, bossDialog.dialog, bossDialog.tag, bossDialog.sender, bossDialog.preview, Boolean(bossDialog.side), Boolean(bossDialog.secret))
       })
     }
   }

@@ -5,7 +5,7 @@
 
 global.AETHERFORGE_CONFIG = {
   packName: 'AETHERFORGE: RIFT LEGACY',
-  packVersion: '3.1.0',
+  packVersion: '3.2.0',
 
   enableStarterKit: true,
   enableStoryChronicles: true,
@@ -68,6 +68,13 @@ global.AETHERFORGE_CONFIG = {
       tag: 'af_seen_d29',
       sender: 'Серафина и Валкан',
       preview: 'Дракон Края повержен — путь к Цитадели Стража Края открыт!'
+    },
+    'minecraft:warden': {
+      dialog: 'x03_secret_warden_hunter',
+      tag: 'af_seen_x03',
+      sender: 'Эхо-Шесть и Кай (Секрет!)',
+      preview: 'Вы реально сразили самого Хранителя Изнанки?!',
+      secret: true
     }
   },
 
@@ -615,6 +622,21 @@ global.AETHERFORGE_CONFIG = {
       sender: 'АСТРА-7, Валкан и Серафина',
       preview: 'Большой праздничный пир отряда за столом Farmer\'s Delight!',
       side: true
+    },
+    // --- СЕКРЕТНЫЕ ХРОНИКИ (secret: true — фиолетовая вспышка + арфа!) ---
+    'alexscaves:sweet_tooth': {
+      dialog: 'x02_secret_candy_wonderland',
+      tag: 'af_seen_x02',
+      sender: 'Кай, Вейлан и АСТРА-7 (Секрет!)',
+      preview: 'Подожди... вы реально нашли Конфетную Полость под ядерными пещерами?!',
+      secret: true
+    },
+    'alexscaves:frostmint_spear': {
+      dialog: 'x02_secret_candy_wonderland',
+      tag: 'af_seen_x02',
+      sender: 'Кай, Вейлан и АСТРА-7 (Секрет!)',
+      preview: 'Подожди... вы реально нашли Конфетную Полость под ядерными пещерами?!',
+      secret: true
     }
   },
 

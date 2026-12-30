@@ -1,0 +1,56 @@
+{
+    "cinematic_act":  {
+                          "subtitle":  "Резонанс Акта Эфирокузни",
+                          "sounds":  [
+                                         {
+                                             "name":  "aetherforge:cinematic_act",
+                                             "stream":  false
+                                         }
+                                     ]
+                      },
+    "cinematic_dimension":  {
+                                "subtitle":  "Пробуждение нового измерения",
+                                "sounds":  [
+                                               {
+                                                   "name":  "aetherforge:cinematic_dimension",
+                                                   "stream":  false
+                                               }
+                                           ]
+                            },
+    "cinematic_boss_enrage":  {
+                                  "subtitle":  "Рёв Фазы Ярости босса",
+                                  "sounds":  [
+                                                 {
+                                                     "name":  "aetherforge:cinematic_boss_enrage",
+                                                     "stream":  false
+                                                 }
+                                             ]
+                              },
+    "cinematic_victory":  {
+                              "subtitle":  "Фанфары победы Архитекторов",
+                              "sounds":  [
+                                             {
+                                                 "name":  "aetherforge:cinematic_victory",
+                                                 "stream":  false
+                                             }
+                                         ]
+                          },
+    "aetherphone_ring":  {
+                             "subtitle":  "Входящий сигнал Эфирофона",
+                             "sounds":  [
+                                            {
+                                                "name":  "aetherforge:aetherphone_ring",
+                                                "stream":  false
+                                            }
+                                        ]
+                         },
+    "secret_discovery":  {
+                             "subtitle":  "Секретное открытие Разлома",
+                             "sounds":  [
+                                            {
+                                                "name":  "aetherforge:secret_discovery",
+                                                "stream":  false
+                                            }
+                                        ]
+                         }
+}

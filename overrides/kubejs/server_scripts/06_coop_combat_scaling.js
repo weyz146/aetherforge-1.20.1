@@ -88,7 +88,44 @@ function grantSphereXpCapped(player, sphere, xpAmount, cooldownSec) {
   srv.runCommandSilent(`puffish_skills experience add ${player.username} aetherforge:${sphere} ${xpAmount}`)
 }
 
-// 1. Адаптивное масштабирование боссов при начале боя + Фаза Ярости на 45% HP!
+let AF_BOSS_TIERS = {
+  // Акт I — дружелюбный вход (без ваншотов!)
+  'twilightforest:naga': 1,
+  'twilightforest:lich': 1,
+  'twilightforest:minoshroom': 1,
+  'mowziesmobs:ferrous_wroughtnaut': 1,
+  'mowziesmobs:umvuthi': 1,
+  // Акт II — Небеса, Незер и моря
+  'twilightforest:hydra': 2,
+  'twilightforest:knight_phantom': 2,
+  'twilightforest:alpha_yeti': 2,
+  'twilightforest:ur_ghast': 2,
+  'twilightforest:snow_queen': 2,
+  'aether:slider': 2,
+  'aether:valkyrie_queen': 2,
+  'aether:sun_spirit': 2,
+  'mowziesmobs:frostmaw': 2,
+  'aquamirae:captain_cornelia': 2,
+  'cataclysm:netherite_monstrosity': 2,
+  'bosses_of_mass_destruction:gauntlet': 2,
+  // Акт III–IV — Глубины, Подсад, Изнанка и Край
+  'bosses_of_mass_destruction:lich': 3,
+  'bosses_of_mass_destruction:void_blossom': 3,
+  'bosses_of_mass_destruction:obsidilith': 3,
+  'undergarden:forgotten_guardian': 3,
+  'minecraft:warden': 3,
+  'minecraft:ender_dragon': 3,
+  // Акт IV–VII — Пантеон Титанов Катаклизма и Страж Гайи
+  'cataclysm:ignis': 4,
+  'cataclysm:ancient_remnant': 4,
+  'cataclysm:the_leviathan': 4,
+  'cataclysm:the_harbinger': 4,
+  'cataclysm:maledictus': 4,
+  'cataclysm:ender_guardian': 4,
+  'botania:doppleganger': 4
+}
+
+// 1. Актово-линейное масштабирование боссов + Двухфазовая хореография (70% Эгида / 45% Ярость)!
 EntityEvents.hurt(event => {
   let entity = event.entity
   if (!entity || entity.level.isClientSide()) return
@@ -99,6 +136,7 @@ EntityEvents.hurt(event => {
 
   let edata = entity.persistentData
   let isMajor = Boolean(AF_MAJOR_BOSSES[eid])
+  let tier = AF_BOSS_TIERS[eid] || (isMajor ? 3 : 1)
   let nearby = getNearbySurvivalPlayers(entity, 56)
   let partySize = Math.max(1, nearby.length)
 
@@ -106,18 +144,15 @@ EntityEvents.hurt(event => {
     edata.putBoolean('af_boss_scaled_v21', true)
     edata.putInt('af_boss_party_size', partySize)
 
-    let hpMult = 1.0
-    let dmgMult = 1.0
-    let kbBonus = 0.0
+    let baseSoloHp  = tier === 4 ? 1.65 : (tier === 3 ? 1.45 : (tier === 2 ? 1.25 : 1.05))
+    let baseSoloDmg = tier === 4 ? 1.18 : (tier === 3 ? 1.15 : (tier === 2 ? 1.10 : 1.00))
+    let perMateHp   = tier === 4 ? 0.55 : (tier === 3 ? 0.50 : (tier === 2 ? 0.45 : 0.40))
+    let toughBonus  = tier === 4 ? 6.0  : (tier === 3 ? 4.0  : (tier === 2 ? 2.0  : 0.0))
 
-    if (partySize >= 2) {
-      let extra = Math.min(partySize - 1, 5)
-      hpMult = 1.0 + extra * 0.45
-      dmgMult = 1.0 + Math.min(extra * 0.08, 0.32)
-      kbBonus = Math.min(extra * 0.15, 0.6)
-    } else if (isMajor) {
-      hpMult = 1.15
-    }
+    let extra = Math.min(Math.max(0, partySize - 1), 5)
+    let hpMult = baseSoloHp + extra * perMateHp
+    let dmgMult = baseSoloDmg + Math.min(extra * 0.08, 0.32)
+    let kbBonus = Math.min((tier >= 3 ? 0.25 : 0.0) + extra * 0.14, 0.85)
 
     if (hpMult > 1.01) {
       try {
@@ -134,18 +169,28 @@ EntityEvents.hurt(event => {
             dmgAttr.setBaseValue(dmgAttr.getBaseValue() * dmgMult)
           }
         }
+        if (toughBonus > 0.0) {
+          let toughAttr = entity.getAttribute('minecraft:generic.armor_toughness')
+          if (toughAttr) {
+            toughAttr.setBaseValue(toughAttr.getBaseValue() + toughBonus)
+          }
+        }
         if (kbBonus > 0.0) {
           let kbAttr = entity.getAttribute('minecraft:generic.knockback_resistance')
           if (kbAttr) {
             kbAttr.setBaseValue(Math.min(0.95, kbAttr.getBaseValue() + kbBonus))
           }
         }
+        let srv = entity.server
         if (partySize >= 2) {
           let pct = Math.round((hpMult - 1.0) * 100)
-          let srv = entity.server
           nearby.forEach(p => {
-            p.tell(Text.of(`§6⚔ [БОЕВОЙ РЕЗОНАНС] §e${bossName} §fусилился против отряда из §b${partySize} §fигроков §7(+${pct}% HP · повышенная награда талантов!)`))
+            p.tell(Text.of(`§6⚔ [БОЕВОЙ РЕЗОНАНС · Тир ${tier}] §e${bossName} §fусилился против отряда из §b${partySize} §fигроков §7(+${pct}% HP · повышенная награда талантов!)`))
             srv.runCommandSilent(`playsound minecraft:entity.wither.spawn hostile ${p.username} ${p.x} ${p.y} ${p.z} 0.45 1.15`)
+          })
+        } else if (tier >= 3) {
+          nearby.forEach(p => {
+            p.tell(Text.of(`§5⚔ [ТИТАН РАЗЛОМА] §e${bossName} §7пробуждает эгиду (Акт ${tier === 4 ? 'IV–VII' : 'III–IV'}): готовьте перекаты (§eLeft Alt§7) и щит!`))
           })
         }
       } catch (err) {
@@ -155,6 +200,23 @@ EntityEvents.hurt(event => {
     return
   }
 
+  // Фаза 1 (70% HP у титанов Тир 3–4): кратковременная Эгида Разлома (ритмичная передышка босса!)
+  if (tier >= 3 && !edata.getBoolean('af_boss_aegis_v32')) {
+    let ratioA = entity.health / Math.max(1, entity.maxHealth)
+    if (ratioA > 0.46 && ratioA <= 0.70) {
+      edata.putBoolean('af_boss_aegis_v32', true)
+      let srv = entity.server
+      try {
+        entity.potionEffects.add('minecraft:resistance', 120, 0, false, true)
+        nearby.forEach(p => {
+          p.tell(Text.of(`§d◈ [ЭГИДА РАЗЛОМА] §e${bossName} §fукрывается барьером на 6 сек — держите дистанцию!`))
+          srv.runCommandSilent(`playsound aetherforge:cinematic_dimension hostile ${p.username} ${p.x} ${p.y} ${p.z} 0.75 1.05`)
+        })
+      } catch (e) {}
+    }
+  }
+
+  // Фаза 2 (45% HP у великих боссов): Фаза Ярости с авторским горном и тряской камеры!
   if (isMajor && !edata.getBoolean('af_boss_enraged_v21')) {
     let ratio = entity.health / Math.max(1, entity.maxHealth)
     if (ratio > 0.02 && ratio <= 0.45) {
@@ -165,12 +227,15 @@ EntityEvents.hurt(event => {
         if (isCoop) {
           entity.potionEffects.add('minecraft:strength', 240, 0, false, true)
           entity.potionEffects.add('minecraft:speed', 240, 0, false, true)
+        } else {
+          entity.potionEffects.add('minecraft:speed', 160, 0, false, true)
+          entity.potionEffects.add('minecraft:resistance', 140, 0, false, true)
         }
         entity.potionEffects.add('minecraft:glowing', 240, 0, false, false)
         nearby.forEach(p => {
           p.tell(Text.of(`§c🔥 [ЯРОСТЬ БОССА] §e${bossName} §cвпадает в неистовство! Готовьте перекаты (§eLeft Alt§c) и щиты!`))
-          srv.runCommandSilent(`playsound minecraft:entity.ender_dragon.growl hostile ${p.username} ${p.x} ${p.y} ${p.z} 0.8 0.85`)
-          srv.runCommandSilent(`afcinematic banner ${p.username} crimson 75 2.4 false ✦ ФАЗА ЯРОСТИ ✦|${bossName} высвобождает силу Разлома!`)
+          srv.runCommandSilent(`playsound aetherforge:cinematic_boss_enrage hostile ${p.username} ${p.x} ${p.y} ${p.z} 0.95 1.0`)
+          srv.runCommandSilent(`afcinematic banner ${p.username} crimson 80 2.4 false ✦ ФАЗА ЯРОСТИ ✦|${bossName} высвобождает силу Разлома!`)
         })
       } catch (e) {}
     }
@@ -209,9 +274,11 @@ EntityEvents.death(event => {
         srv.runCommandSilent(`puffish_skills experience add ${p.username} aetherforge:explorer 30`)
         p.tell(Text.of(`§d✦ [СФЕРЫ РАЗВИТИЯ] §fПобеда над §e${bossName}§f принесла: §c+1 Боевое Мастерство §fи §b+30 XP Путешествий§f! Нажмите §eU§f.`))
       }
-      srv.runCommandSilent(`playsound minecraft:ui.toast.challenge_complete player ${p.username} ${p.x} ${p.y} ${p.z} 0.65 1.15`)
       if (isMajor) {
+        srv.runCommandSilent(`playsound aetherforge:cinematic_victory player ${p.username} ${p.x} ${p.y} ${p.z} 0.9 1.0`)
         srv.runCommandSilent(`afcinematic banner ${p.username} gold 90 1.0 true ✦ СТРАЖ ПОВЕРЖЕН ✦|${bossName} пал перед отрядом Архитекторов`)
+      } else {
+        srv.runCommandSilent(`playsound minecraft:ui.toast.challenge_complete player ${p.username} ${p.x} ${p.y} ${p.z} 0.65 1.15`)
       }
     } else {
       let xpAdd = isMajor ? 70 : 35
@@ -323,6 +390,16 @@ PlayerEvents.tick(event => {
       p.tell(Text.of('§a✦ [ВТОРОЕ ДЫХАНИЕ] §fВы вырвались из лап смерти — §bСопротивление II + Регенерация II + Скорость §fна 10 сек!'))
       if (p.server) {
         p.server.runCommandSilent(`afcinematic shake ${p.username} emerald 40 0.45`)
+      }
+      // Секретная хроника #1: первый раз выжил на волоске («Второе дыхание»)!
+      if (global.afQueueSecretDialog && !pdata.getBoolean('af_seen_x01')) {
+        global.afQueueSecretDialog(
+          p,
+          'x01_secret_second_wind',
+          'af_seen_x01',
+          'Валкан и Серафина (Секрет!)',
+          'Вы вырвались из лап смерти на последнем сердце — команда в восторге!'
+        )
       }
     }
   }

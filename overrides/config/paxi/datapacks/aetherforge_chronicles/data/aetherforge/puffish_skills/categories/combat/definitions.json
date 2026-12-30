@@ -9,9 +9,12 @@
                                          }
                             },
                    "frame":  {
-                                 "type":  "advancement",
+                                 "type":  "texture",
                                  "data":  {
-                                              "frame":  "goal"
+                                              "locked":  "aetherforge:textures/gui/skill_goal_locked.png",
+                                              "available":  "aetherforge:textures/gui/skill_goal_available.png",
+                                              "affordable":  "aetherforge:textures/gui/skill_goal_affordable.png",
+                                              "unlocked":  "aetherforge:textures/gui/skill_goal_unlocked.png"
                                           }
                              },
                    "size":  1.25,
@@ -45,9 +48,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "task"
+                                               "locked":  "aetherforge:textures/gui/skill_task_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_task_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_task_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_task_unlocked.png"
                                            }
                               },
                     "size":  1,
@@ -73,9 +79,12 @@
                                          }
                             },
                    "frame":  {
-                                 "type":  "advancement",
+                                 "type":  "texture",
                                  "data":  {
-                                              "frame":  "task"
+                                              "locked":  "aetherforge:textures/gui/skill_task_locked.png",
+                                              "available":  "aetherforge:textures/gui/skill_task_available.png",
+                                              "affordable":  "aetherforge:textures/gui/skill_task_affordable.png",
+                                              "unlocked":  "aetherforge:textures/gui/skill_task_unlocked.png"
                                           }
                              },
                    "size":  1,
@@ -101,9 +110,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "task"
+                                               "locked":  "aetherforge:textures/gui/skill_task_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_task_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_task_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_task_unlocked.png"
                                            }
                               },
                     "size":  1,
@@ -129,9 +141,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "challenge"
+                                               "locked":  "aetherforge:textures/gui/skill_challenge_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_challenge_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_challenge_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_challenge_unlocked.png"
                                            }
                               },
                     "size":  1.35,
@@ -165,9 +180,12 @@
                                          }
                             },
                    "frame":  {
-                                 "type":  "advancement",
+                                 "type":  "texture",
                                  "data":  {
-                                              "frame":  "task"
+                                              "locked":  "aetherforge:textures/gui/skill_task_locked.png",
+                                              "available":  "aetherforge:textures/gui/skill_task_available.png",
+                                              "affordable":  "aetherforge:textures/gui/skill_task_affordable.png",
+                                              "unlocked":  "aetherforge:textures/gui/skill_task_unlocked.png"
                                           }
                              },
                    "size":  1,
@@ -193,9 +211,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "task"
+                                               "locked":  "aetherforge:textures/gui/skill_task_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_task_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_task_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_task_unlocked.png"
                                            }
                               },
                     "size":  1,
@@ -221,9 +242,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "challenge"
+                                               "locked":  "aetherforge:textures/gui/skill_challenge_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_challenge_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_challenge_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_challenge_unlocked.png"
                                            }
                               },
                     "size":  1.35,
@@ -257,9 +281,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "task"
+                                               "locked":  "aetherforge:textures/gui/skill_task_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_task_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_task_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_task_unlocked.png"
                                            }
                               },
                     "size":  1,
@@ -285,9 +312,12 @@
                                        }
                           },
                  "frame":  {
-                               "type":  "advancement",
+                               "type":  "texture",
                                "data":  {
-                                            "frame":  "task"
+                                            "locked":  "aetherforge:textures/gui/skill_task_locked.png",
+                                            "available":  "aetherforge:textures/gui/skill_task_available.png",
+                                            "affordable":  "aetherforge:textures/gui/skill_task_affordable.png",
+                                            "unlocked":  "aetherforge:textures/gui/skill_task_unlocked.png"
                                         }
                            },
                  "size":  1,
@@ -313,9 +343,12 @@
                                         }
                            },
                   "frame":  {
-                                "type":  "advancement",
+                                "type":  "texture",
                                 "data":  {
-                                             "frame":  "task"
+                                             "locked":  "aetherforge:textures/gui/skill_task_locked.png",
+                                             "available":  "aetherforge:textures/gui/skill_task_available.png",
+                                             "affordable":  "aetherforge:textures/gui/skill_task_affordable.png",
+                                             "unlocked":  "aetherforge:textures/gui/skill_task_unlocked.png"
                                          }
                             },
                   "size":  1,
@@ -341,9 +374,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "challenge"
+                                               "locked":  "aetherforge:textures/gui/skill_challenge_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_challenge_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_challenge_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_challenge_unlocked.png"
                                            }
                               },
                     "size":  1.35,
@@ -377,9 +413,12 @@
                                            }
                               },
                      "frame":  {
-                                   "type":  "advancement",
+                                   "type":  "texture",
                                    "data":  {
-                                                "frame":  "goal"
+                                                "locked":  "aetherforge:textures/gui/skill_goal_locked.png",
+                                                "available":  "aetherforge:textures/gui/skill_goal_available.png",
+                                                "affordable":  "aetherforge:textures/gui/skill_goal_affordable.png",
+                                                "unlocked":  "aetherforge:textures/gui/skill_goal_unlocked.png"
                                             }
                                },
                      "size":  1.15,
@@ -413,9 +452,12 @@
                                            }
                               },
                      "frame":  {
-                                   "type":  "advancement",
+                                   "type":  "texture",
                                    "data":  {
-                                                "frame":  "goal"
+                                                "locked":  "aetherforge:textures/gui/skill_goal_locked.png",
+                                                "available":  "aetherforge:textures/gui/skill_goal_available.png",
+                                                "affordable":  "aetherforge:textures/gui/skill_goal_affordable.png",
+                                                "unlocked":  "aetherforge:textures/gui/skill_goal_unlocked.png"
                                             }
                                },
                      "size":  1.15,
@@ -441,9 +483,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "challenge"
+                                               "locked":  "aetherforge:textures/gui/skill_challenge_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_challenge_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_challenge_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_challenge_unlocked.png"
                                            }
                               },
                     "size":  1.5,
@@ -477,9 +522,12 @@
                                            }
                               },
                      "frame":  {
-                                   "type":  "advancement",
+                                   "type":  "texture",
                                    "data":  {
-                                                "frame":  "goal"
+                                                "locked":  "aetherforge:textures/gui/skill_goal_locked.png",
+                                                "available":  "aetherforge:textures/gui/skill_goal_available.png",
+                                                "affordable":  "aetherforge:textures/gui/skill_goal_affordable.png",
+                                                "unlocked":  "aetherforge:textures/gui/skill_goal_unlocked.png"
                                             }
                                },
                      "size":  1.15,
@@ -505,9 +553,12 @@
                                            }
                               },
                      "frame":  {
-                                   "type":  "advancement",
+                                   "type":  "texture",
                                    "data":  {
-                                                "frame":  "goal"
+                                                "locked":  "aetherforge:textures/gui/skill_goal_locked.png",
+                                                "available":  "aetherforge:textures/gui/skill_goal_available.png",
+                                                "affordable":  "aetherforge:textures/gui/skill_goal_affordable.png",
+                                                "unlocked":  "aetherforge:textures/gui/skill_goal_unlocked.png"
                                             }
                                },
                      "size":  1.15,
@@ -541,9 +592,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "challenge"
+                                               "locked":  "aetherforge:textures/gui/skill_challenge_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_challenge_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_challenge_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_challenge_unlocked.png"
                                            }
                               },
                     "size":  1.5,
@@ -585,9 +639,12 @@
                                            }
                               },
                      "frame":  {
-                                   "type":  "advancement",
+                                   "type":  "texture",
                                    "data":  {
-                                                "frame":  "goal"
+                                                "locked":  "aetherforge:textures/gui/skill_goal_locked.png",
+                                                "available":  "aetherforge:textures/gui/skill_goal_available.png",
+                                                "affordable":  "aetherforge:textures/gui/skill_goal_affordable.png",
+                                                "unlocked":  "aetherforge:textures/gui/skill_goal_unlocked.png"
                                             }
                                },
                      "size":  1.15,
@@ -621,9 +678,12 @@
                                            }
                               },
                      "frame":  {
-                                   "type":  "advancement",
+                                   "type":  "texture",
                                    "data":  {
-                                                "frame":  "goal"
+                                                "locked":  "aetherforge:textures/gui/skill_goal_locked.png",
+                                                "available":  "aetherforge:textures/gui/skill_goal_available.png",
+                                                "affordable":  "aetherforge:textures/gui/skill_goal_affordable.png",
+                                                "unlocked":  "aetherforge:textures/gui/skill_goal_unlocked.png"
                                             }
                                },
                      "size":  1.15,
@@ -657,9 +717,12 @@
                                           }
                              },
                     "frame":  {
-                                  "type":  "advancement",
+                                  "type":  "texture",
                                   "data":  {
-                                               "frame":  "challenge"
+                                               "locked":  "aetherforge:textures/gui/skill_challenge_locked.png",
+                                               "available":  "aetherforge:textures/gui/skill_challenge_available.png",
+                                               "affordable":  "aetherforge:textures/gui/skill_challenge_affordable.png",
+                                               "unlocked":  "aetherforge:textures/gui/skill_challenge_unlocked.png"
                                            }
                               },
                     "size":  1.5,

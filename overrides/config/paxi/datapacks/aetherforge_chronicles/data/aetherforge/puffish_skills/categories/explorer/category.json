@@ -7,24 +7,29 @@
                               "item":  "minecraft:compass"
                           }
              },
-    "background":  "aetherforge:textures/gui/bg_explorer.png",
+    "background":  {
+                       "texture":  "aetherforge:textures/gui/bg_explorer.png",
+                       "width":  128,
+                       "height":  128,
+                       "position":  "tile"
+                   },
     "colors":  {
                    "connections":  {
                                        "locked":  {
-                                                      "fill":  "#2A2440",
-                                                      "stroke":  "#120F1F"
+                                                      "fill":  "#463B6E",
+                                                      "stroke":  "#151126"
                                                   },
                                        "available":  {
-                                                         "fill":  "#746B9E",
-                                                         "stroke":  "#211C38"
+                                                         "fill":  "#A598DB",
+                                                         "stroke":  "#261F42"
                                                      },
                                        "affordable":  {
-                                                          "fill":  "#C8D0E4",
-                                                          "stroke":  "#4B3F7A"
+                                                          "fill":  "#F5D68E",
+                                                          "stroke":  "#5E4822"
                                                       },
                                        "unlocked":  {
                                                         "fill":  "#5ED2C6",
-                                                        "stroke":  "#161226"
+                                                        "stroke":  "#1B1430"
                                                     }
                                    }
                }
