@@ -1,0 +1,20 @@
+{
+    "name":  "Eternal Monolith",
+    "icon":  "kubejs:eternal_monolith",
+    "category":  "patchouli:03_classified",
+    "sortnum":  7,
+    "advancement":  "aetherforge:lore_eternal_monolith",
+    "pages":  [
+                  {
+                      "type":  "patchouli:spotlight",
+                      "item":  "kubejs:eternal_monolith",
+                      "title":  "Eternal Architects",
+                      "text":  "You united the $(#059669)Architect Worldseed$() and $(#0284C7)Astral Astrolabe$(). All eight Acts are complete — the Rift is healed forever!"
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "title":  "Vigil Complete",
+                      "text":  "Aurelius rests at last, and the names of $(#D97706)Iteration #7$() stand carved in amethyst and gold forever."
+                  }
+              ]
+}

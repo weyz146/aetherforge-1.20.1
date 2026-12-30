@@ -1,9 +1,9 @@
 {
-    "version":  "2.3.1",
+    "version":  "3.0.0",
     "relay_version":  "2.2.2",
-    "published_utc":  "2026-12-30T14:01:57.9158810Z",
-    "overrides_sha1":  "e5c5720ba4c436f2c28537e5fb60f882fad59e57",
-    "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.3.1/Aetherforge-Rift-Legacy-1.20.1-v2.3.1-patch.zip",
+    "published_utc":  "2026-12-30T14:19:04.0581136Z",
+    "overrides_sha1":  "c53b689d39154d14aaae67e814a7fffa297c5dd4",
+    "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v3.0.0/Aetherforge-Rift-Legacy-1.20.1-v3.0.0-patch.zip",
     "cleanup_files":  [
                           "kubejs/startup_scripts/01_ashfall_items.js",
                           "kubejs/client_scripts/01_tooltips.js",

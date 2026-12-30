@@ -1,0 +1,69 @@
+{
+    "dependencies":  [
+                         "a7_omega_signal"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "deeperdarker:warden_chestplate",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "t2":  {
+                             "type":  "heracles:item",
+                             "item":  "deeperdarker:sonorous_staff",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "deeperdarker:soul_crystal",
+                                            "count":  4
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  12
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Высшая экипировка Deeper \u0026 Darker"
+                                 },
+                    "description":  [
+                                        "# Повелитель тишины Изнанки",
+                                        "Выкуйте **Нагрудник Хранителя** и **Звуковой Посох** из укреплённых осколков эха Otherside — лучшая защита от глубинных боссов."
+                                    ],
+                    "groups":  {
+                                   "Акт VII: Протокол Омега":  {
+                                                                   "position":  [
+                                                                                    112,
+                                                                                    -104
+                                                                                ]
+                                                               }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "deeperdarker:sonorous_staff",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/rounded_squares.png",
+                    "title":  {
+                                  "text":  "Арсенал Надзирателя"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

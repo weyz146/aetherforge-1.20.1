@@ -41,6 +41,24 @@
                   "y":  -3.4,
                   "root":  false
               },
+    "a6":  {
+               "definition":  "e_asc_a1",
+               "x":  -7.9,
+               "y":  -2.1,
+               "root":  false
+           },
+    "a7":  {
+               "definition":  "e_asc_a2",
+               "x":  -7.9,
+               "y":  -4.7,
+               "root":  false
+           },
+    "a_asc":  {
+                  "definition":  "e_asc_a",
+                  "x":  -9.5,
+                  "y":  -3.4,
+                  "root":  false
+              },
     "b1":  {
                "definition":  "e_reach",
                "x":  1.6,
@@ -74,6 +92,24 @@
     "b_cap":  {
                   "definition":  "e_cap_b",
                   "x":  6.4,
+                  "y":  -3.4,
+                  "root":  false
+              },
+    "b6":  {
+               "definition":  "e_asc_b1",
+               "x":  7.9,
+               "y":  -2.1,
+               "root":  false
+           },
+    "b7":  {
+               "definition":  "e_asc_b2",
+               "x":  7.9,
+               "y":  -4.7,
+               "root":  false
+           },
+    "b_asc":  {
+                  "definition":  "e_asc_b",
+                  "x":  9.5,
                   "y":  -3.4,
                   "root":  false
               },
@@ -111,6 +147,24 @@
                   "definition":  "e_cap_c",
                   "x":  0,
                   "y":  5.7,
+                  "root":  false
+              },
+    "c6":  {
+               "definition":  "e_asc_c1",
+               "x":  -1.8,
+               "y":  7.1,
+               "root":  false
+           },
+    "c7":  {
+               "definition":  "e_asc_c2",
+               "x":  1.8,
+               "y":  7.1,
+               "root":  false
+           },
+    "c_asc":  {
+                  "definition":  "e_asc_c",
+                  "x":  0,
+                  "y":  8.6,
                   "root":  false
               }
 }

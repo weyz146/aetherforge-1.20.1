@@ -249,4 +249,71 @@ StartupEvents.registry('item', event => {
     .maxStackSize(16)
     .rarity('rare')
     .glow(true)
+
+  // ==========================================================================
+  // v3.0.0 — ЭТАП 4: АКТ VII (ПРОТОКОЛ ОМЕГА) И АКТ VIII (ВЕЧНЫЕ АРХИТЕКТОРЫ)
+  // ==========================================================================
+  event
+    .create('omega_shard')
+    .displayName('§c✦ Осколок Протокола Омега ✦')
+    .texture('kubejs:item/omega_shard')
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('primordial_prism')
+    .displayName('§3✦ Призма Шести Пещер ✦')
+    .texture('kubejs:item/primordial_prism')
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('hephaestus_emblem')
+    .displayName('§6✦ Печать Кузницы Богов ✦')
+    .texture('kubejs:item/hephaestus_emblem')
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('cataclysm_sigil')
+    .displayName('§4✦ Клеймо Пантеона Катаклизма ✦')
+    .texture('kubejs:item/cataclysm_sigil')
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('omega_codex_key')
+    .displayName('§5✦ Ключ Нулевой Итерации (#0) ✦')
+    .texture('kubejs:item/omega_codex_key')
+    .maxStackSize(1)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('architect_worldseed')
+    .displayName('§a✦ Семя Живого Мира (Завет Жизни) ✦')
+    .texture('kubejs:item/architect_worldseed')
+    .maxStackSize(1)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('astral_astrolabe')
+    .displayName('§b✦ Астролябия Вечных Врат (Завет Странников) ✦')
+    .texture('kubejs:item/astral_astrolabe')
+    .maxStackSize(1)
+    .rarity('epic')
+    .glow(true)
+
+  event
+    .create('eternal_monolith')
+    .displayName('§e✦ Монолит Вечных Архитекторов ✦')
+    .texture('kubejs:item/eternal_monolith')
+    .maxStackSize(1)
+    .rarity('epic')
+    .glow(true)
 })

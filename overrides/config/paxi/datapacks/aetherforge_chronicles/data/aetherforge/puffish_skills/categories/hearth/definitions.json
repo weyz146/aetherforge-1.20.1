@@ -338,5 +338,321 @@
                                                  }
                                     }
                                 ]
+                },
+    "h_asc_a1":  {
+                     "title":  "Вознесение: Нектар Гайи",
+                     "description":  "Второй Круг: +12% эффективности лечения и +10% скорости еды.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "botania:infinite_fruit"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:healing",
+                                                      "value":  0.12,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:consuming_speed",
+                                                      "value":  0.1,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "h_asc_a2":  {
+                     "title":  "Вознесение: Дар Сада",
+                     "description":  "Второй Круг: +2.0 HP (+1 сердце).",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "alexscaves:sweet_tooth"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "minecraft:generic.max_health",
+                                                      "value":  2,
+                                                      "operation":  "addition"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "h_asc_a":  {
+                    "title":  "✦ Амброзия Богов ✦",
+                    "description":  "Венец Вознесения Кулинарии: +4.0 HP (+2 сердца), +15% лечения и +12% скорости зелий!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:architect_worldseed"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.max_health",
+                                                     "value":  4,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:healing",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:consuming_speed",
+                                                     "value":  0.12,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "h_asc_b1":  {
+                     "title":  "Вознесение: Кровь Дракона",
+                     "description":  "Второй Круг: +2.0 HP (+1 сердце) и +10% естественной регенерации.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "botania:odin_ring"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "minecraft:generic.max_health",
+                                                      "value":  2,
+                                                      "operation":  "addition"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:natural_regeneration",
+                                                      "value":  0.1,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "h_asc_b2":  {
+                     "title":  "Вознесение: Живой Корень",
+                     "description":  "Второй Круг: +14% естественной регенерации здоровья.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "botania:life_essence"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:natural_regeneration",
+                                                      "value":  0.14,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "h_asc_b":  {
+                    "title":  "✦ Бессмертное Пламя ✦",
+                    "description":  "Венец Вознесения Живучести: +4.0 HP (+2 сердца) и +18% естественной регенерации!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:aetherforge_heart"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.max_health",
+                                                     "value":  4,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:natural_regeneration",
+                                                     "value":  0.18,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "h_asc_c1":  {
+                     "title":  "Вознесение: Колючий Бастион",
+                     "description":  "Второй Круг: +5% отражения урона атакующим.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "cataclysm:monstrous_horn"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:damage_reflection",
+                                                      "value":  0.05,
+                                                      "operation":  "addition"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "h_asc_c2":  {
+                     "title":  "Вознесение: Вожак Стаи",
+                     "description":  "Второй Круг: +15% урона и +12% стойкости спутников.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "minecraft:diamond_horse_armor"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:tamed_damage",
+                                                      "value":  0.15,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:tamed_resistance",
+                                                      "value":  0.12,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "h_asc_c":  {
+                    "title":  "✦ Эгида Стаи ✦",
+                    "description":  "Венец Вознесения Хранителя: +8% отражения урона, +20% урона и +15% стойкости спутников!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:eternal_monolith"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:damage_reflection",
+                                                     "value":  0.08,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:tamed_damage",
+                                                     "value":  0.2,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:tamed_resistance",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
                 }
 }

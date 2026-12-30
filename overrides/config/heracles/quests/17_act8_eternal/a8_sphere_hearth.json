@@ -1,0 +1,69 @@
+{
+    "dependencies":  [
+                         "a8_council_of_seven"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "farmersdelight:roast_chicken_block",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "t2":  {
+                             "type":  "heracles:item",
+                             "item":  "botania:infinite_fruit",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "minecraft:enchanted_golden_apple",
+                                            "count":  2
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  14
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Сфера Очага + Хроника s12"
+                                 },
+                    "description":  [
+                                        "# Второй Круг Очага и Алхимии (клавиша U)",
+                                        "Накройте праздничный стол (**Жареная курица Farmer\u0027s Delight**) и раздобудьте **Плод Грисайи (Botania)** — вся команда соберётся на пир (**s12**)!"
+                                    ],
+                    "groups":  {
+                                   "Акт VIII: Вечные Архитекторы":  {
+                                                                        "position":  [
+                                                                                         112,
+                                                                                         -64
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "botania:infinite_fruit",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/rounded_squares.png",
+                    "title":  {
+                                  "text":  "Вознесение V: Амброзия Богов"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

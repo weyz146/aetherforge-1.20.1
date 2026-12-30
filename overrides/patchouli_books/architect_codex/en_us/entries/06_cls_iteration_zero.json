@@ -1,0 +1,20 @@
+{
+    "name":  "Iteration #0: The Truth",
+    "icon":  "kubejs:omega_codex_key",
+    "category":  "patchouli:03_classified",
+    "sortnum":  6,
+    "advancement":  "aetherforge:lore_iteration_zero",
+    "pages":  [
+                  {
+                      "type":  "patchouli:spotlight",
+                      "item":  "kubejs:omega_codex_key",
+                      "title":  "1,042-Year Archive",
+                      "text":  "Key #0 revealed the truth: $(#DC2626)HARBINGER-0$() was never an enemy — inside the titan rested the will of the $(#0284C7)First Architect$()."
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "title":  "Millennial Vigil",
+                      "text":  "He sealed himself inside the core to hold reality together until a squad united $(#D97706)Magic, Steel, and Heart$()."
+                  }
+              ]
+}

@@ -65,9 +65,9 @@ PlayerEvents.loggedIn(event => {
     player.give(Item.of('minecraft:torch', 16))
 
     player.tell(Text.of('§8========================================================'))
-    player.tell(Text.of(`§d✦ ${cfg.packName} §7v${cfg.packVersion} §8— §fЗавет Разлома`))
-    player.tell(Text.of('§7• Вам выданы §bЭфирофон§7, §eКнига квестов§7 (16 глав, 330 квестов) и §dКодекс Архитекторов§7!'))
-    player.tell(Text.of('§7• Команды отряда: §b/af status§7, §b/af bosses§7, §b/af tp <ник>§7.'))
+    player.tell(Text.of(`§d✦ ${cfg.packName} §7v${cfg.packVersion} §8— §fВечные Архитекторы`))
+    player.tell(Text.of('§7• Вам выданы §bЭфирофон§7, §eКнига квестов§7 (18 глав, 372 квеста) и §dКодекс Архитекторов§7!'))
+    player.tell(Text.of('§7• Клавиша §eU §7— §d5 Сфер Развития (140 талантов)§7. Команды: §b/af status§7, §b/af bosses§7, §b/af tp <ник>§7.'))
     player.tell(Text.of('§8========================================================'))
 
     if (player.server) {
@@ -272,12 +272,17 @@ PlayerEvents.inventoryChanged(event => {
         srv.tell(Text.of('§8========================================================'))
 
         let actCinematics = {
-          'kubejs:seal_resonance':    'gold 115 1.4 true ✦ АКТ I ЗАВЕРШЁН · ПЕЧАТЬ I ✦|Резонатор Маны собран — Небесный барьер снят!',
-          'kubejs:seal_solar':        'aether 115 1.5 true ✦ АКТ II ЗАВЕРШЁН · ПЕЧАТЬ II ✦|Солнечное Копьё Серафины пробуждает глубины!',
-          'kubejs:seal_abyssal':      'abyss 115 1.6 true ✦ АКТ III ЗАВЕРШЁН · ПЕЧАТЬ III ✦|Протокол Предвестника вскрыл шлюз Изнанки!',
-          'kubejs:seal_rift':         'arcane 120 1.8 true ✦ АКТ IV ЗАВЕРШЁН · ПЕЧАТЬ IV ✦|Печать Разлома — врата к Сердцу Кузницы открыты!',
-          'kubejs:aetherforge_heart': 'gold 140 2.2 true ✦ ФИНАЛ · ЗАВЕТ АРХИТЕКТОРОВ ✦|Сердце Эфирокузни восстановлено — цикл спасён!',
-          'kubejs:singularity_crown': 'arcane 140 2.4 true ✦ ФИНАЛ · КОРОНА СИНГУЛЯРНОСТИ ✦|Вы превзошли сам Разлом — новая эра началась!'
+          'kubejs:seal_resonance':      'gold 115 1.4 true ✦ АКТ I ЗАВЕРШЁН · ПЕЧАТЬ I ✦|Резонатор Маны собран — Небесный барьер снят!',
+          'kubejs:seal_solar':          'aether 115 1.5 true ✦ АКТ II ЗАВЕРШЁН · ПЕЧАТЬ II ✦|Солнечное Копьё Серафины пробуждает глубины!',
+          'kubejs:seal_abyssal':        'abyss 115 1.6 true ✦ АКТ III ЗАВЕРШЁН · ПЕЧАТЬ III ✦|Протокол Предвестника вскрыл шлюз Изнанки!',
+          'kubejs:seal_rift':           'arcane 120 1.8 true ✦ АКТ IV ЗАВЕРШЁН · ПЕЧАТЬ IV ✦|Печать Разлома — врата к Сердцу Кузницы открыты!',
+          'kubejs:aetherforge_heart':   'gold 140 2.2 true ✦ ФИНАЛ · ЗАВЕТ АРХИТЕКТОРОВ ✦|Сердце Эфирокузни восстановлено — цикл спасён!',
+          'kubejs:singularity_crown':   'arcane 140 2.4 true ✦ ФИНАЛ · КОРОНА СИНГУЛЯРНОСТИ ✦|Вы превзошли сам Разлом — новая эра началась!',
+          'kubejs:omega_shard':         'crimson 120 1.8 true ✦ АКТ VII · ПРОТОКОЛ ОМЕГА ✦|Частота Итерации #0 и Второй Круг Сфер пробуждены!',
+          'kubejs:omega_codex_key':     'arcane 130 2.0 true ✦ ТВИСТ #4 · ИТЕРАЦИЯ #0 ✦|Тайна Аврелия раскрыта — открыт Акт VIII!',
+          'kubejs:architect_worldseed': 'emerald 125 1.8 true ✦ АКТ VIII · ЗАВЕТ ЖИЗНИ ✦|Семя Живого Мира исцеляет шрамы Разлома!',
+          'kubejs:astral_astrolabe':    'aether 125 1.8 true ✦ АКТ VIII · ЗАВЕТ СТРАННИКОВ ✦|Астролябия скрепляет врата семи миров навсегда!',
+          'kubejs:eternal_monolith':    'gold 150 2.6 true ★★★ ВЕЧНЫЕ АРХИТЕКТОРЫ ★★★|Монолит Вечности воздвигнут — легенда Итерации #7!'
         }
         let actCin = actCinematics[itemId]
 
@@ -288,7 +293,10 @@ PlayerEvents.inventoryChanged(event => {
             srv.runCommandSilent(`afcinematic banner ${p.username} ${actCin}`)
             srv.runCommandSilent(`playsound minecraft:ui.toast.challenge_complete player ${p.username} ${p.x} ${p.y} ${p.z} 0.9 1.0`)
           }
-          if (itemId === 'kubejs:aetherforge_heart' || itemId === 'kubejs:singularity_crown') {
+          if (itemId === 'kubejs:eternal_monolith') {
+            p.potionEffects.add('minecraft:hero_of_the_village', 3600, 1, false, true)
+            p.giveExperienceLevels(30)
+          } else if (itemId === 'kubejs:aetherforge_heart' || itemId === 'kubejs:singularity_crown') {
             p.potionEffects.add('minecraft:hero_of_the_village', 2400, 0, false, true)
             p.giveExperienceLevels(20)
           } else {

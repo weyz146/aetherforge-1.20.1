@@ -129,11 +129,17 @@ function showAfStatus(player) {
   let endA = sdata.getBoolean('aetherforge_ending_harmony_complete')
   let endB = sdata.getBoolean('aetherforge_ending_singularity_complete')
   let badge100 = sdata.getBoolean('aetherforge_trophy_hall_100_complete')
+  let a7Start = sdata.getBoolean('aetherforge_act7_omega_awakened')
+  let a7Done = sdata.getBoolean('aetherforge_act7_iteration_zero_unlocked')
+  let a8Monolith = sdata.getBoolean('aetherforge_act8_eternal_monolith_complete')
 
   let curAct = '§aАкт I: Латунный Завет'
-  if (badge100) curAct = '§6★ 100% ПРОЙДЕНО: Орден Вечного Архитектора ★'
-  else if (endA) curAct = '§dАкт VI: Постгейм (Концовка А — Гармония)'
-  else if (endB) curAct = '§bАкт VI: Постгейм (Концовка Б — Сингулярность)'
+  if (a8Monolith) curAct = '§6★★★ АКТ VIII ПРОЙДЕН: Монолит Вечных Архитекторов! ★★★'
+  else if (a7Done) curAct = '§dАкт VIII: Вечные Архитекторы (Совет Семи и Заветы)'
+  else if (a7Start) curAct = '§cАкт VII: Протокол Омега (4 Опоры и Итерация #0)'
+  else if (badge100) curAct = '§6★ Зал Трофеев 100% — готов к Акту VII (Осколок Омега) ★'
+  else if (endA) curAct = '§dАкт VI: Постгейм (Гармония) · Доступен Акт VII!'
+  else if (endB) curAct = '§bАкт VI: Постгейм (Сингулярность) · Доступен Акт VII!'
   else if (a4) curAct = '§5Акт V: Раскол Архитекторов (6 Сфер Синтеза)'
   else if (a3) curAct = '§3Акт IV: Проект Семя (Otherside и Ядерная эра)'
   else if (a2) curAct = '§bАкт III: Архивы Подземелий (Mekanism, AE2, Подсад)'
@@ -142,7 +148,7 @@ function showAfStatus(player) {
   let rawSlain = sdata.getString('af_slain_bosses')
   let slainCount = rawSlain && rawSlain.length > 0 ? rawSlain.split(',').length : 0
 
-  let sideTags = ['af_seen_s01', 'af_seen_s02', 'af_seen_s03', 'af_seen_s04', 'af_seen_s05', 'af_seen_s06', 'af_seen_s07']
+  let sideTags = ['af_seen_s01', 'af_seen_s02', 'af_seen_s03', 'af_seen_s04', 'af_seen_s05', 'af_seen_s06', 'af_seen_s07', 'af_seen_s08', 'af_seen_s09', 'af_seen_s10', 'af_seen_s11', 'af_seen_s12']
   let sideCount = 0
   for (let i = 0; i < sideTags.length; i++) {
     if (player.tags.contains(sideTags[i]) || player.persistentData.getBoolean(sideTags[i])) sideCount++
@@ -153,11 +159,11 @@ function showAfStatus(player) {
   let bOther = a3 ? '§a✔ Открыт' : '§c🔒 Нужна Печать III'
 
   player.tell(Text.of('§8========================================================'))
-  player.tell(Text.of('§6✦ §eСТАТУС КАМПАНИИ AETHERFORGE §7(Командный прогресс)'))
+  player.tell(Text.of('§6✦ §eСТАТУС КАМПАНИИ AETHERFORGE v3.0 §7(Командный прогресс)'))
   player.tell(Text.of(`§7• Этап: ${curAct}`))
   player.tell(Text.of(`§7• Барьеры: §2Сумерки §a✔ §8| §eЭфир ${bAether} §8| §3Подсад ${bUnder} §8| §5Изнанка ${bOther}`))
   player.tell(Text.of(`§7• Зал Трофеев (боссы): §e${slainCount} / 30 §8(список: §b/af bosses§8)`))
-  player.tell(Text.of(`§7• Побочные Хроники (ваши): §a${sideCount} / 7`))
+  player.tell(Text.of(`§7• Побочные Хроники (ваши): §a${sideCount} / 12`))
   let flags = []
   if (player.tags.contains('af_side_reconciled')) flags.push('§eВалкан и Серафина помирились')
   if (player.tags.contains('af_knows_lyra')) flags.push('§bИмя Лиры-00 раскрыто')

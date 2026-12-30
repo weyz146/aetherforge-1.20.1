@@ -1,0 +1,32 @@
+{
+    "parent":  "aetherforge:lore_iteration_zero",
+    "display":  {
+                    "icon":  {
+                                 "item":  "kubejs:eternal_monolith"
+                             },
+                    "title":  {
+                                  "text":  "Вечные Архитекторы"
+                              },
+                    "description":  {
+                                        "text":  "Монолит Вечности воздвигнут — последняя страница Кодекса Архитекторов вписана золотом!"
+                                    },
+                    "frame":  "challenge",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has":  {
+                                 "trigger":  "minecraft:inventory_changed",
+                                 "conditions":  {
+                                                    "items":  [
+                                                                  {
+                                                                      "items":  [
+                                                                                    "kubejs:eternal_monolith"
+                                                                                ]
+                                                                  }
+                                                              ]
+                                                }
+                             }
+                 }
+}

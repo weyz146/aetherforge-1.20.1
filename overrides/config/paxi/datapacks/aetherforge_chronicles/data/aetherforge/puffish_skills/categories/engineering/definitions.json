@@ -358,5 +358,297 @@
                                                  }
                                     }
                                 ]
+                },
+    "e_asc_a1":  {
+                     "title":  "Вознесение: Плазменный Бур",
+                     "description":  "Второй Круг: +10% общей скорости добычи всех блоков.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "mekanism:pellet_antimatter"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:mining_speed",
+                                                      "value":  0.1,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "e_asc_a2":  {
+                     "title":  "Вознесение: Неодимовый Магнит",
+                     "description":  "Второй Круг: +12% скорости кирки и топора.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "alexscaves:scarlet_neodymium_ingot"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:pickaxe_speed",
+                                                      "value":  0.12,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:axe_speed",
+                                                      "value":  0.12,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "e_asc_a":  {
+                    "title":  "✦ Мастер Жилы Омега ✦",
+                    "description":  "Венец Вознесения Добычи: +1.0 Удачи руд и +12% скорости добычи!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:primordial_prism"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:fortune",
+                                                     "value":  1,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:mining_speed",
+                                                     "value":  0.12,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "e_asc_b1":  {
+                     "title":  "Вознесение: Квантовый Манипулятор",
+                     "description":  "Второй Круг: +0.5 дальности взаимодействия с блоками.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "ae2:quantum_link"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "forge:block_reach",
+                                                      "value":  0.5,
+                                                      "operation":  "addition"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "e_asc_b2":  {
+                     "title":  "Вознесение: Безупречная Ковка",
+                     "description":  "Второй Круг: -10% затрат наковальни.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "forbidden_arcanus:eternal_stella"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:repair_cost",
+                                                      "value":  -0.1,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "e_asc_b":  {
+                    "title":  "✦ Длань Архитектора ✦",
+                    "description":  "Венец Вознесения Конструктора: +1.0 к дальности рук и -15% стоимости наковальни!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:quantum_matrix"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "forge:block_reach",
+                                                     "value":  1,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:repair_cost",
+                                                     "value":  -0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "e_asc_c1":  {
+                     "title":  "Вознесение: Лучевой Прицел",
+                     "description":  "Второй Круг: +7% урона дальнего боя.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "alexscaves:raygun"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:ranged_damage",
+                                                      "value":  0.07,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "e_asc_c2":  {
+                     "title":  "Вознесение: Гиперзвук",
+                     "description":  "Второй Круг: +12% скорости стрел и болтов.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "alexscaves:dreadbow"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:bow_projectile_speed",
+                                                      "value":  0.12,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:crossbow_projectile_speed",
+                                                      "value":  0.12,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "e_asc_c":  {
+                    "title":  "✦ Сингулярный Снайпер ✦",
+                    "description":  "Венец Вознесения Баллистики: +10% урона снарядов и +15% пробития защиты!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:omega_shard"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:ranged_damage",
+                                                     "value":  0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:ranged_resistance_shred",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
                 }
 }

@@ -1,11 +1,11 @@
 // priority: 100
 // ============================================================================
-// AETHERFORGE: RIFT LEGACY v2.0 - Central Story, 42-Scene VNDialog & Campaign Config
+// AETHERFORGE: RIFT LEGACY v3.0 - Central Story, 78-Scene VNDialog & 8-Act Campaign Config
 // ============================================================================
 
 global.AETHERFORGE_CONFIG = {
   packName: 'AETHERFORGE: RIFT LEGACY',
-  packVersion: '2.0.0',
+  packVersion: '3.0.0',
 
   enableStarterKit: true,
   enableStoryChronicles: true,
@@ -391,7 +391,63 @@ global.AETHERFORGE_CONFIG = {
       preview: '★ ПОСТГЕЙМ: Первый Творческий артефакт и Зал Славы!'
     },
 
-    // --- 7 ПОБОЧНЫХ ХРОНИК (side: true — отдельное бирюзовое оформление!) ---
+    // --- АКТ VII–VIII: ПРОТОКОЛ ОМЕГА И ВЕЧНЫЕ АРХИТЕКТОРЫ ---
+    'kubejs:omega_shard': {
+      dialog: 'd46_act7_omega_signal',
+      tag: 'af_seen_d46',
+      sender: 'Аварийный маяк #00.00 / АСТРА-7',
+      preview: '⚠ АКТ VII: Обнаружена частота старше Итерации #1 — Протокол Омега!'
+    },
+    'mekanismgenerators:fusion_reactor_controller': {
+      dialog: 'd47_act7_fusion_antimatter',
+      tag: 'af_seen_d47',
+      sender: 'Кай «Ржавый» и Валкан',
+      preview: 'Огонь Сверхновой! Вы зажгли Термоядерный реактор Mekanism!'
+    },
+    'kubejs:primordial_prism': {
+      dialog: 'd48_act7_caves_prism',
+      tag: 'af_seen_d48',
+      sender: 'Кай и Магистр Вейлан',
+      preview: 'Призма Шести Пещер собрана — геологический секрет Итерации #0!'
+    },
+    'kubejs:hephaestus_emblem': {
+      dialog: 'd49_act7_hephaestus_gaia',
+      tag: 'af_seen_d49',
+      sender: 'Вейлан и Серафина',
+      preview: 'Печать Кузницы Богов готова — союз всех высших магических школ!'
+    },
+    'kubejs:cataclysm_sigil': {
+      dialog: 'd50_act7_cataclysm_pantheon',
+      tag: 'af_seen_d50',
+      sender: 'Серафина и Валкан',
+      preview: 'Клеймо Пантеона Катаклизма отлито — титаны повержены!'
+    },
+    'kubejs:omega_codex_key': {
+      dialog: 'd51_act7_iteration_zero',
+      tag: 'af_seen_d51',
+      sender: 'HARBINGER-0 (Аврелий) / Все Союзники',
+      preview: '⚠ ТВИСТ #4: Ключ #0 расшифровал тысячелетнюю тайну Первого Архитектора!'
+    },
+    'kubejs:architect_worldseed': {
+      dialog: 'd54_act8_world_legacy',
+      tag: 'af_seen_d54',
+      sender: 'Серафина и Магистр Вейлан',
+      preview: '✦ АКТ VIII: Завет Жизни воплощён — мир начинает цвести!'
+    },
+    'kubejs:astral_astrolabe': {
+      dialog: 'd54_act8_world_legacy',
+      tag: 'af_seen_d54',
+      sender: 'Серафина и Магистр Вейлан',
+      preview: '✦ АКТ VIII: Завет Странников воплощён — врата миров открыты навсегда!'
+    },
+    'kubejs:eternal_monolith': {
+      dialog: 'd55_act8_eternal_monolith',
+      tag: 'af_seen_d55',
+      sender: 'Все Семь Героев · Итерация #7',
+      preview: '★★★ ИСТИННЫЙ ФИНАЛ: Монолит Вечных Архитекторов воздвигнут! ★★★'
+    },
+
+    // --- 12 ПОБОЧНЫХ ХРОНИК (side: true — отдельное бирюзовое оформление!) ---
     'farmersdelight:cooking_pot': {
       dialog: 's01_side_cooking_war',
       tag: 'af_seen_s01',
@@ -489,6 +545,76 @@ global.AETHERFORGE_CONFIG = {
       sender: 'Кузнец Валкан',
       preview: 'История клинков Авангарда Ордена и искусства боя!',
       side: true
+    },
+    'dummmmmmy:target_dummy': {
+      dialog: 's08_side_combat_arena',
+      tag: 'af_seen_s08',
+      sender: 'Валкан и Серафина',
+      preview: 'Спор о лучшей боевой школе: щит и молот или перекаты и скорость?',
+      side: true
+    },
+    'cataclysm:the_incinerator': {
+      dialog: 's08_side_combat_arena',
+      tag: 'af_seen_s08',
+      sender: 'Валкан и Серафина',
+      preview: 'Спор о лучшей боевой школе: щит и молот или перекаты и скорость?',
+      side: true
+    },
+    'ars_nouveau:archmage_spell_book': {
+      dialog: 's09_side_arcana_symphony',
+      tag: 'af_seen_s09',
+      sender: 'АСТРА-7 и Магистр Вейлан',
+      preview: 'Симфония маны и алгоритмов — философский спор мага и ИИ!',
+      side: true
+    },
+    'irons_spellbooks:dragonskin_spell_book': {
+      dialog: 's09_side_arcana_symphony',
+      tag: 'af_seen_s09',
+      sender: 'АСТРА-7 и Магистр Вейлан',
+      preview: 'Симфония маны и алгоритмов — философский спор мага и ИИ!',
+      side: true
+    },
+    'ae2:256k_crafting_storage': {
+      dialog: 's10_side_engineering_megafactory',
+      tag: 'af_seen_s10',
+      sender: 'Инженер Кай и Валкан',
+      preview: 'Кай в восторге от вашего квантового мегазавода AE2!',
+      side: true
+    },
+    'ae2:quantum_ring': {
+      dialog: 's10_side_engineering_megafactory',
+      tag: 'af_seen_s10',
+      sender: 'Инженер Кай и Валкан',
+      preview: 'Кай в восторге от вашего квантового мегазавода AE2!',
+      side: true
+    },
+    'alexscaves:submarine': {
+      dialog: 's11_side_explorer_horizons',
+      tag: 'af_seen_s11',
+      sender: 'Кай и Эхо-Шесть',
+      preview: 'Тихая беседа о глубинах Alex\'s Caves и неизведанных горизонтах...',
+      side: true
+    },
+    'deeperdarker:warden_chestplate': {
+      dialog: 's11_side_explorer_horizons',
+      tag: 'af_seen_s11',
+      sender: 'Кай и Эхо-Шесть',
+      preview: 'Тихая беседа о глубинах Alex\'s Caves и неизведанных горизонтах...',
+      side: true
+    },
+    'farmersdelight:roast_chicken_block': {
+      dialog: 's12_side_hearth_feast',
+      tag: 'af_seen_s12',
+      sender: 'АСТРА-7, Валкан и Серафина',
+      preview: 'Большой праздничный пир отряда за столом Farmer\'s Delight!',
+      side: true
+    },
+    'botania:infinite_fruit': {
+      dialog: 's12_side_hearth_feast',
+      tag: 'af_seen_s12',
+      sender: 'АСТРА-7, Валкан и Серафина',
+      preview: 'Большой праздничный пир отряда за столом Farmer\'s Delight!',
+      side: true
     }
   },
 
@@ -552,6 +678,46 @@ global.AETHERFORGE_CONFIG = {
       lines: [
         '§e[ЗАЛ СЛАВЫ] §fВсе 30 боссов, 4 Печати, 6 Сфер Синтеза и 5 Творческих Артефактов покорены!',
         '§b«Поздравляем команду с абсолютным 100% прохождением AETHERFORGE: RIFT LEGACY!»'
+      ]
+    },
+    'kubejs:omega_shard': {
+      key: 'act7_omega_awakened',
+      title: '§c✦ АКТ VII ОТКРЫТ — ПРОТОКОЛ ОМЕГА И ВТОРОЙ КРУГ ВОЗНЕСЕНИЯ! ✦',
+      lines: [
+        '§7[ЧАСТОТА #00.00] §fОбнаружен архив §cИтерации #0§f, старше самой Эфирокузни!',
+        '§e▶ Откройте §dВторой Круг «Вознесение» (клавиша U) §eи соберите 4 Опоры Омеги для Ключа #0!'
+      ]
+    },
+    'kubejs:omega_codex_key': {
+      key: 'act7_iteration_zero_unlocked',
+      title: '§d✦ АКТ VII ЗАВЕРШЁН — ТАЙНА ИТЕРАЦИИ #0 РАСКРЫТА! ✦',
+      lines: [
+        '§7[АРХИВ #00] §f«Аврелий — Первый Архитектор — держал Разлом тысячу лет в броне Предвестника...»',
+        '§e▶ Открыт финальный §6Акт VIII: Вечные Архитекторы§e! Откройте §bЭфирофон §eи соберите §dСовет Семи§e!'
+      ]
+    },
+    'kubejs:architect_worldseed': {
+      key: 'act8_worldseed_planted',
+      title: '§a✦ АКТ VIII: ЗАВЕТ ЖИЗНИ — СЕМЯ ЖИВОГО МИРА СОТВОРЕНО! ✦',
+      lines: [
+        '§7[НАСЛЕДИЕ] §fШрамы Разлома затягиваются цветением Botania и живой силой Шести Пещер!',
+        '§eСоедините §aСемя Живого Мира §eи §bАстролябию Вечных Врат§e, чтобы воздвигнуть §6Монолит Вечности§e!'
+      ]
+    },
+    'kubejs:astral_astrolabe': {
+      key: 'act8_astrolabe_forged',
+      title: '§b✦ АКТ VIII: ЗАВЕТ СТРАННИКОВ — АСТРОЛЯБИЯ ВЕЧНЫХ ВРАТ СОБРАНА! ✦',
+      lines: [
+        '§7[НАСЛЕДИЕ] §fКвантовые мосты AE2 и порталы семи измерений скреплены навсегда!',
+        '§eСоедините §aСемя Живого Мира §eи §bАстролябию Вечных Врат§e, чтобы воздвигнуть §6Монолит Вечности§e!'
+      ]
+    },
+    'kubejs:eternal_monolith': {
+      key: 'act8_eternal_monolith_complete',
+      title: '§6★★★ АКТ VIII ЗАВЕРШЁН — МОНОЛИТ ВЕЧНЫХ АРХИТЕКТОРОВ ВОЗДВИГНУТ! ★★★',
+      lines: [
+        '§d[ВЕЧНАЯ ЛЕТОПИСЬ] §fТысячелетняя вахта Аврелия сдана. Все восемь Актов §eAETHERFORGE: RIFT LEGACY §fпокорены!',
+        '§bОткройте §eЭфирофон §bдля торжественного прощального финала со всеми семью героями!'
       ]
     }
   }

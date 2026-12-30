@@ -1,0 +1,32 @@
+{
+    "parent":  "aetherforge:act5_heart",
+    "display":  {
+                    "icon":  {
+                                 "item":  "kubejs:omega_shard"
+                             },
+                    "title":  {
+                                  "text":  "Протокол Омега"
+                              },
+                    "description":  {
+                                        "text":  "Частота #00.00 проснулась — в Кодексе открыты главы о Протоколе Омега и Шести Пещерах!"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has":  {
+                                 "trigger":  "minecraft:inventory_changed",
+                                 "conditions":  {
+                                                    "items":  [
+                                                                  {
+                                                                      "items":  [
+                                                                                    "kubejs:omega_shard"
+                                                                                ]
+                                                                  }
+                                                              ]
+                                                }
+                             }
+                 }
+}

@@ -1,0 +1,64 @@
+{
+    "dependencies":  [
+                         "a7_caves_forlorn_candy"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "kubejs:primordial_prism",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "kubejs:aetherium_ingot",
+                                            "count":  2
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  18
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Слияние всех 6 биомов Alex\u0027s Caves"
+                                 },
+                    "description":  [
+                                        "# Геологический ключ Итерации #0",
+                                        "Объедините реликвии всех **6 биомов Alex\u0027s Caves** вокруг Осколка Омега в **Призму Шести Пещер**.",
+                                        "Откроет сюжетный диалог с Каем и Вейланом (**+1 очко Путешественника**)!"
+                                    ],
+                    "groups":  {
+                                   "Акт VII: Протокол Омега":  {
+                                                                   "position":  [
+                                                                                    224,
+                                                                                    -48
+                                                                                ]
+                                                               }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:primordial_prism",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "✦ Опора I: Призма Шести Пещер ✦"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

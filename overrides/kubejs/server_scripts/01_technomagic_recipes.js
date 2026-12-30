@@ -776,4 +776,142 @@ ServerEvents.recipes(event => {
     N: 'naturescompass:naturescompass',
     C: 'minecraft:cobweb'
   }).keepIngredient('kubejs:seal_resonance').id('aetherforge:gated_explorers_compass')
+
+  // ==========================================================================
+  // 9. ЭТАП 4 (v3.0.0) — АКТ VII «ПРОТОКОЛ ОМЕГА» И АКТ VIII «ВЕЧНЫЕ АРХИТЕКТОРЫ»
+  // ==========================================================================
+
+  // 1) Осколок Протокола Омега (Mekanism Fusion + Antimatter + AE2 Quantum + Forlorn Hollows; доступен после любой концовки Акта VI!)
+  endings.forEach(end => {
+    event.shaped('kubejs:omega_shard', [
+      'AQA',
+      'FHF',
+      'DMD'
+    ], {
+      A: 'mekanism:pellet_antimatter',
+      Q: 'ae2:quantum_entangled_singularity',
+      F: 'mekanismgenerators:hohlraum',
+      H: end.item,
+      D: 'alexscaves:pure_darkness',
+      M: 'kubejs:quantum_matrix'
+    }).keepIngredient(end.item).id(`aetherforge:act7_omega_shard_${end.id}`)
+  })
+
+  // 2) Призма Шести Пещер (объединяет ВСЕ 6 биомов Alex's Caves!)
+  event.shaped('kubejs:primordial_prism', [
+    'NTU',
+    'PSE',
+    'DAC'
+  ], {
+    N: 'alexscaves:scarlet_neodymium_ingot',
+    T: 'alexscaves:tectonic_shard',
+    U: 'alexscaves:uranium',
+    P: 'alexscaves:pearl',
+    S: 'ae2:singularity',
+    E: 'alexscaves:azure_neodymium_ingot',
+    D: 'alexscaves:pure_darkness',
+    A: 'kubejs:aetherium_ingot',
+    C: 'alexscaves:sweet_tooth'
+  }).id('aetherforge:act7_primordial_prism')
+
+  // 3) Печать Кузницы Богов (Forbidden & Arcanus Tier IV + Gaia II + Iron's Eldritch + Ars + Deeper & Darker)
+  event.shaped('kubejs:hephaestus_emblem', [
+    'DGD',
+    'ESH',
+    'IWI'
+  ], {
+    D: 'forbidden_arcanus:dark_nether_star',
+    G: 'botania:gaia_ingot',
+    E: 'irons_spellbooks:eldritch_manuscript',
+    S: 'forbidden_arcanus:eternal_stella',
+    H: 'deeperdarker:soul_crystal',
+    I: 'kubejs:aetherium_ingot',
+    W: 'ars_nouveau:wilden_tribute'
+  }).id('aetherforge:act7_hephaestus_emblem')
+
+  // 4) Клеймо Пантеона Катаклизма (трофеи великих боссов L_Ender's Cataclysm; редкие реликвии не тратятся!)
+  event.shaped('kubejs:cataclysm_sigil', [
+    'ICW',
+    'VHB',
+    'MAE'
+  ], {
+    I: 'cataclysm:ignitium_ingot',
+    C: 'cataclysm:cursium_ingot',
+    W: 'cataclysm:witherite_ingot',
+    V: 'cataclysm:void_core',
+    H: 'kubejs:harbinger_core',
+    B: 'cataclysm:sandstorm_in_a_bottle',
+    M: 'cataclysm:monstrous_horn',
+    A: 'kubejs:aetherium_ingot',
+    E: 'cataclysm:abyssal_egg'
+  })
+    .keepIngredient('kubejs:harbinger_core')
+    .keepIngredient('cataclysm:sandstorm_in_a_bottle')
+    .id('aetherforge:act7_cataclysm_sigil')
+
+  // 5) Ключ Нулевой Итерации (#0) — кульминация Акта VII (объединяет все 4 ветви Омега + AE2 256k + Печать IV)
+  event.shaped('kubejs:omega_codex_key', [
+    'OPC',
+    'HRG',
+    'EKE'
+  ], {
+    O: 'kubejs:omega_shard',
+    P: 'kubejs:primordial_prism',
+    C: 'kubejs:cataclysm_sigil',
+    H: 'kubejs:hephaestus_emblem',
+    R: 'kubejs:seal_rift',
+    G: 'ae2:256k_crafting_storage',
+    E: 'deeperdarker:reinforced_echo_shard',
+    K: 'kubejs:aetherium_ingot'
+  }).keepIngredient('kubejs:seal_rift').id('aetherforge:act7_omega_codex_key')
+
+  // 6) Эпилог I (Акт VIII): Семя Живого Мира — Завет Жизни
+  event.shaped('kubejs:architect_worldseed', [
+    'LSL',
+    'PKA',
+    'IGI'
+  ], {
+    L: 'botania:life_essence',
+    S: 'ars_nouveau:source_gem_block',
+    P: 'kubejs:primordial_prism',
+    K: 'kubejs:omega_codex_key',
+    A: 'kubejs:sphere_ancients',
+    I: 'kubejs:aetherium_ingot',
+    G: 'botania:gaia_ingot'
+  }).keepIngredient('kubejs:omega_codex_key').id('aetherforge:act8_architect_worldseed')
+
+  // 7) Эпилог II (Акт VIII): Астролябия Вечных Врат — Завет Странников
+  event.shaped('kubejs:astral_astrolabe', [
+    'QSQ',
+    'DKC',
+    'IMI'
+  ], {
+    Q: 'ae2:quantum_link',
+    S: 'ae2:spatial_anchor',
+    D: 'kubejs:sphere_data',
+    K: 'kubejs:omega_codex_key',
+    C: 'kubejs:chrono_core',
+    I: 'kubejs:aetherium_ingot',
+    M: 'mekanism:qio_drive_supermassive'
+  }).keepIngredient('kubejs:omega_codex_key').id('aetherforge:act8_astral_astrolabe')
+
+  // 8) Высший Финал (Акт VIII): ✦ Монолит Вечных Архитекторов ✦ (Завет Единства)
+  event.shaped('kubejs:eternal_monolith', [
+    'WKA',
+    'OHE',
+    'ICI'
+  ], {
+    W: 'kubejs:architect_worldseed',
+    K: 'kubejs:omega_codex_key',
+    A: 'kubejs:astral_astrolabe',
+    O: 'kubejs:omega_shard',
+    H: 'kubejs:hephaestus_emblem',
+    E: 'mekanism:pellet_antimatter',
+    I: 'kubejs:aetherium_ingot',
+    C: 'kubejs:cataclysm_sigil'
+  })
+    .keepIngredient('kubejs:omega_codex_key')
+    .keepIngredient('kubejs:architect_worldseed')
+    .keepIngredient('kubejs:astral_astrolabe')
+    .id('aetherforge:act8_eternal_monolith')
 })

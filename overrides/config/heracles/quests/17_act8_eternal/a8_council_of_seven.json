@@ -1,0 +1,61 @@
+{
+    "dependencies":  [
+                         "a7_omega_codex_key"
+                     ],
+    "tasks":  {
+                  "c1":  {
+                             "type":  "heracles:check"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "kubejs:aetherium_ingot",
+                                            "count":  2
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  10
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Выберите Наследие Итерации #7"
+                                 },
+                    "description":  [
+                                        "# Впервые за тысячу лет все семеро на одной частоте",
+                                        "Откройте **Эфирофон** и запустите **✦ Совет Семи (Акт VIII)**.",
+                                        "Впереди три великих пути: **Завет Жизни** (Семя Живого Мира), **Завет Странников** (Астролябия Врат) и вершина сборки — **Монолит Вечных Архитекторов**, а также **Второй Круг Вознесения** во всех 5 Сферах!"
+                                    ],
+                    "groups":  {
+                                   "Акт VIII: Вечные Архитекторы":  {
+                                                                        "position":  [
+                                                                                         0,
+                                                                                         0
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:omega_codex_key",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "✦ Совет Семи Героев ✦"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

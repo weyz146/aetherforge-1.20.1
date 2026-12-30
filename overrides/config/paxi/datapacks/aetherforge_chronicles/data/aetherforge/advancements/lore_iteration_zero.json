@@ -1,0 +1,32 @@
+{
+    "parent":  "aetherforge:lore_omega_protocol",
+    "display":  {
+                    "icon":  {
+                                 "item":  "kubejs:omega_codex_key"
+                             },
+                    "title":  {
+                                  "text":  "Итерация #0: Первый Архитектор"
+                              },
+                    "description":  {
+                                        "text":  "Тайна Аврелия раскрыта — в Кодексе открыты его досье и хроника Итерации #0!"
+                                    },
+                    "frame":  "challenge",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has":  {
+                                 "trigger":  "minecraft:inventory_changed",
+                                 "conditions":  {
+                                                    "items":  [
+                                                                  {
+                                                                      "items":  [
+                                                                                    "kubejs:omega_codex_key"
+                                                                                ]
+                                                                  }
+                                                              ]
+                                                }
+                             }
+                 }
+}

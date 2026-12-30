@@ -1,0 +1,64 @@
+{
+    "dependencies":  [
+                         "a7_cataclysm_void_forge"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "kubejs:cataclysm_sigil",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "kubejs:aetherium_ingot",
+                                            "count":  2
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  18
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Победа над титанами Cataclysm"
+                                 },
+                    "description":  [
+                                        "# Боевой ключ Итерации #0",
+                                        "Отлейте **Клеймо Пантеона Катаклизма** из трофеев всех великих титанов вокруг Осколка Омега.",
+                                        "Откроет чествование Валкана и Серафины (**+1 очко Боевого Мастерства**)!"
+                                    ],
+                    "groups":  {
+                                   "Акт VII: Протокол Омега":  {
+                                                                   "position":  [
+                                                                                    224,
+                                                                                    48
+                                                                                ]
+                                                               }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:cataclysm_sigil",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "✦ Опора III: Клеймо Пантеона ✦"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

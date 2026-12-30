@@ -4,8 +4,8 @@
 // Позволяет обновлять сборку (новые главы сюжета, побочные хроники, квесты,
 // Кодекс, баланс, UI и 5 Сфер Развития) ПРЯМО В СУЩЕСТВУЮЩЕМ МИРЕ без вайпа!
 
-let AF_SCHEMA_VERSION = 231
-let AF_SCHEMA_LABEL = 'v2.3.1 — Отточенная Форма'
+let AF_SCHEMA_VERSION = 300
+let AF_SCHEMA_LABEL = 'v3.0.0 — Вечные Архитекторы'
 
 let AF_SYNC_STORY_TAGS = [
   'af_seen_d01', 'af_seen_d02', 'af_seen_d03', 'af_seen_d04', 'af_seen_d06',
@@ -16,8 +16,11 @@ let AF_SYNC_STORY_TAGS = [
   'af_seen_d31', 'af_seen_d32', 'af_seen_d33', 'af_seen_d34', 'af_seen_d35',
   'af_seen_d36', 'af_seen_d37', 'af_seen_d38', 'af_seen_d39', 'af_seen_d40',
   'af_seen_d41', 'af_seen_d42', 'af_seen_d43', 'af_seen_d44', 'af_seen_d45',
+  'af_seen_d46', 'af_seen_d47', 'af_seen_d48', 'af_seen_d49', 'af_seen_d50',
+  'af_seen_d51', 'af_seen_d52', 'af_seen_d53', 'af_seen_d54', 'af_seen_d55',
   'af_met_veylan', 'af_met_seraphina', 'af_met_valkan', 'af_met_kai', 'af_met_echo6',
-  'af_seen_s01', 'af_seen_s02', 'af_seen_s03', 'af_seen_s04', 'af_seen_s05', 'af_seen_s06', 'af_seen_s07'
+  'af_seen_s01', 'af_seen_s02', 'af_seen_s03', 'af_seen_s04', 'af_seen_s05', 'af_seen_s06', 'af_seen_s07',
+  'af_seen_s08', 'af_seen_s09', 'af_seen_s10', 'af_seen_s11', 'af_seen_s12'
 ]
 
 PlayerEvents.loggedIn(event => {
@@ -62,6 +65,22 @@ PlayerEvents.loggedIn(event => {
 
     if (prevVer < 222) {
       player.tell(Text.of('§d• Новинка v2.2.2: §fШрифт §ePhilosopher §fво всей сборке (вайб Genshin Impact), §d110 орнаментальных GUI-текстур§f (филиграни, HUD, хотбар) и §b12 анимированных артефактов§f!'))
+    }
+
+    if (prevVer < 300 && !pdata.getBoolean('af_v300_ascension_gift')) {
+      player.tell(Text.of('§6✦ КРУПНОЕ ОБНОВЛЕНИЕ v3.0.0 «Вечные Архитекторы» (100% Save-Safe):'))
+      player.tell(Text.of('§7  • §dАкты VII–VIII§f («Протокол Омега» и «Вечные Архитекторы»): §e+36 квестов (372 всего)§f, §b+15 сцен Эфирофона (78 всего)§f, §6+8 анимированных артефактов §fи §a6 глав Кодекса§f!'))
+      player.tell(Text.of('§7  • §eВторой Круг «Вознесение» (клавиша U)§f: §d+45 эндгейм-талантов §fво всех 5 Сферах (§a140 всего§f, ваши прежние узлы не затронуты!).'))
+      let srv300 = player.server
+      if (srv300) {
+        srv300.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:combat 1`)
+        srv300.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:arcana 1`)
+        srv300.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:engineering 1`)
+        srv300.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:explorer 1`)
+        srv300.runCommandSilent(`puffish_skills points add ${player.username} aetherforge:hearth 1`)
+        player.tell(Text.of('§a★ Подарок обновления v3.0.0: §fначислено §e+1 очко в каждую из 5 Сфер Развития§f!'))
+      }
+      pdata.putBoolean('af_v300_ascension_gift', true)
     }
 
     player.tell(Text.of('§8========================================================'))

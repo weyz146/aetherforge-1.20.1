@@ -1,0 +1,20 @@
+{
+    "name":  "Монолит Вечности",
+    "icon":  "kubejs:eternal_monolith",
+    "category":  "patchouli:03_classified",
+    "sortnum":  7,
+    "advancement":  "aetherforge:lore_eternal_monolith",
+    "pages":  [
+                  {
+                      "type":  "patchouli:spotlight",
+                      "item":  "kubejs:eternal_monolith",
+                      "title":  "Вечные Архитекторы",
+                      "text":  "Вы соединили $(#059669)Семя Живого Мира$() и $(#0284C7)Астролябию Вечных Врат$(). Все восемь Актов завершены — Разлом исцелён навсегда!"
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "title":  "Вахта сдана",
+                      "text":  "Аврелий обрёл покой, а имена $(#D97706)Итерации #7$() навеки высечены в аметисте и золоте. Этот мир принадлежит вам без границ!"
+                  }
+              ]
+}

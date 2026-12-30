@@ -366,5 +366,321 @@
                                                  }
                                     }
                                 ]
+                },
+    "m_asc_a1":  {
+                     "title":  "Вознесение: Древний Гриф",
+                     "description":  "Второй Круг: +5% силы заклинаний и +5% маг. урона.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "irons_spellbooks:eldritch_manuscript"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "irons_spellbooks:spell_power",
+                                                      "value":  0.05,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:magic_damage",
+                                                      "value":  0.05,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "m_asc_a2":  {
+                     "title":  "Вознесение: Разрыв Покрова",
+                     "description":  "Второй Круг: +10% пробития магического сопротивления.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "forbidden_arcanus:dark_nether_star"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:magic_resistance_shred",
+                                                      "value":  0.1,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "m_asc_a":  {
+                    "title":  "✦ Повелитель Антиматерии ✦",
+                    "description":  "Венец Вознесения Мощи: +8% силы заклинаний и +15% пробития маг. защиты боссов!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:hephaestus_emblem"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:spell_power",
+                                                     "value":  0.08,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:magic_resistance_shred",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "m_asc_b1":  {
+                     "title":  "Вознесение: Чаша Эфира",
+                     "description":  "Второй Круг: +35 макс. маны и +8% восстановления маны.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "ars_nouveau:archmage_spell_book"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "irons_spellbooks:max_mana",
+                                                      "value":  35,
+                                                      "operation":  "addition"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "irons_spellbooks:mana_regen",
+                                                      "value":  0.08,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "m_asc_b2":  {
+                     "title":  "Вознесение: Безвременье",
+                     "description":  "Второй Круг: +8% сокращения перезарядки и +6% скорости каста.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "kubejs:chrono_core"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "irons_spellbooks:cooldown_reduction",
+                                                      "value":  0.08,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "irons_spellbooks:cast_time_reduction",
+                                                      "value":  0.06,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "m_asc_b":  {
+                    "title":  "✦ Вечный Источник ✦",
+                    "description":  "Венец Вознесения Потока: +45 макс. маны, +15% регенерации маны и +10% сокращения откатов!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:omega_codex_key"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:max_mana",
+                                                     "value":  45,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:mana_regen",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:cooldown_reduction",
+                                                     "value":  0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "m_asc_c1":  {
+                     "title":  "Вознесение: Щит Итераций",
+                     "description":  "Второй Круг: +6% сопротивления заклинаниям и +4% антимагии.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "botania:gaia_ingot"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "irons_spellbooks:spell_resist",
+                                                      "value":  0.06,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:magic_resistance",
+                                                      "value":  0.04,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "m_asc_c2":  {
+                     "title":  "Вознесение: Легион Душ",
+                     "description":  "Второй Круг: +12% урона призванных существ.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "deeperdarker:sonorous_staff"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "irons_spellbooks:summon_damage",
+                                                      "value":  0.12,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "m_asc_c":  {
+                    "title":  "✦ Архонт Призыва ✦",
+                    "description":  "Венец Вознесения Арканы: +18% урона призыва и +8% сопротивления заклинаниям!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:eternal_monolith"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:summon_damage",
+                                                     "value":  0.18,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "irons_spellbooks:spell_resist",
+                                                     "value":  0.08,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
                 }
 }

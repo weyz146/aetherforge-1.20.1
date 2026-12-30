@@ -1,0 +1,20 @@
+{
+    "name":  "Aurelius · First Architect",
+    "icon":  "kubejs:cataclysm_sigil",
+    "category":  "patchouli:02_heroes",
+    "sortnum":  8,
+    "advancement":  "aetherforge:lore_iteration_zero",
+    "pages":  [
+                  {
+                      "type":  "patchouli:spotlight",
+                      "item":  "kubejs:cataclysm_sigil",
+                      "title":  "Founder of Aetherforge",
+                      "text":  "Founder of the Order and author of $(#7C3AED)Protocol Omega$(). He raised the dimensional barriers to save the realms from instant collapse."
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "title":  "Soul Inside the Titan",
+                      "text":  "His mind dissolved into $(#DC2626)HARBINGER-0$(), leaving one final directive: test future heroes and entrust the world to the worthy."
+                  }
+              ]
+}

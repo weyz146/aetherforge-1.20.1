@@ -1,0 +1,19 @@
+{
+    "name":  "Second Circle: Ascension",
+    "icon":  "kubejs:talent_reset_scroll",
+    "category":  "patchouli:04_handbook",
+    "sortnum":  4,
+    "pages":  [
+                  {
+                      "type":  "patchouli:spotlight",
+                      "item":  "kubejs:talent_reset_scroll",
+                      "title":  "140 Talents Across 5 Spheres",
+                      "text":  "In the $(#D97706)5 Skill Spheres (key U)$(), every capstone now extends into the $(#7C3AED)Second Circle: Ascension$() (+9 endgame nodes per sphere!)."
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "title":  "Balance \u0026 Respec",
+                      "text":  "Ascension nodes cost $(#0284C7)2–3 points$() and empower Acts VII–VIII. The $(#059669)Reforge Scroll$() refunds all points at any time."
+                  }
+              ]
+}

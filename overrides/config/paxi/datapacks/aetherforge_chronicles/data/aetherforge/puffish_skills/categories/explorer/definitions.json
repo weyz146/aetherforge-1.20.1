@@ -338,5 +338,313 @@
                                                  }
                                     }
                                 ]
+                },
+    "x_asc_a1":  {
+                     "title":  "Вознесение: Вихрь Эфира",
+                     "description":  "Второй Круг: +8% скорости спринта и +8% скорости скакунов.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "aether:enchanted_gravitite"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:sprinting_speed",
+                                                      "value":  0.08,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:mount_speed",
+                                                      "value":  0.08,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "x_asc_a2":  {
+                     "title":  "Вознесение: Перо Серафины",
+                     "description":  "Второй Круг: -20% к урону от падения и +6% к высоте прыжка.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "minecraft:elytra"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:fall_reduction",
+                                                      "value":  0.2,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:jump",
+                                                      "value":  0.06,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "x_asc_a":  {
+                    "title":  "✦ Ветер Семи Миров ✦",
+                    "description":  "Венец Вознесения Странника: +10% спринта, +15% скорости скакунов и -25% урона от падения!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:astral_astrolabe"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:sprinting_speed",
+                                                     "value":  0.1,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:mount_speed",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:fall_reduction",
+                                                     "value":  0.25,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "x_asc_b1":  {
+                     "title":  "Вознесение: Покров Изнанки",
+                     "description":  "Второй Круг: +12% скрытности от стражей глубин.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "deeperdarker:reinforced_echo_shard"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:stealth",
+                                                      "value":  0.12,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "x_asc_b2":  {
+                     "title":  "Вознесение: Шаг Призрака",
+                     "description":  "Второй Круг: +6% общей скорости передвижения.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "alexscaves:pure_darkness"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "minecraft:generic.movement_speed",
+                                                      "value":  0.06,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "x_asc_b":  {
+                    "title":  "✦ Фантом Разлома ✦",
+                    "description":  "Венец Вознесения Тени: +20% скрытности, +8% общей скорости и +8% прыжка!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:primordial_prism"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:stealth",
+                                                     "value":  0.2,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.movement_speed",
+                                                     "value":  0.08,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:jump",
+                                                     "value":  0.08,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "x_asc_c1":  {
+                     "title":  "Вознесение: Компас Сокровищ",
+                     "description":  "Второй Круг: +1.0 к Удаче при поиске реликвий и сундуков.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "botania:dice"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "minecraft:generic.luck",
+                                                      "value":  1,
+                                                      "operation":  "addition"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "x_asc_c2":  {
+                     "title":  "Вознесение: Хроника Опыта",
+                     "description":  "Второй Круг: +10% получаемого опыта.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "kubejs:omega_codex_key"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:experience",
+                                                      "value":  0.1,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "x_asc_c":  {
+                    "title":  "✦ Звезда Архитектора ✦",
+                    "description":  "Венец Вознесения Фортуны: +1.5 к Удаче и +15% к получаемому опыту!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:eternal_monolith"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.luck",
+                                                     "value":  1.5,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:experience",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
                 }
 }

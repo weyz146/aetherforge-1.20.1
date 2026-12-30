@@ -1,0 +1,74 @@
+{
+    "dependencies":  [
+                         "a7_sps_antimatter",
+                         "a7_primordial_prism",
+                         "a7_hephaestus_emblem",
+                         "a7_cataclysm_sigil"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "kubejs:omega_codex_key",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "minecraft:nether_star",
+                                            "count":  4
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  30
+                           },
+                    "r2":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "kubejs:talent_reset_scroll",
+                                            "count":  2
+                                        }
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "ТВИСТ #4 — Правда о Первом Архитекторе"
+                                 },
+                    "description":  [
+                                        "# Кульминация Акта VII!",
+                                        "Соедините **Антиматерию**, **Призму Шести Пещер**, **Печать Кузницы Богов**, **Клеймо Пантеона**, **Ядро Предвестника** и **Квантовую Матрицу** в **Ключ Итерации #0**!",
+                                        "Откройте **Эфирофон**, чтобы услышать тысячелетнюю тайну **Аврелия — Первого Архитектора** и открыть финальный **Акт VIII: Вечные Архитекторы**!"
+                                    ],
+                    "groups":  {
+                                   "Акт VII: Протокол Омега":  {
+                                                                   "position":  [
+                                                                                    0,
+                                                                                    112
+                                                                                ]
+                                                               }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:omega_codex_key",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "★ КЛЮЧ НУЛЕВОЙ ИТЕРАЦИИ (#0) ★"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

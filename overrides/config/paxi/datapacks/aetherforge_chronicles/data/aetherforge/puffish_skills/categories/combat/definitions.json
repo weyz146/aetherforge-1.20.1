@@ -366,5 +366,329 @@
                                                  }
                                     }
                                 ]
+                },
+    "c_asc_a1":  {
+                     "title":  "Вознесение: Лезвие Омеги",
+                     "description":  "Второй Круг: +4% урона в ближнем бою и +6% к пробитию брони титанов.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "cataclysm:ignitium_ingot"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:melee_damage",
+                                                      "value":  0.04,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:armor_shred",
+                                                      "value":  0.06,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "c_asc_a2":  {
+                     "title":  "Вознесение: Ярость Титана",
+                     "description":  "Второй Круг: +6% скорости атак в ближнем бою.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "cataclysm:cursium_ingot"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "minecraft:generic.attack_speed",
+                                                      "value":  0.06,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "c_asc_a":  {
+                    "title":  "✦ Титан Прорыва ✦",
+                    "description":  "Венец Вознесения Клинка: +6% урона ближнего боя и +12% пробития брони Катаклизма!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:cataclysm_sigil"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:melee_damage",
+                                                     "value":  0.06,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:armor_shred",
+                                                     "value":  0.12,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "c_asc_b1":  {
+                     "title":  "Вознесение: Эфирный Шаг",
+                     "description":  "Второй Круг: +10% скорости восстановления переката (Left Alt).",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "deeperdarker:soul_crystal"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "combat_roll:recharge",
+                                                      "value":  0.1,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "c_asc_b2":  {
+                     "title":  "Вознесение: Рывок Пустоты",
+                     "description":  "Второй Круг: +10% дальности переката и +4% скорости атак.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "cataclysm:void_core"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "combat_roll:distance",
+                                                      "value":  0.1,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "minecraft:generic.attack_speed",
+                                                      "value":  0.04,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "c_asc_b":  {
+                    "title":  "✦ Тень Молнии ✦",
+                    "description":  "Венец Вознесения Акробатики: +15% отката переката, +12% дистанции и +5% скорости атак!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:astral_astrolabe"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "combat_roll:recharge",
+                                                     "value":  0.15,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "combat_roll:distance",
+                                                     "value":  0.12,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.attack_speed",
+                                                     "value":  0.05,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    }
+                                ]
+                },
+    "c_asc_c1":  {
+                     "title":  "Вознесение: Бастион Эфирия",
+                     "description":  "Второй Круг: +2.0 к броне и +1.5 к твёрдости доспехов.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "kubejs:aetherium_ingot"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "minecraft:generic.armor",
+                                                      "value":  2,
+                                                      "operation":  "addition"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "minecraft:generic.armor_toughness",
+                                                      "value":  1.5,
+                                                      "operation":  "addition"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "c_asc_c2":  {
+                     "title":  "Вознесение: Несломленный",
+                     "description":  "Второй Круг: +3% сопротивления урону и +2% вампиризма.",
+                     "icon":  {
+                                  "type":  "item",
+                                  "data":  {
+                                               "item":  "cataclysm:witherite_ingot"
+                                           }
+                              },
+                     "frame":  {
+                                   "type":  "advancement",
+                                   "data":  {
+                                                "frame":  "goal"
+                                            }
+                               },
+                     "size":  1.15,
+                     "cost":  2,
+                     "rewards":  [
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:resistance",
+                                                      "value":  0.03,
+                                                      "operation":  "multiply_base"
+                                                  }
+                                     },
+                                     {
+                                         "type":  "puffish_skills:attribute",
+                                         "data":  {
+                                                      "attribute":  "puffish_attributes:life_steal",
+                                                      "value":  0.02,
+                                                      "operation":  "addition"
+                                                  }
+                                     }
+                                 ]
+                 },
+    "c_asc_c":  {
+                    "title":  "✦ Несокрушимый Бастион ✦",
+                    "description":  "Венец Вознесения Авангарда: +4% вампиризма, +4% сопротивления и +3.0 к твёрдости брони!",
+                    "icon":  {
+                                 "type":  "item",
+                                 "data":  {
+                                              "item":  "kubejs:omega_shard"
+                                          }
+                             },
+                    "frame":  {
+                                  "type":  "advancement",
+                                  "data":  {
+                                               "frame":  "challenge"
+                                           }
+                              },
+                    "size":  1.5,
+                    "cost":  3,
+                    "rewards":  [
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:life_steal",
+                                                     "value":  0.04,
+                                                     "operation":  "addition"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "puffish_attributes:resistance",
+                                                     "value":  0.04,
+                                                     "operation":  "multiply_base"
+                                                 }
+                                    },
+                                    {
+                                        "type":  "puffish_skills:attribute",
+                                        "data":  {
+                                                     "attribute":  "minecraft:generic.armor_toughness",
+                                                     "value":  3,
+                                                     "operation":  "addition"
+                                                 }
+                                    }
+                                ]
                 }
 }

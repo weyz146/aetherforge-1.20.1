@@ -1,0 +1,64 @@
+{
+    "dependencies":  [
+                         "a7_eldritch_archmage"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "kubejs:hephaestus_emblem",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "kubejs:aetherium_ingot",
+                                            "count":  2
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  18
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Союз всех высших школ магии"
+                                 },
+                    "description":  [
+                                        "# Арканный ключ Итерации #0",
+                                        "Соедините Кузницу Гефеста IV, Кость Судьбы, Древний Манускрипт, Книгу Архимага и Осколок Омега в **Печать Кузницы Богов**.",
+                                        "Откроет сюжетную сцену с Вейланом и Серафиной (**+1 очко Арканы**)!"
+                                    ],
+                    "groups":  {
+                                   "Акт VII: Протокол Омега":  {
+                                                                   "position":  [
+                                                                                    -224,
+                                                                                    48
+                                                                                ]
+                                                               }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "kubejs:hephaestus_emblem",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/hexagons.png",
+                    "title":  {
+                                  "text":  "✦ Опора II: Печать Кузницы Богов ✦"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

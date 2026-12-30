@@ -1,0 +1,20 @@
+{
+    "name":  "Аврелий · Первый Архитектор",
+    "icon":  "kubejs:cataclysm_sigil",
+    "category":  "patchouli:02_heroes",
+    "sortnum":  8,
+    "advancement":  "aetherforge:lore_iteration_zero",
+    "pages":  [
+                  {
+                      "type":  "patchouli:spotlight",
+                      "item":  "kubejs:cataclysm_sigil",
+                      "title":  "Создатель Эфирокузни",
+                      "text":  "Основатель Ордена и автор $(#7C3AED)Протокола Омега$(). Именно он возвёл барьеры, разделившие миры, чтобы спасти их от мгновенной гибели."
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "title":  "Человек в броне титана",
+                      "text":  "Его разум растворился в оболочке $(#DC2626)HARBINGER-0$(), оставив одну директиву: испытать будущих героев и передать мир достойным."
+                  }
+              ]
+}

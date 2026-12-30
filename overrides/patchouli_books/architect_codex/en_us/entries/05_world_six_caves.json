@@ -1,0 +1,20 @@
+{
+    "name":  "Six Caves of the Rift",
+    "icon":  "kubejs:primordial_prism",
+    "category":  "patchouli:01_world",
+    "sortnum":  5,
+    "advancement":  "aetherforge:lore_omega_protocol",
+    "pages":  [
+                  {
+                      "type":  "patchouli:spotlight",
+                      "item":  "kubejs:primordial_prism",
+                      "title":  "Echoes of Alex\u0027s Caves",
+                      "text":  "When Aurelius contained the first Rift collapse, six subterranean vaults sank into the crust, spawning $(#059669)anomalous cave biomes$()."
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "title":  "Six Deep Elements",
+                      "text":  "Magnetic, Primordial, Toxic, Abyssal, Forlorn, and Candy Cavity — their relics unite into the $(#0284C7)Prism of Six Caves$()."
+                  }
+              ]
+}

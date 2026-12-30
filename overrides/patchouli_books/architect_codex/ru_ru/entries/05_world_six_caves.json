@@ -1,0 +1,20 @@
+{
+    "name":  "Шесть Пещер Разлома",
+    "icon":  "kubejs:primordial_prism",
+    "category":  "patchouli:01_world",
+    "sortnum":  5,
+    "advancement":  "aetherforge:lore_omega_protocol",
+    "pages":  [
+                  {
+                      "type":  "patchouli:spotlight",
+                      "item":  "kubejs:primordial_prism",
+                      "title":  "Эхо Alex\u0027s Caves",
+                      "text":  "Когда Аврелий сдержал первый удар Разлома, шесть его подземных лабораторий провалились в кору планеты, создав $(#059669)аномальные биомы$()."
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "title":  "Шесть Стихий Глубин",
+                      "text":  "Магнитные, Первобытные, Ядовитые, Глубоководные, Забытый Мрак и Конфетная Полость — их реликвии сливаются в $(#0284C7)Призму Шести Пещер$()."
+                  }
+              ]
+}

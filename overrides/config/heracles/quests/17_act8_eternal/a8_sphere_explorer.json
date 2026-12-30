@@ -1,0 +1,69 @@
+{
+    "dependencies":  [
+                         "a8_council_of_seven"
+                     ],
+    "tasks":  {
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "alexscaves:submarine",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "t2":  {
+                             "type":  "heracles:item",
+                             "item":  "deeperdarker:warden_helmet",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "deeperdarker:reinforced_echo_shard",
+                                            "count":  4
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  14
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Сфера Путешествий + Хроника s11"
+                                 },
+                    "description":  [
+                                        "# Второй Круг Путешественника (клавиша U)",
+                                        "Покорите глубины на **Субмарине** в **Шлеме Надзирателя** — Кай и Эхо-Шесть поделятся воспоминаниями на привале (**s11**)."
+                                    ],
+                    "groups":  {
+                                   "Акт VIII: Вечные Архитекторы":  {
+                                                                        "position":  [
+                                                                                         56,
+                                                                                         -64
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "deeperdarker:warden_helmet",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/rounded_squares.png",
+                    "title":  {
+                                  "text":  "Вознесение IV: Ветер Семи Миров"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

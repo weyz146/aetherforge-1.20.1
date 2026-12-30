@@ -1,0 +1,75 @@
+{
+    "dependencies":  [
+                         "a8_council_of_seven"
+                     ],
+    "tasks":  {
+                  "t2":  {
+                             "type":  "heracles:item",
+                             "item":  "cataclysm:soul_render",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "t1":  {
+                             "type":  "heracles:item",
+                             "item":  "cataclysm:ignitium_elytra_chestplate",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         },
+                  "t3":  {
+                             "type":  "heracles:item",
+                             "item":  "cataclysm:tidal_claws",
+                             "amount":  1,
+                             "collection":  "AUTOMATIC"
+                         }
+              },
+    "rewards":  {
+                    "r1":  {
+                               "type":  "heracles:item",
+                               "item":  {
+                                            "id":  "cataclysm:cursium_ingot",
+                                            "count":  2
+                                        }
+                           },
+                    "xp":  {
+                               "type":  "heracles:xp",
+                               "xptype":  "LEVEL",
+                               "amount":  20
+                           }
+                },
+    "display":  {
+                    "subtitle":  {
+                                     "text":  "Крылья Игнития, Жнец Душ и Когти"
+                                 },
+                    "description":  [
+                                        "# Оружие покорителей титанов",
+                                        "Соберите **Элитры Игнития**, **Жнец Душ Маледиктуса** и **Приливные Когти Левиафана**!"
+                                    ],
+                    "groups":  {
+                                   "Акт VIII: Вечные Архитекторы":  {
+                                                                        "position":  [
+                                                                                         112,
+                                                                                         56
+                                                                                     ]
+                                                                    }
+                               },
+                    "icon":  {
+                                 "item":  {
+                                              "id":  "cataclysm:ignitium_elytra_chestplate",
+                                              "count":  1
+                                          },
+                                 "type":  "heracles:item"
+                             },
+                    "icon_background":  "heracles:textures/gui/quest_backgrounds/default.png",
+                    "title":  {
+                                  "text":  "Престиж: Арсенал Катаклизма"
+                              }
+                },
+    "settings":  {
+                     "individual_progress":  false,
+                     "hidden":  "LOCKED",
+                     "unlockNotification":  true,
+                     "showDependencyArrow":  true,
+                     "repeatable":  false,
+                     "autoClaimRewards":  false
+                 }
+}

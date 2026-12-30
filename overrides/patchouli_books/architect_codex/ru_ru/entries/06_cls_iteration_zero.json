@@ -1,0 +1,20 @@
+{
+    "name":  "Итерация #0: Истина",
+    "icon":  "kubejs:omega_codex_key",
+    "category":  "patchouli:03_classified",
+    "sortnum":  6,
+    "advancement":  "aetherforge:lore_iteration_zero",
+    "pages":  [
+                  {
+                      "type":  "patchouli:spotlight",
+                      "item":  "kubejs:omega_codex_key",
+                      "title":  "Архив 1042-летней давности",
+                      "text":  "Ключ #0 раскрыл правду: $(#DC2626)HARBINGER-0$() никогда не был врагом. Внутри титана тысячу лет билась последняя воля $(#0284C7)Первого Архитектора$()."
+                  },
+                  {
+                      "type":  "patchouli:text",
+                      "title":  "Тысячелетняя вахта",
+                      "text":  "Он запер себя в реакторе, чтобы сдерживать обвал реальности, пока не появится команда, способная соединить $(#D97706)Магию, Сталь и Сердце$()."
+                  }
+              ]
+}
