@@ -43,7 +43,16 @@ function ensureWindowTitle() {
   try {
     let win = Client.getWindow()
     if (win) {
-      win.setTitle('AETHERFORGE: RIFT LEGACY v2.2.2 — Философия Формы (Forge 1.20.1)')
+      let ver = '2.2.3'
+      let codename = 'Кристальная Чёткость'
+      try {
+        let cfg = JsonIO.read('config/aetherforge_version.json')
+        if (cfg) {
+          if (cfg.version) ver = String(cfg.version)
+          if (cfg.codename) codename = String(cfg.codename)
+        }
+      } catch (ignore) {}
+      win.setTitle('AETHERFORGE: RIFT LEGACY v' + ver + ' — ' + codename + ' (Forge 1.20.1)')
       afTitleSetDone = true
     }
   } catch (e) {
@@ -61,32 +70,7 @@ global.renderVNDialogItemFrames = function (event) {
     let clsName = cls.getName()
 
     // ------------------------------------------------------------------------
-    // А) Фирменная техномагическая плашка Aetherforge на главном меню
-    // ------------------------------------------------------------------------
-    if (clsName === 'net.minecraft.client.gui.screens.TitleScreen') {
-      let g = event.getGuiGraphics()
-      let font = Client.font
-      let sw = screen.width
-      let badgeStr = '§d✦ §fAETHERFORGE: RIFT LEGACY §7v2.2.2 §8| §d5 Сфер · 336 квестов · Полная RU §d✦'
-      let tw = font.width(badgeStr)
-      let bx1 = Math.floor((sw - tw) / 2) - 10
-      let bx2 = bx1 + tw + 20
-      let by1 = 6
-      let by2 = 22
-
-      // Мистическая Аркана: дымчатый сланец + лунное серебро + мягкий аметист
-      g.fill(bx1, by1, bx2, by2, 0xD413111E | 0)
-      drawBorderRect(g, bx1, by1, bx2, by2, 0xE6B8C2D6, 0xD0666E86, 0xCCA78BFA, 0xCCA78BFA)
-      g.fill(bx1, by1, bx1 + 2, by1 + 2, 0xFFE2E8F4 | 0)
-      g.fill(bx2 - 2, by1, bx2, by1 + 2, 0xFFE2E8F4 | 0)
-      g.fill(bx1, by2 - 2, bx1 + 2, by2, 0xFFE2E8F4 | 0)
-      g.fill(bx2 - 2, by2 - 2, bx2, by2, 0xFFE2E8F4 | 0)
-      g.drawString(font, Text.of(badgeStr), (bx1 + 10) | 0, (by1 + 4) | 0, 0xFFFFFF | 0)
-      return
-    }
-
-    // ------------------------------------------------------------------------
-    // Б) RPG-витрина и золотые рамки предметов display_items в VNDialog
+    // А) RPG-витрина и золотые рамки предметов display_items в VNDialog
     // ------------------------------------------------------------------------
     if (clsName !== 'top.yourzi.dialog.ui.DialogScreen') return
 
