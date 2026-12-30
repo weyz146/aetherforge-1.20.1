@@ -2,8 +2,8 @@
 
 - **Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`
-- **Всего модов на клиенте:** `202`
-- **Всего модов на сервере:** `163` (автоматически исключены `39` client-only/LAN модов)
+- **Всего модов на клиенте:** `200`
+- **Всего модов на сервере:** `161` (автоматически исключены `39` client-only/LAN модов)
 
 ## Индустрия, энергетика и автоматизация
 
@@ -37,7 +37,6 @@
 | :--- | :--- | :--- | :--- |
 | **Ars Nouveau** (`ars-nouveau`) | `4.12.7` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/ars-nouveau) |
 | **Botania** (`botania`) | `1.20.1-457-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/botania) |
-| **Cataclysm: Spellbooks** (`cataclysm-spellbooks`) | `1.2.9-1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/cataclysm-spellbooks) |
 | **Forbidden and Arcanus ** (`forbidden-arcanus`) | `1.20.1-2.2.6` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/forbidden-arcanus) |
 | **Iron's Spells 'n Spellbooks** (`irons-spells-n-spellbooks`) | `1.20.1-3.16.5` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/irons-spells-n-spellbooks) |
 | **Patchouli** (`patchouli`) | `1.20.1-85-forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/patchouli) |
@@ -207,7 +206,6 @@
 | **Almanac** (`almanac`) | `1.26.11.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/almanac) |
 | **Apothic Attributes** (`apothic-attributes`) | `1.3.7` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/apothic-attributes) |
 | **Architectury API** (`architectury-api`) | `9.2.14+forge` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/architectury-api) |
-| **AzureLib** (`azurelib`) | `3.2.18` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/azurelib) |
 | **BaguetteLib** (`baguettelib`) | `2.0.9` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/baguettelib) |
 | **Balm** (`balm`) | `7.3.44+forge-1.20.1` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/balm) |
 | **Bookshelf** (`bookshelf-lib`) | `20.2.15` | Клиент + Сервер | [Modrinth](https://modrinth.com/mod/bookshelf-lib) |

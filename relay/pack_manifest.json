@@ -1,8 +1,8 @@
 {
     "version":  "2.2.1",
     "relay_version":  "2.2.2",
-    "published_utc":  "2026-12-30T00:38:35.5951795Z",
-    "overrides_sha1":  "c69e1c63f1daf6fd67b9b4507ec47b274d90d038",
+    "published_utc":  "2026-12-30T00:42:15.9361607Z",
+    "overrides_sha1":  "43182f08faffe182bb80a0ae7fc55eb5413dd7bb",
     "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Rift-Legacy-1.20.1-v2.2.1-patch.zip",
     "cleanup_files":  [
                           "kubejs/startup_scripts/01_ashfall_items.js",
@@ -293,15 +293,6 @@
                      "server":  "required"
                  },
                  {
-                     "filename":  "azurelib-neo-1.20.1-3.2.18.jar",
-                     "slug":  "azurelib",
-                     "version":  "3.2.18",
-                     "sha1":  "0216ec9f0df73146ce74392f8368c8cb8df8ad83",
-                     "size":  1636352,
-                     "url":  "https://cdn.modrinth.com/data/7zlUOZvb/versions/FDSZy08z/azurelib-neo-1.20.1-3.2.18.jar",
-                     "server":  "required"
-                 },
-                 {
                      "filename":  "BadOptimizations-3.0.1-1.20.1.jar",
                      "slug":  "badoptimizations",
                      "version":  "3.0.1",
@@ -380,15 +371,6 @@
                      "sha1":  "9a2accc1c12fb72e9c295b3a8b9fc32eb7eea19d",
                      "size":  554941,
                      "url":  "https://cdn.modrinth.com/data/joEfVgkn/versions/ZB4PFIjQ/carryon-forge-1.20.1-2.1.6.jar",
-                     "server":  "required"
-                 },
-                 {
-                     "filename":  "cataclysm_spellbooks-1.2.9-1.20.1-all.jar",
-                     "slug":  "cataclysm-spellbooks",
-                     "version":  "1.2.9-1.20.1",
-                     "sha1":  "57fbb161849fca19aa12632944b01ce12760c4c4",
-                     "size":  1266452,
-                     "url":  "https://cdn.modrinth.com/data/3FEg0A8D/versions/e7VE8bSy/cataclysm_spellbooks-1.2.9-1.20.1-all.jar",
                      "server":  "required"
                  },
                  {

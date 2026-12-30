@@ -6,7 +6,7 @@
 - **Загрузчик:** `Forge 47.4.32`
 - **Java:** **Java 17** (Eclipse Temurin / Adoptium 17)
 - **ОЗУ:** на ПК с **16+ ГБ ОЗУ** выделяйте **6–8 ГБ** (`6144–8192 МБ`); на ПК с **8 ГБ ОЗУ** — **4.5–5 ГБ** (`4608–5120 МБ`)
-- **Состав:** **`202` мода на клиенте / `163` на сервере** ([MODLIST.md](./MODLIST.md), дизайн в [DESIGN.md](./DESIGN.md))
+- **Состав:** **`200` модов на клиенте / `161` на сервере** ([MODLIST.md](./MODLIST.md), дизайн в [DESIGN.md](./DESIGN.md))
 
 ---
 
@@ -16,8 +16,8 @@
 
 | Задача | Что запустить / скачать | Как работает |
 | :--- | :--- | :--- |
-| **Обновиться до v2.2.1 за 15 сек** *(или установить на TLauncher / Legacy / любой лаунчер)* | **[`Aetherforge-Update.bat`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Update.bat)** (`2.3 КБ`) | Работает даже из пустой папки! Красивое меню с выбором режима: **`[1]` Relay + Сборка**, **`[2]` Только сборка**, **`[3]` Только Relay**, **`[4]` Сменить папку**. Сверяет все 202 мода по SHA-1 и обновляет всё **без вайпа и без сброса настроек**. |
-| **Prism Launcher** *(чистая установка)* | [`Aetherforge-Rift-Legacy-1.20.1-v2.2.1.mrpack`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Rift-Legacy-1.20.1-v2.2.1.mrpack) | Импортируй файл в Prism Launcher — он сам поставит Forge `47.4.32`, скачает все 202 мода и применит весь визуальный пак, локализацию, Кодекс, 5 Сфер и 336 квестов. |
+| **Обновиться до v2.2.1 за 15 сек** *(или установить на TLauncher / Legacy / любой лаунчер)* | **[`Aetherforge-Update.bat`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Update.bat)** (`2.3 КБ`) | Работает даже из пустой папки! Красивое меню с выбором режима: **`[1]` Relay + Сборка**, **`[2]` Только сборка**, **`[3]` Только Relay**, **`[4]` Сменить папку**. Сверяет все 200 модов по SHA-1 и обновляет всё **без вайпа и без сброса настроек**. |
+| **Prism Launcher** *(чистая установка)* | [`Aetherforge-Rift-Legacy-1.20.1-v2.2.1.mrpack`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Rift-Legacy-1.20.1-v2.2.1.mrpack) | Импортируй файл в Prism Launcher — он сам поставит Forge `47.4.32`, скачает все 200 модов и применит весь визуальный пак, локализацию, Кодекс, 5 Сфер и 336 квестов. |
 | **Лёгкий патч конфигов / UI / перевода** | [`Aetherforge-Rift-Legacy-1.20.1-v2.2.1-patch.zip`](https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Rift-Legacy-1.20.1-v2.2.1-patch.zip) | Только `overrides/` (`config/`, `kubejs/`, `patchouli_books/` — ~10 МБ). |
 
 > **Для выделенного сервера / ручной скачки модов:** `powershell -ExecutionPolicy Bypass -File .\download_mods.ps1 -Server` или `python3 download_mods.py --server`.

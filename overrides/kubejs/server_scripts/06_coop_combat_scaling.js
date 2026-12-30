@@ -232,8 +232,8 @@ ItemEvents.crafted(event => {
     return
   }
 
-  // Аркана: Iron's Spellbooks, Ars Nouveau, Botania, Forbidden & Arcanus, Cataclysm Spellbooks, Apotheosis
-  if (ns === 'irons_spellbooks' || ns === 'cataclysm_spellbooks' || ns === 'ars_nouveau' ||
+  // Аркана: Iron's Spellbooks, Ars Nouveau, Botania, Forbidden & Arcanus, Apotheosis
+  if (ns === 'irons_spellbooks' || ns === 'ars_nouveau' ||
       ns === 'ars_creo' || ns === 'botania' || ns === 'forbidden_arcanus' || ns === 'apotheosis') {
     grantSphereXpCapped(p, 'arcana', 14, 4)
     return
