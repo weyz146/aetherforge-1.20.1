@@ -1,6 +1,6 @@
 {
     "version":  "2.2.0",
-    "published_utc":  "2026-12-30T00:14:15.0744153Z",
+    "published_utc":  "2026-12-30T00:19:37.2005862Z",
     "overrides_sha1":  "a8f79498efe9770a8b4476d0e39678d9c07e4d1d",
     "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.0/Aetherforge-Rift-Legacy-1.20.1-v2.2.0-patch.zip",
     "cleanup_files":  [
@@ -22,8 +22,8 @@
                         },
                         {
                             "path":  "Aetherforge-Update.bat",
-                            "sha1":  "7cc981b9b87e6f84a9b4bee63b6e31dc275dbe2a",
-                            "size":  342,
+                            "sha1":  "b3f0163bec35a93e5667b10e3730cb784e2a600c",
+                            "size":  2372,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/Aetherforge-Update.bat"
                         },
                         {
@@ -40,8 +40,8 @@
                         },
                         {
                             "path":  "update_modpack.ps1",
-                            "sha1":  "823b9048bf6e3c35a71d5400f54d68ed93e72ebd",
-                            "size":  31826,
+                            "sha1":  "49aa83ce335985209b7d281b2a404853e7e9fe4b",
+                            "size":  32414,
                             "url":  "https://raw.githubusercontent.com/weyz146/aetherforge-1.20.1/main/relay/update_modpack.ps1"
                         },
                         {

@@ -130,10 +130,13 @@ function Get-InstalledPackInfo([string]$gDir) {
 # ----------------------------------------------------------------------------
 $shared = Get-SharedConfig
 $local  = Get-LocalConfig
-Initialize-RelayDirs
+if (-not (Test-Path -LiteralPath $script:LogsDir)) {
+    New-Item -ItemType Directory -Force -Path $script:LogsDir | Out-Null
+}
 
 $useGDrive = (Test-Path -LiteralPath $script:RcloneConfPath) -and (Test-Path -LiteralPath $script:RcloneExe)
 if (-not $useGDrive -and (Test-Path -LiteralPath $script:RcloneConfPath)) {
+    Initialize-RelayDirs
     Ensure-RelayBinaries $shared
     $useGDrive = (Test-Path -LiteralPath $script:RcloneExe)
 }
@@ -367,6 +370,9 @@ if ($doRelay) {
         $rSummary = if ($relayUpdatedFiles.Count -gt 0) { "Обновлено файлов: $($relayUpdatedFiles.Count)" } else { "Изменений не требовалось — всё уже актуально" }
         Write-BoxKV "Результат:" $rSummary "Green" "Green"
         Write-BoxKV "Сохранность:" "secrets/ и local_config.json не затронуты" "Cyan" "Green"
+        if (-not (Test-Path -LiteralPath $script:PlayitTomlPath)) {
+            Write-BoxKV "Для хостинга:" "Докинь secrets/ из архива в чате (для игры не нужно!)" "Yellow" "Green"
+        }
         Write-BoxBottom "Green"
         if (-not $Auto) { Read-Host "`n  Нажми Enter, чтобы закрыть окно" }
         exit 0
@@ -619,6 +625,9 @@ Write-BoxKV "Конфиги / UI / RU:" ($(if ($extractedCount -gt 0) { "Обн�
 if ($doRelay) {
     $rMsg = if ($relayUpdatedFiles.Count -gt 0) { "Обновлено $($relayUpdatedFiles.Count) файлов" } else { "Актуален" }
     Write-BoxKV "Aetherforge-Relay:" $rMsg "Magenta" "Green"
+    if (-not (Test-Path -LiteralPath $script:PlayitTomlPath)) {
+        Write-BoxKV "Для хостинга:" "Нужен secrets/ из архива в чате (для игры не нужно!)" "Yellow" "Green"
+    }
 }
 Write-BoxKV "Сохранено:" "Миры (saves/), карта (Xaero), графика и secrets/" "White" "Green"
 Write-BoxBottom "Green"
