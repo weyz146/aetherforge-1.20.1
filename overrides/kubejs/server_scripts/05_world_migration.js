@@ -4,8 +4,8 @@
 // Позволяет обновлять сборку (новые главы сюжета, побочные хроники, квесты,
 // Кодекс, баланс, UI и 5 Сфер Развития) ПРЯМО В СУЩЕСТВУЮЩЕМ МИРЕ без вайпа!
 
-let AF_SCHEMA_VERSION = 221
-let AF_SCHEMA_LABEL = 'v2.2.1 — Гармония Формы и Духа + Центр Версий'
+let AF_SCHEMA_VERSION = 222
+let AF_SCHEMA_LABEL = 'v2.2.2 — Философия Формы'
 
 let AF_SYNC_STORY_TAGS = [
   'af_seen_d01', 'af_seen_d02', 'af_seen_d03', 'af_seen_d04', 'af_seen_d06',
@@ -60,8 +60,8 @@ PlayerEvents.loggedIn(event => {
       pdata.putBoolean('af_v220_5spheres_migrated', true)
     }
 
-    if (prevVer < 221) {
-      player.tell(Text.of('§b• Новинка v2.2.1: §fВстроенный мод §dAetherforge Version Checker §f(кнопка версии в меню + команда §e/afversion§f) и защита мира от даунгрейда в Relay!'))
+    if (prevVer < 222) {
+      player.tell(Text.of('§d• Новинка v2.2.2: §fШрифт §ePhilosopher §fво всей сборке (вайб Genshin Impact), §d110 орнаментальных GUI-текстур§f (филиграни, HUD, хотбар) и §b12 анимированных артефактов§f!'))
     }
 
     player.tell(Text.of('§8========================================================'))

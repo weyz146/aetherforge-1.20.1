@@ -1,4 +1,4 @@
-# Полный список модов — AETHERFORGE: RIFT LEGACY v2.2.1
+# Полный список модов — AETHERFORGE: RIFT LEGACY v2.2.2
 
 - **Minecraft:** `1.20.1`
 - **Загрузчик:** `Forge 47.4.32`

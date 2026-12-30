@@ -1,9 +1,9 @@
 {
-    "version":  "2.2.1",
+    "version":  "2.2.2",
     "relay_version":  "2.2.2",
-    "published_utc":  "2026-12-30T00:42:15.9361607Z",
-    "overrides_sha1":  "43182f08faffe182bb80a0ae7fc55eb5413dd7bb",
-    "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.1/Aetherforge-Rift-Legacy-1.20.1-v2.2.1-patch.zip",
+    "published_utc":  "2026-12-30T12:57:59.0278654Z",
+    "overrides_sha1":  "ada14ca8609f84b72496ad1846129ee763a98e17",
+    "overrides_patch_url":  "https://github.com/weyz146/aetherforge-1.20.1/releases/download/v2.2.2/Aetherforge-Rift-Legacy-1.20.1-v2.2.2-patch.zip",
     "cleanup_files":  [
                           "kubejs/startup_scripts/01_ashfall_items.js",
                           "kubejs/client_scripts/01_tooltips.js",
@@ -12,7 +12,8 @@
                           "kubejs/server_scripts/02_loot_overhaul.js",
                           "kubejs/server_scripts/03_hardcore_events.js",
                           "config/paxi/datapacks/ashfall_protocol",
-                          "config/paxi/datapacks/aetherforge_chronicles/data/aetherforge/puffish_skills/categories/resonance"
+                          "config/paxi/datapacks/aetherforge_chronicles/data/aetherforge/puffish_skills/categories/resonance",
+                          "kubejs/assets/minecraft/font/aetherforge_pixel.ttf"
                       ],
     "relay_files":  [
                         {
